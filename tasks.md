@@ -84,5 +84,5 @@
 - 双机角色确定：辅机训练/checkpoint，主机 canonical/proof/最终同步；新 bulk artifact 不写共享 `/teams`。
 - 许可证审计完成：RiNALMo/RNAGym 权重或数据 CC BY 4.0；核心 BEACON 任务上游条款已逐项记录；公开 release blocker 保留。
 - 模型 loader smoke test：RiNALMo-micro、RNA-FM、ERNIE-RNA、SpliceBERT、RNA-Sc-30M 全部通过。
-- D0：808 格确定性队列、独立显存门控 scheduler、辅机→主机小文件同步 watcher、独立 test-only proof 已部署；静态/合成自检通过，Git 基线 `93d746d` 已推送。
+- D0：808 格确定性队列、独立显存门控 scheduler、辅机→主机小文件同步 watcher、独立 test-only proof 已部署；静态/合成自检通过，Git 基线 `0cdf5ab`（主分支）与 `c52801e`（辅机分支）已推送。
 - 下一步：等待辅机显存门控，完成 2 个 GPU dry-run；通过后启动 S0 RNA-Sc LR 校准。
