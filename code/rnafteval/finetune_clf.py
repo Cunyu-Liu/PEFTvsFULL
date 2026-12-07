@@ -350,6 +350,30 @@ def main():
         vp.restore_best_checkpoint(tracker, backbone, head, device)
     backbone.eval()
     head.eval()
+    best_val_fields = None
+    if args.converge and args.convergence_mode == "bestval" \
+            and args.task == "crispr-off-target":
+        from sklearn.metrics import average_precision_score
+        vys, vps = [], []
+        with torch.no_grad():
+            for b in batches(parts["val"], args.batch_size * 2):
+                enc, y = run_batch(b)
+                h = backbone(**enc).last_hidden_state
+                pad = enc["attention_mask"] == 0
+                vys.append(y.cpu().numpy())
+                vps.append(torch.softmax(head(h, pad), -1)[:, 1].cpu().numpy())
+        val_prauc = float(average_precision_score(
+            np.concatenate(vys), np.concatenate(vps)))
+        if not np.isfinite(val_prauc):
+            raise FloatingPointError("non-finite best_val_metric: PRAUC")
+        best_val_fields = {
+            "best_val_metric": val_prauc,
+            "best_val_metric_name": "PRAUC",
+            "best_val_metric_epoch": int(tracker.best_epoch),
+            "validation_metric_source": "best_checkpoint_validation",
+        }
+        print("best checkpoint val PRAUC %.6f (epoch %d)" % (
+            val_prauc, tracker.best_epoch), flush=True)
     ys, ps = [], []
     with torch.no_grad():
         for b in batches(parts["test"], args.batch_size * 2):
@@ -396,6 +420,8 @@ def main():
         result.update(n_val=len(parts["val"]), runtime=runtime,
                       data_evidence=data_evidence,
                       acceptance_eligible=not args.smoke)
+        if best_val_fields is not None:
+            result.update(best_val_fields)
     result_path = os.path.join(out_dir, "result.json")
     tmp_path = result_path + ".tmp"
     with open(tmp_path, "w") as fh:

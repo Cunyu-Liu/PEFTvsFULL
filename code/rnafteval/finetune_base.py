@@ -262,8 +262,29 @@ def main() -> int:
         ledger.update(rid, "running", note="epoch %d heartbeat" % ep)
 
     # --- eval: one AUC per modification type, m6A is official label index 7 ---
+    best_val_metric = None
     if args.converge and args.convergence_mode == "bestval":
         vp.restore_best_checkpoint(tracker, backbone, head, device)
+        backbone.eval()
+        head.eval()
+        from sklearn.metrics import roc_auc_score
+        vys, vps = [], []
+        with torch.no_grad():
+            for b in batches(val, args.batch_size * 2):
+                enc, y = make_batch(b)
+                h = backbone(**enc).last_hidden_state
+                pad = enc["attention_mask"] == 0
+                logits = head(h, pad)
+                vys.append(y.cpu().numpy())
+                vps.append(torch.sigmoid(logits).cpu().numpy())
+        vy_all = np.concatenate(vys)
+        vprob_all = np.concatenate(vps)
+        best_val_metric = 0.5
+        if len(np.unique(vy_all[:, 7])) > 1:
+            best_val_metric = float(roc_auc_score(vy_all[:, 7], vprob_all[:, 7]))
+        if not np.isfinite(best_val_metric):
+            raise FloatingPointError(
+                "non-finite best-checkpoint validation metric: AUC")
     backbone.eval()
     head.eval()
     ys, ps = [], []
@@ -303,6 +324,12 @@ def main() -> int:
         if not np.isfinite(auc):
             raise FloatingPointError("non-finite primary metric: AUC")
         result.update(tracker.result_fields())
+        if best_val_metric is not None:
+            result.update(
+                best_val_metric=float(best_val_metric),
+                best_val_metric_name="AUC",
+                best_val_metric_epoch=int(tracker.best_epoch),
+                validation_metric_source="best_checkpoint_validation")
         result.update(n_val=len(val), runtime=runtime,
                       data_evidence=data_evidence,
                       acceptance_eligible=not args.smoke)

@@ -404,6 +404,14 @@ def main() -> int:
         result.update(n_val=len(val), runtime=runtime,
                       data_evidence=data_evidence,
                       acceptance_eligible=not args.smoke)
+        if args.convergence_mode == "bestval":
+            if not np.isfinite(best_f1):
+                raise FloatingPointError("non-finite best_val_metric: F1")
+            result.update(
+                best_val_metric=float(best_f1),
+                best_val_metric_name="F1",
+                best_val_metric_epoch=int(tracker.best_epoch),
+                validation_metric_source="best_checkpoint_validation")
     result_path = os.path.join(out_dir, "result.json")
     with open(result_path + ".tmp", "w") as fh:
         json.dump(result, fh, indent=2)
