@@ -31,8 +31,11 @@ Guarantees:
   unreadable statvfs pauses the pass (fail closed);
 - never overwrites unrelated files: writes are confined to the paths above,
   keyed by RID; best.ckpt never crosses the bridge and is never imported;
-- acceptance: a run is canonical accepted ONLY when proof.json is present and
-  passes (rra_proof.py "pass": true, or legacy status/verdict PASS). A non-PASS
+- acceptance: proof_status=accepted requires proof.json present and passing
+  (rra_proof.py "pass": true, or legacy status/verdict PASS). canonical_accepted
+  is true ONLY for an accepted proof from a formal stage (S0-S6); a PASS proof
+  from a non-formal stage (e.g. dryrun/smoke) stays proof_status=accepted but
+  canonical_accepted=false with acceptance_reason=nonformal_stage. A non-PASS
   proof is still imported as rejected evidence (proof_status=rejected_evidence,
   canonical_accepted=false); runs without proof keep the legacy behavior
   (proof_status=no_proof, canonical_accepted=null). The NPZ prediction file is
@@ -60,6 +63,7 @@ import rra_sync as base  # noqa: E402  (shared contract/helpers, same directory)
 
 DEFAULT_CANONICAL = Path('/home/cunyuliu/rna-resource-adaptation')
 IMPORT_RECEIPT_SCHEMA = 'rra_sync_import_v1'
+FORMAL_STAGES = frozenset(f'S{i}' for i in range(7))  # S0-S6; anything else is non-formal
 RESULT_FILES = ('result.json', 'plateau.json', 'split_evidence.json', 'job.json', 'head.pt')
 PROOF_AUDIT_FILES = ('proof.json', 'evaluation_summary.json', 'test_manifest.json', 'proof_log.txt')
 STATE_NAME = '_import_state.json'
@@ -170,14 +174,17 @@ def _dest_map(canonical, rid, manifest):
     return dest
 
 
-def _acceptance(bridge, rid, manifest):
+def _acceptance(bridge, rid, manifest, job):
     """Canonical acceptance is derived from the SHA-verified proof.json itself,
     never from the manifest's observability field. Non-PASS => rejected
-    evidence (imported, but canonical_accepted=False)."""
+    evidence (imported, but canonical_accepted=False). PASS => proof accepted,
+    but canonical_accepted=True only for formal stages S0-S6; dryrun/smoke and
+    any other non-formal stage are recorded with acceptance_reason=
+    nonformal_stage (fail closed on unknown stages)."""
     meta = (manifest.get('files') or {}).get('proof.json') or {}
     if not meta.get('present'):
         return {'proof_status': 'no_proof', 'proof_verdict': None,
-                'canonical_accepted': None}
+                'canonical_accepted': None, 'acceptance_reason': 'no_proof'}
     proof_path = Path(bridge) / 'runs' / rid / 'proof.json'
     verdict = base.proof_verdict(proof_path)
     try:
@@ -188,8 +195,14 @@ def _acceptance(bridge, rid, manifest):
     if proof_rid is not None and proof_rid != rid:
         verdict = 'RID_MISMATCH'
     accepted = verdict == 'PASS'
-    return {'proof_status': 'accepted' if accepted else 'rejected_evidence',
-            'proof_verdict': verdict, 'canonical_accepted': accepted}
+    if not accepted:
+        return {'proof_status': 'rejected_evidence', 'proof_verdict': verdict,
+                'canonical_accepted': False, 'acceptance_reason': 'proof_not_pass'}
+    stage = (job or {}).get('stage')
+    formal = isinstance(stage, str) and stage.strip().upper() in FORMAL_STAGES
+    return {'proof_status': 'accepted', 'proof_verdict': verdict,
+            'canonical_accepted': formal,
+            'acceptance_reason': 'formal_stage' if formal else 'nonformal_stage'}
 
 
 def _already_imported(canonical, rid, manifest, manifest_sha):
@@ -292,7 +305,7 @@ def import_package(canonical, bridge, rid, manifest, manifest_sha, job):
         rows = [json.loads(x) for x in
                 (bridge / 'ledger' / f'{rid}.jsonl').read_text().splitlines()]
         n_appended = merge_ledger_slice(canonical, rid, rows)
-    acceptance = _acceptance(bridge, rid, manifest)
+    acceptance = _acceptance(bridge, rid, manifest, job)
     receipt = {
         'schema': IMPORT_RECEIPT_SCHEMA,
         'project': base.PROJECT,
@@ -339,6 +352,7 @@ def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
         report['pause_reason'] = f'canonical free {free}GB < {min_free_gb}GB (or unreadable)'
         report['n_imported'] = report['n_up_to_date'] = report['n_rejected'] = 0
         report['n_accepted'] = report['n_rejected_evidence'] = 0
+        report['n_canonical_accepted'] = report['n_nonformal'] = 0
         return report
     runs_dir = bridge / 'runs'
     packages = sorted(runs_dir.glob('*/manifest.json')) if runs_dir.is_dir() else []
@@ -378,6 +392,10 @@ def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
                                if o.get('proof_status') == 'accepted')
     report['n_rejected_evidence'] = sum(1 for o in report['imported']
                                         if o.get('proof_status') == 'rejected_evidence')
+    report['n_canonical_accepted'] = sum(1 for o in report['imported']
+                                         if o.get('canonical_accepted') is True)
+    report['n_nonformal'] = sum(1 for o in report['imported']
+                                if o.get('acceptance_reason') == 'nonformal_stage')
     for sub in ('results', 'logs', 'proof', 'manifests'):
         (canonical / sub).mkdir(parents=True, exist_ok=True)
     try:
@@ -426,6 +444,7 @@ def selftest():
         r1 = watch_pass(bridge, canonical)
         assert not r1['paused'] and r1['n_imported'] == 3 and r1['n_rejected'] == 0, r1
         assert r1['n_accepted'] == 1 and r1['n_rejected_evidence'] == 1
+        assert r1['n_canonical_accepted'] == 1 and r1['n_nonformal'] == 0
         for name in ('result.json', 'plateau.json', 'split_evidence.json', 'job.json', 'head.pt'):
             dest = canonical / 'results' / rid / name
             assert dest.is_file(), name
@@ -447,6 +466,7 @@ def selftest():
         assert receipt['schema'] == IMPORT_RECEIPT_SCHEMA and receipt['rid'] == rid
         assert receipt['proof_status'] == 'accepted' and receipt['canonical_accepted'] is True
         assert receipt['proof_verdict'] == 'PASS'
+        assert receipt['acceptance_reason'] == 'formal_stage'
         ledger_lines = (canonical / 'ledger.jsonl').read_text().splitlines()
         rows = [json.loads(x) for x in ledger_lines]
         assert len(rows) == 2 and all(r['run_id'] == rid for r in rows)
@@ -462,6 +482,7 @@ def selftest():
         assert not (canonical / 'proof' / rid_np).exists()
         r_np = base.load_json(canonical / 'proof' / f'{rid_np}.sync_import.json')
         assert r_np['proof_status'] == 'no_proof' and r_np['canonical_accepted'] is None
+        assert r_np['acceptance_reason'] == 'no_proof'
         checks.append('no_proof_backward_compatible')
 
         # FAIL proof: imported as rejected evidence, never canonical accepted.
@@ -472,6 +493,7 @@ def selftest():
         r_fail = base.load_json(canonical / 'proof' / f'{rid_fail}.sync_import.json')
         assert r_fail['proof_status'] == 'rejected_evidence'
         assert r_fail['canonical_accepted'] is False and r_fail['proof_verdict'] == 'FAIL'
+        assert r_fail['acceptance_reason'] == 'proof_not_pass'
         state = base.load_json(canonical / 'manifests' / STATE_NAME)
         assert state[rid_fail]['canonical_accepted'] is False
         assert state[rid]['canonical_accepted'] is True
@@ -544,7 +566,48 @@ def selftest():
         assert r4b['n_imported'] == 1 and r4b['n_accepted'] == 1
         r_fail2 = base.load_json(canonical / 'proof' / f'{rid_fail}.sync_import.json')
         assert r_fail2['canonical_accepted'] is True and r_fail2['proof_verdict'] == 'PASS'
+        assert r_fail2['acceptance_reason'] == 'formal_stage'
         checks.append('fail_to_pass_upgrade_reimport_accepted')
+
+        # Non-formal stages (dryrun/smoke): a PASS proof is imported with
+        # proof_status=accepted but NEVER canonical accepted; the receipt and
+        # import state record acceptance_reason=nonformal_stage. Separate
+        # bridge/canonical so the fixture counts above stay unchanged.
+        dry_runs = Path(td) / 'dryruns'
+        dry_bridge = Path(td) / 'dry_bridge'
+        dry_canonical = Path(td) / 'dry_canonical'
+        dry_rids = {}
+        for stage, suffix in (('dryrun', '_ra_dryrun_mod'), ('smoke', '_ra_smoke_ssp')):
+            rid_dry = f'ft_rnasc30m_full_modification_random_s17_n32_lr1e-5{suffix}'
+            run_dry = dry_runs / stage / rid_dry
+            run_dry.mkdir(parents=True)
+            job_dry = base.make_fixture_job(rid_dry, stage=stage, out_suffix=suffix,
+                                            out_root='/root/rna_resource_adaptation/dryrun')
+            job_dry['args'] = ['--smoke', '--n-test', '32', '--out-suffix', suffix]
+            (run_dry / 'job.json').write_text(json.dumps(job_dry))
+            (run_dry / 'result.json').write_text(json.dumps(
+                {'run_id': rid_dry, 'status': 'CONVERGED', 'best_val': 0.5}))
+            (run_dry / 'proof.json').write_text(json.dumps(
+                {'schema': 'rra_proof_v1', 'run_id': rid_dry, 'pass': True, 'reasons': []}))
+            (run_dry / 'proof_log.txt').write_text('RESULT PASS reasons=[]\n')
+            dry_rids[stage] = rid_dry
+        rs_dry = base.sync_pass(dry_runs, dry_bridge)
+        assert rs_dry['n_synced'] == 2 and rs_dry['n_errors'] == 0, rs_dry
+        rd = watch_pass(dry_bridge, dry_canonical)
+        assert rd['n_imported'] == 2 and rd['n_rejected'] == 0, rd
+        assert rd['n_accepted'] == 2 and rd['n_rejected_evidence'] == 0
+        assert rd['n_canonical_accepted'] == 0 and rd['n_nonformal'] == 2
+        for stage, rid_dry in dry_rids.items():
+            r_dry = base.load_json(dry_canonical / 'proof' / f'{rid_dry}.sync_import.json')
+            assert r_dry['stage'] == stage
+            assert r_dry['proof_status'] == 'accepted' and r_dry['proof_verdict'] == 'PASS'
+            assert r_dry['canonical_accepted'] is False
+            assert r_dry['acceptance_reason'] == 'nonformal_stage'
+        dry_state = base.load_json(dry_canonical / 'manifests' / STATE_NAME)
+        assert all(dry_state[r]['canonical_accepted'] is False for r in dry_rids.values())
+        rd2 = watch_pass(dry_bridge, dry_canonical)
+        assert rd2['n_imported'] == 0 and rd2['n_up_to_date'] == 2
+        checks.append('dryrun_smoke_pass_nonformal_not_canonical')
 
         # Foreign ft_ job WITHOUT the _ra_ out_suffix: passes the prefix gate
         # but is refused by job-schema project isolation, even with a valid
