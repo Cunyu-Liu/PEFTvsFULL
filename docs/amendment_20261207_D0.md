@@ -38,3 +38,7 @@ S0 使用以下 5 个 model×strategy 组合，每个组合覆盖 4 任务×2 sp
 - 独立 ledger：`/root/rna_resource_adaptation/ledger.jsonl`。
 - 独立 artifact root：`/root/rna_resource_adaptation/artifacts`。
 - 主机 canonical root：`/home/cunyuliu/rna-resource-adaptation`。
+
+## 5. D0 micro dry-run 档（2026-12-07）
+
+共享 GPU 长期仅约 3 GB 空闲，为验证真实训练→proof→同步链路，新增仅用于 `dryrun` stage 的 micro 档：RNA-Sc-30M Full、modification/random 与 secondary-structure/random、seed 17、lr=1e-5、n_train=8、batch_size=1、bestval patience=1、gate_mb=1800、gate_margin_mb=512；SSP n_test=8，modification 使用 runner 默认 test 集。正式 S0–S6 的 gate 与 margin 不变，仍为 8–20 GB 门限和至少 2048 MiB 余量。micro 结果只作工程验证，不进入正式 canonical 结论；主机对 dry-run proof 保留证据但 `canonical_accepted=false`。
