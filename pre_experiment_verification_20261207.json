@@ -19,6 +19,7 @@
     "s0_synthetic_120_to_808_contract_passed": true,
     "cross_machine_pass_proof_sync_accepted": true,
     "training_proof_programmatic_mutex_passed": true,
+    "training_proof_real_process_mutex_integration_passed": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
