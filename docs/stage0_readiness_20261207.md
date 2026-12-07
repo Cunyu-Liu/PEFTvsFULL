@@ -16,7 +16,7 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 - 队列：808 格；S0=120 可派发，348 个 RNA-Sc 后续格为 `PENDING_S0`，S0 闭合前 fail-closed。合成 S0 闭环已验证：120 结果→40/40 LR key selected→808 格定稿→scheduler `n_jobs=808, n_invalid=0, pending=0`。
 - 调度器：300 秒轮询、free≥gate+2048 MiB、单重任务、三振隔离、OOM 冷却、独立 ledger、不发送信号给其他项目。
 - 同步：辅机只把 result/plateau/split_evidence/head.pt/job/log、proof 产物与 ledger slice 写入共享桥；best.ckpt 永不跨桥；主机 watcher 校验 SHA、5 GB 水位和 `_ra_` 项目后缀。首次桥/canonical 目录不存在时的水位 bug 已修复；临时跨机测试确认 PASS proof 包导入后 `canonical_accepted=true`、`proof_status=accepted`，测试包已删除。
-- Proof：`proof/rra_proof.py` 已实现独立 test-only prediction proof（9/9 PASS）；`proof/rra_proof_watch.py` 已实现串行 proof 监督器（12/12 PASS）。真实 GPU proof 待 dry-run 后执行，且不与训练 scheduler 并发。
+- Proof：`proof/rra_proof.py` 已实现独立 test-only prediction proof（9/9 PASS）；`proof/rra_proof_watch.py` 已实现 proof 监督器（18/18 PASS）。训练 scheduler（67 项 PASS）与 proof watcher 通过共享 admission lock 和 180 秒 proof 活动心跳实现程序级互斥；真实 GPU proof 待 dry-run 后执行。
 - Git：本地/主机 `main` 提交 `0cdf5ab`；辅机精简分支 `secondary-20261207` 提交 `c52801e`，均未包含密码、checkpoint、预测 NPZ 或运行日志。
 
 ## 风险与阻塞

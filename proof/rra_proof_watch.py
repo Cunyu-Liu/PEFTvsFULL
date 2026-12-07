@@ -15,6 +15,18 @@ discipline, no scheduler/sync modification):
   * gate_mb comes from the run's job.json (fallback --default-gate-mb);
   * --watch polls every 300 s; --once performs a single pass.
 
+Scheduler mutual exclusion (shared scheduler_state directory):
+  * every launch acquires the scheduler's locks/admission.lock (non-blocking
+    flock; busy -> defer) and rechecks under that lock;
+  * a scheduler worker progress.json in state running/running_heartbeat with
+    a heartbeat younger than 180 s blocks admission;
+  * a foreign proof_active.json with a heartbeat younger than 180 s blocks
+    admission;
+  * before launching, proof_active.json (pid, run_id, gate_mb, started_utc,
+    heartbeat_utc) is written atomically under the lock, the lock is released
+    before the proof subprocess starts, the heartbeat is refreshed every 60 s
+    while the proof runs, and the record is removed on completion or error.
+
 Failure discipline:
   * a failed proof.json is kept and an event is appended to the watch log;
   * failures are classified deterministic vs transient from proof reasons;
@@ -32,13 +44,17 @@ CLI:
 from __future__ import annotations
 
 import argparse
+import fcntl
 import importlib.util
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 SCHEMA = "rra_proof_watch_v1"
@@ -48,6 +64,10 @@ RECHECK_SECONDS = 5
 DEFAULT_ROOTS = ["/root/rna_resource_adaptation/artifacts"] + [
     f"/root/rna_resource_adaptation/S{i}" for i in range(7)]
 DEFAULT_STATE_DIR = "/root/rna_resource_adaptation/proof_watch_state"
+DEFAULT_SCHEDULER_STATE_DIR = os.environ.get(
+    "RRA_STATE_DIR", "/root/rna_resource_adaptation/scheduler_state")
+PROOF_ACTIVE_TTL_SECONDS = 180
+PROOF_HEARTBEAT_SECONDS = 60
 DEFAULT_GATE_MB = 8000
 PROOF_TIMEOUT_SECONDS = 7200
 INPUT_FILES = ("result.json", "best.ckpt", "job.json",
@@ -102,6 +122,176 @@ def admit(gate_mb: int, free_fn=free_mb, sleep_fn=time.sleep):
     if second < gate_mb + MARGIN_MB:
         return False, "recheck_failed", second
     return True, "admit", second
+
+
+# --------------------------------------------------------------------------
+# Scheduler mutual exclusion (shared scheduler_state, same lock discipline)
+# --------------------------------------------------------------------------
+
+def iso_utc() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def parse_utc_seconds(text):
+    """ISO timestamp -> epoch seconds; None when unparseable."""
+    try:
+        stamp = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.timestamp()
+
+
+def acquire_nb_lock(path):
+    """Non-blocking exclusive flock, identical to the scheduler's helper."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = path.open("w")
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        return None
+    handle.write(f"{os.getpid()} {iso_utc()}\n")
+    handle.flush()
+    return handle
+
+
+def release_lock(handle):
+    if handle is not None:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        handle.close()
+
+
+def atomic_json(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".tmp.{os.getpid()}")
+    tmp.write_text(json.dumps(payload, indent=2, sort_keys=True,
+                              allow_nan=False) + "\n")
+    os.replace(tmp, path)
+    if json.loads(path.read_text()) != payload:
+        raise RuntimeError(f"atomic_json readback mismatch: {path}")
+
+
+def _fresh_stamp(doc, keys, path, now, ttl):
+    """Freshness of the first parseable timestamp in keys; fail-closed to the
+    file mtime when no timestamp parses, so corruption still blocks until the
+    file itself ages past the TTL."""
+    for key in keys:
+        stamp = parse_utc_seconds(doc.get(key))
+        if stamp is not None:
+            return now - stamp < ttl, now - stamp
+    try:
+        age = now - Path(path).stat().st_mtime
+    except OSError:
+        return True, None
+    return age < ttl, age
+
+
+def scheduler_worker_running(state_dir, now=None, ttl=PROOF_ACTIVE_TTL_SECONDS):
+    """True when any scheduler worker progress.json reports running /
+    running_heartbeat with a heartbeat younger than ttl seconds."""
+    now = time.time() if now is None else now
+    for path in sorted(Path(state_dir).glob("worker_*/progress.json")):
+        try:
+            doc = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if not isinstance(doc, dict):
+            continue
+        if doc.get("state") not in ("running", "running_heartbeat"):
+            continue
+        fresh, age = _fresh_stamp(doc, ("updated_utc",), path, now, ttl)
+        if fresh:
+            return True, {"path": str(path), "state": doc.get("state"),
+                          "run_id": doc.get("run_id"), "age_s": age}
+    return False, None
+
+
+def proof_active_fresh(state_dir, now=None, ttl=PROOF_ACTIVE_TTL_SECONDS):
+    """True when proof_active.json exists with a heartbeat younger than ttl."""
+    path = Path(state_dir) / "proof_active.json"
+    if not path.is_file():
+        return False, None
+    now = time.time() if now is None else now
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        doc = {}
+    if not isinstance(doc, dict):
+        doc = {}
+    fresh, age = _fresh_stamp(doc, ("heartbeat_utc", "started_utc"),
+                              path, now, ttl)
+    if fresh:
+        return True, {"pid": doc.get("pid"), "run_id": doc.get("run_id"),
+                      "age_s": age}
+    return False, doc
+
+
+def write_proof_active(state_dir, run_id, gate_mb):
+    payload = {"pid": os.getpid(), "run_id": run_id, "gate_mb": int(gate_mb),
+               "started_utc": iso_utc(), "heartbeat_utc": iso_utc()}
+    atomic_json(Path(state_dir) / "proof_active.json", payload)
+    return payload
+
+
+def touch_proof_active(state_dir, run_id, gate_mb):
+    """Refresh our own heartbeat; never clobber a foreign record."""
+    path = Path(state_dir) / "proof_active.json"
+    started = iso_utc()
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        doc = {}
+    if isinstance(doc, dict) and doc:
+        if doc.get("pid") != os.getpid():
+            return False
+        started = doc.get("started_utc") or started
+    payload = {"pid": os.getpid(), "run_id": run_id, "gate_mb": int(gate_mb),
+               "started_utc": started, "heartbeat_utc": iso_utc()}
+    atomic_json(path, payload)
+    return True
+
+
+def clear_proof_active(state_dir):
+    """Remove proof_active.json only when it is our own record."""
+    path = Path(state_dir) / "proof_active.json"
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return False
+    if isinstance(doc, dict) and doc.get("pid") == os.getpid():
+        try:
+            path.unlink()
+            return True
+        except OSError:
+            return False
+    return False
+
+
+def run_proof_with_heartbeat(run_dir, run_id, gate_mb, state_dir, runner,
+                             heartbeat_seconds=PROOF_HEARTBEAT_SECONDS):
+    """Run one proof with a 60 s proof_active heartbeat; the record is removed
+    on normal completion and on any exception (which propagates)."""
+    stop = threading.Event()
+
+    def beat():
+        while not stop.wait(heartbeat_seconds):
+            try:
+                touch_proof_active(state_dir, run_id, gate_mb)
+            except (OSError, RuntimeError):
+                pass
+
+    thread = threading.Thread(target=beat, daemon=True)
+    thread.start()
+    try:
+        return runner(run_dir)
+    finally:
+        stop.set()
+        thread.join(timeout=5)
+        clear_proof_active(state_dir)
 
 
 # --------------------------------------------------------------------------
@@ -254,11 +444,14 @@ class EventLog:
 
 
 def watch_pass(roots, state_dir, args, free_fn=free_mb, proof_runner=None,
-               sleep_fn=time.sleep, event_log=None):
+               sleep_fn=time.sleep, event_log=None, scheduler_state_dir=None,
+               heartbeat_seconds=PROOF_HEARTBEAT_SECONDS):
     """One serial scan pass. Returns a summary dict."""
     log = event_log or EventLog(state_dir)
     runner = proof_runner or (lambda run_dir: run_proof_subprocess(
         run_dir, args, sleep_fn))
+    shared = Path(scheduler_state_dir or getattr(args, "scheduler_state_dir", None)
+                  or DEFAULT_SCHEDULER_STATE_DIR)
     runs = discover_runs(roots)
     summary = {"scanned": len(runs), "ran": 0, "pass": 0, "fail": 0,
                "skip_pass": 0, "skip_failed_unchanged": 0, "deferred": 0,
@@ -281,15 +474,47 @@ def watch_pass(roots, state_dir, args, free_fn=free_mb, proof_runner=None,
                      detail=detail)
             continue
         gate = gate_for_run(run_dir, args.default_gate_mb)
-        ok, why, free = admit(gate, free_fn, sleep_fn)
-        if not ok:
+        # Mutual exclusion with the scheduler: check + claim under the shared
+        # admission lock, release it before the proof process starts.
+        admission = acquire_nb_lock(shared / "locks" / "admission.lock")
+        if admission is None:
             summary["deferred"] += 1
-            log.emit("defer", run_id=rid, gate_mb=gate, free_mb=free, why=why)
+            log.emit("defer", run_id=rid, gate_mb=gate,
+                     why="admission_lock_busy")
             continue
+        try:
+            running, info = scheduler_worker_running(shared)
+            if running:
+                summary["deferred"] += 1
+                log.emit("defer", run_id=rid, gate_mb=gate,
+                         why="scheduler_worker_running", scheduler=info)
+                continue
+            active, info = proof_active_fresh(shared)
+            if active:
+                summary["deferred"] += 1
+                log.emit("defer", run_id=rid, gate_mb=gate,
+                         why="proof_active_present", proof_active=info)
+                continue
+            ok, why, free = admit(gate, free_fn, sleep_fn)
+            if not ok:
+                summary["deferred"] += 1
+                log.emit("defer", run_id=rid, gate_mb=gate, free_mb=free,
+                         why=why)
+                continue
+            try:
+                write_proof_active(shared, rid, gate)
+            except (OSError, RuntimeError) as exc:
+                summary["deferred"] += 1
+                log.emit("defer", run_id=rid, gate_mb=gate,
+                         why="proof_active_write_failed", error=str(exc))
+                continue
+        finally:
+            release_lock(admission)
         log.emit("proof_start", run_id=rid, run_dir=str(run_dir),
                  gate_mb=gate, free_mb=free, action_detail=detail)
         summary["ran"] += 1
-        rc, output, restored = runner(run_dir)
+        rc, output, restored = run_proof_with_heartbeat(
+            run_dir, rid, gate, shared, runner, heartbeat_seconds)
         if restored:
             summary["restored_inputs"].extend(
                 {"run_id": rid, "file": name} for name in restored)
@@ -320,7 +545,6 @@ def watch_pass(roots, state_dir, args, free_fn=free_mb, proof_runner=None,
 # --------------------------------------------------------------------------
 
 def run_selftest(output_dir: Path) -> dict:
-    import tempfile
     checks = {}
 
     def require(condition, message):
@@ -331,11 +555,13 @@ def run_selftest(output_dir: Path) -> dict:
         base = Path(temporary)
         roots = [base / "artifacts", base / "S0"]
         state = base / "state"
+        shared = base / "scheduler_state"
         args = argparse.Namespace(
             python=sys.executable, rra_proof=Path(__file__).with_name("rra_proof.py"),
             device="cuda:0", ledger=None, evaluator=None, code_root=None,
             metric_atol=None, default_gate_mb=8000,
-            proof_timeout=PROOF_TIMEOUT_SECONDS, max_runs=0)
+            proof_timeout=PROOF_TIMEOUT_SECONDS, max_runs=0,
+            scheduler_state_dir=shared)
 
         # Fixture runner: in-process proof with the synthetic backend, writing
         # outputs into the run dir exactly like the subprocess contract.
@@ -572,6 +798,204 @@ def run_selftest(output_dir: Path) -> dict:
                 f"event log incomplete: {kinds}")
         checks["event_log_complete"] = True
 
+        # 13. Mutual exclusion: fresh scheduler running/running_heartbeat
+        #     progress blocks admission; TTL boundary at 180 s.
+        rid_mutex = "ft_watch_mutex_mrl_s17"
+        rra_proof.make_run_fixture(roots[0], "mrl", rid_mutex)
+        progress_path = shared / "worker_0" / "progress.json"
+        for worker_state in ("running", "running_heartbeat"):
+            atomic_json(progress_path, {
+                "worker_id": 0, "pid": os.getpid() + 1, "state": worker_state,
+                "run_id": "other_training_run", "updated_utc": iso_utc()})
+            before = len(runs_seen)
+            summary = watch_pass(roots, state, args, free_fn=lambda: 1 << 20,
+                                 proof_runner=counting_runner,
+                                 sleep_fn=lambda s: None, event_log=log)
+            require(summary["deferred"] >= 1 and len(runs_seen) == before and
+                    not (shared / "proof_active.json").exists(),
+                    f"proof ran despite scheduler {worker_state}: {summary}")
+        events = [json.loads(line) for line in
+                  (state / "proof_watch_events.jsonl").read_text().splitlines()]
+        require(any(e["event"] == "defer" and e.get("why") ==
+                    "scheduler_worker_running" for e in events),
+                "scheduler mutex defer not logged")
+        atomic_json(progress_path, {"state": "running",
+                                    "updated_utc": "2026-12-07T00:00:00+00:00"})
+        stamp = parse_utc_seconds("2026-12-07T00:00:00+00:00")
+        require(scheduler_worker_running(shared, now=stamp + 179)[0] is True,
+                "179 s-old running heartbeat not fresh")
+        require(scheduler_worker_running(shared, now=stamp + 180)[0] is False,
+                "180 s-old running heartbeat still fresh")
+        atomic_json(progress_path, {"state": "waiting", "updated_utc": iso_utc()})
+        require(scheduler_worker_running(shared)[0] is False,
+                "non-running worker state blocked admission")
+        checks["mutex_scheduler_running_blocks_ttl_boundary"] = True
+
+        # 14. Expired scheduler heartbeat (181 s) no longer blocks.
+        old = datetime.fromtimestamp(time.time() - 181, tz=timezone.utc).isoformat()
+        atomic_json(progress_path, {"state": "running_heartbeat",
+                                    "updated_utc": old, "run_id": "stale_run"})
+        summary = watch_pass(roots, state, args, free_fn=lambda: 1 << 20,
+                             proof_runner=counting_runner,
+                             sleep_fn=lambda s: None, event_log=log)
+        require(rid_mutex in runs_seen and summary["pass"] >= 1 and
+                not (shared / "proof_active.json").exists(),
+                f"stale scheduler heartbeat still blocked: {summary}")
+        checks["mutex_stale_scheduler_progress_allows"] = True
+
+        # 15. Foreign proof_active: fresh blocks (record untouched), stale is
+        #     overwritten then cleaned; corrupt file fails closed until mtime
+        #     ages out; clear never removes a foreign record.
+        rid_foreign = "ft_watch_foreign_mrl_s17"
+        rra_proof.make_run_fixture(roots[0], "mrl", rid_foreign)
+        active_path = shared / "proof_active.json"
+        foreign = {"pid": os.getpid() + 1, "run_id": "other_proof",
+                   "gate_mb": 8000, "started_utc": iso_utc(),
+                   "heartbeat_utc": iso_utc()}
+        atomic_json(active_path, foreign)
+        before = len(runs_seen)
+        summary = watch_pass(roots, state, args, free_fn=lambda: 1 << 20,
+                             proof_runner=counting_runner,
+                             sleep_fn=lambda s: None, event_log=log)
+        require(summary["deferred"] >= 1 and len(runs_seen) == before and
+                json.loads(active_path.read_text()) == foreign,
+                f"fresh foreign proof_active did not block: {summary}")
+        stamp = parse_utc_seconds(foreign["heartbeat_utc"])
+        require(proof_active_fresh(shared, now=stamp + 179)[0] is True and
+                proof_active_fresh(shared, now=stamp + 180)[0] is False,
+                "proof_active TTL boundary wrong")
+        require(clear_proof_active(shared) is False and active_path.is_file(),
+                "clear removed a foreign proof_active record")
+        foreign["heartbeat_utc"] = datetime.fromtimestamp(
+            time.time() - 181, tz=timezone.utc).isoformat()
+        atomic_json(active_path, foreign)
+        summary = watch_pass(roots, state, args, free_fn=lambda: 1 << 20,
+                             proof_runner=counting_runner,
+                             sleep_fn=lambda s: None, event_log=log)
+        require(rid_foreign in runs_seen and not active_path.exists(),
+                f"stale foreign proof_active not reclaimed: {summary}")
+        active_path.write_text("corrupt-not-json")
+        require(proof_active_fresh(shared)[0] is True,
+                "corrupt fresh-mtime proof_active not fail-closed")
+        os.utime(active_path, (time.time() - 181, time.time() - 181))
+        require(proof_active_fresh(shared)[0] is False,
+                "corrupt aged proof_active still fresh")
+        active_path.unlink()
+        checks["mutex_foreign_proof_active_blocks_stale_overwritten"] = True
+
+        # 16. Admission lock held elsewhere -> defer, no proof, no record.
+        rid_busy = "ft_watch_lockbusy_mrl_s17"
+        rra_proof.make_run_fixture(roots[0], "mrl", rid_busy)
+        held = acquire_nb_lock(shared / "locks" / "admission.lock")
+        require(held is not None, "selftest could not hold admission lock")
+        try:
+            before = len(runs_seen)
+            summary = watch_pass(roots, state, args, free_fn=lambda: 1 << 20,
+                                 proof_runner=counting_runner,
+                                 sleep_fn=lambda s: None, event_log=log)
+            require(summary["deferred"] >= 1 and len(runs_seen) == before and
+                    not (shared / "proof_active.json").exists(),
+                    f"proof ran while admission lock busy: {summary}")
+        finally:
+            release_lock(held)
+        events = [json.loads(line) for line in
+                  (state / "proof_watch_events.jsonl").read_text().splitlines()]
+        require(any(e["event"] == "defer" and e.get("why") ==
+                    "admission_lock_busy" for e in events),
+                "lock-busy defer not logged")
+        checks["admission_lock_busy_defers"] = True
+
+        # 17. Lock order: GPU recheck under the lock with no record yet;
+        #     record claimed before release; lock free while proof runs;
+        #     record cleaned afterwards. Static source order matches.
+        rid_order = "ft_watch_lockorder_mrl_s17"
+        run_order, *_ = rra_proof.make_run_fixture(roots[0], "mrl", rid_order)
+        lock_path = shared / "locks" / "admission.lock"
+        probes, observed = [], {}
+
+        def probing_free():
+            handle = acquire_nb_lock(lock_path)
+            probes.append({"lock_held": handle is None,
+                           "record_exists": (shared / "proof_active.json").exists()})
+            release_lock(handle)
+            return 1 << 20
+
+        def order_runner(run_dir):
+            handle = acquire_nb_lock(lock_path)
+            observed["lock_free_during_proof"] = handle is not None
+            release_lock(handle)
+            observed["record"] = json.loads(
+                (shared / "proof_active.json").read_text())
+            return fixture_runner(run_dir)
+
+        watch_pass(roots, state, args, free_fn=probing_free,
+                   proof_runner=order_runner, sleep_fn=lambda s: None,
+                   event_log=log)
+        require(probes and all(p["lock_held"] and not p["record_exists"]
+                               for p in probes),
+                f"recheck not under lock or record written too early: {probes}")
+        require(observed.get("lock_free_during_proof") is True,
+                "admission lock still held while proof ran")
+        record = observed.get("record") or {}
+        require(record.get("pid") == os.getpid() and
+                record.get("run_id") == rid_order and
+                record.get("gate_mb") == gate_for_run(run_order, 8000) and
+                record.get("started_utc") and record.get("heartbeat_utc"),
+                f"proof_active record fields wrong: {record}")
+        require(not (shared / "proof_active.json").exists(),
+                "proof_active not cleaned after proof")
+        import inspect
+        src = inspect.getsource(watch_pass)
+        positions = [src.index(token) for token in
+                     ("acquire_nb_lock(", "scheduler_worker_running(",
+                      "proof_active_fresh(", "write_proof_active(",
+                      "release_lock(", "run_proof_with_heartbeat(")]
+        require(positions == sorted(positions),
+                f"lock order violated in watch_pass source: {positions}")
+        checks["lock_order_check_claim_release_run"] = True
+
+        # 18. Heartbeat refreshes every interval while the proof runs; the
+        #     record is removed on normal exit and on runner exception.
+        rid_beat = "ft_watch_heartbeat_mrl_s17"
+        rra_proof.make_run_fixture(roots[0], "mrl", rid_beat)
+        seen = {}
+
+        def slow_runner(run_dir):
+            seen["first"] = json.loads(
+                (shared / "proof_active.json").read_text())
+            time.sleep(0.25)
+            seen["last"] = json.loads(
+                (shared / "proof_active.json").read_text())
+            return fixture_runner(run_dir)
+
+        watch_pass(roots, state, args, free_fn=lambda: 1 << 20,
+                   proof_runner=slow_runner, sleep_fn=lambda s: None,
+                   event_log=log, heartbeat_seconds=0.05)
+        require(parse_utc_seconds(seen["last"]["heartbeat_utc"]) >
+                parse_utc_seconds(seen["first"]["heartbeat_utc"]) and
+                seen["last"]["started_utc"] == seen["first"]["started_utc"],
+                f"heartbeat not refreshed during proof: {seen}")
+        require(not (shared / "proof_active.json").exists(),
+                "proof_active not cleaned after normal exit")
+        rid_exc = "ft_watch_exc_mrl_s17"
+        rra_proof.make_run_fixture(roots[0], "mrl", rid_exc)
+
+        def raising_runner(run_dir):
+            require((shared / "proof_active.json").is_file(),
+                    "record missing while proof runs")
+            raise RuntimeError("synthetic proof crash")
+
+        raised = False
+        try:
+            watch_pass(roots, state, args, free_fn=lambda: 1 << 20,
+                       proof_runner=raising_runner, sleep_fn=lambda s: None,
+                       event_log=log)
+        except RuntimeError:
+            raised = True
+        require(raised and not (shared / "proof_active.json").exists(),
+                "proof_active not cleaned after runner exception")
+        checks["proof_active_heartbeat_and_exception_cleanup"] = True
+
     report = {"schema": SCHEMA, "mode": "synthetic_selftest",
               "status": "PASS" if all(checks.values()) else "FAIL",
               "checks": checks, "n_checks": len(checks),
@@ -597,6 +1021,10 @@ def main() -> int:
     mode.add_argument("--selftest", action="store_true")
     parser.add_argument("--roots", nargs="+", default=DEFAULT_ROOTS)
     parser.add_argument("--state-dir", type=Path, default=Path(DEFAULT_STATE_DIR))
+    parser.add_argument("--scheduler-state-dir", type=Path,
+                        default=Path(DEFAULT_SCHEDULER_STATE_DIR),
+                        help="shared scheduler_state dir (admission.lock, "
+                             "worker progress, proof_active.json)")
     parser.add_argument("--python", default=sys.executable)
     parser.add_argument("--rra-proof", type=Path,
                         default=Path(__file__).resolve().with_name("rra_proof.py"))
