@@ -24,6 +24,7 @@
     "dryrun_nonformal_canonical_guard_passed": true,
     "dryrun_real_cli_cuda_guard_passed": true,
     "crispr_split_evidence_fail_closed_contract_passed": true,
+    "four_runner_proof_contract_static_audit_passed": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
