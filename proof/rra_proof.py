@@ -472,6 +472,16 @@ def run_proof(run_dir: Path, output_dir: Path, backend, device: str,
     output_dir.mkdir(parents=True, exist_ok=True)
     log_lines = [f"rra_proof {SCHEMA} start {time.strftime('%Y-%m-%dT%H:%M:%S%z')}"]
     checks, reasons = {}, []
+    # Always record the input SHA map, even when validation fails early, so
+    # downstream watchers can skip unchanged deterministic failures.
+    input_shas = {}
+    for name in REQUIRED_RUN_FILES:
+        candidate = Path(run_dir) / name
+        if candidate.is_file():
+            try:
+                input_shas[name] = sha256_file(candidate)
+            except OSError:
+                pass
 
     def note(message):
         log_lines.append(message)
@@ -642,7 +652,7 @@ def run_proof(run_dir: Path, output_dir: Path, backend, device: str,
         "independent_metrics": {"primary": independent,
                                 "secondary": independent_secondary},
         "bindings": {
-            "input_files": ctx["input_sha256"] if ctx else {},
+            "input_files": ctx["input_sha256"] if ctx else input_shas,
             "ledger_row_sha256": ctx["ledger_row_sha256"] if ctx else None,
             "output_files": {},
         },

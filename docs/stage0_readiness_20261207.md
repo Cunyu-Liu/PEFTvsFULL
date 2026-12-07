@@ -16,7 +16,7 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 - 队列：808 格；S0=120 可派发，348 个 RNA-Sc 后续格为 `PENDING_S0`，S0 闭合前 fail-closed。
 - 调度器：300 秒轮询、free≥gate+2048 MiB、单重任务、三振隔离、OOM 冷却、独立 ledger、不发送信号给其他项目。
 - 同步：辅机只把 result/plateau/split_evidence/head.pt/job/log 与 ledger slice 写入共享桥；best.ckpt 永不跨桥；主机 watcher 校验 SHA、5 GB 水位和 `_ra_` 项目后缀。
-- Proof：`proof/rra_proof.py` 已实现独立 test-only prediction proof；合成自测 9/9 PASS，真实 GPU proof 待 dry-run 后执行。
+- Proof：`proof/rra_proof.py` 已实现独立 test-only prediction proof（9/9 PASS）；`proof/rra_proof_watch.py` 已实现串行 proof 监督器（12/12 PASS）。真实 GPU proof 待 dry-run 后执行，且不与训练 scheduler 并发。
 - Git：本地/主机 `main` 提交 `0cdf5ab`；辅机精简分支 `secondary-20261207` 提交 `c52801e`，均未包含密码、checkpoint、预测 NPZ 或运行日志。
 
 ## 风险与阻塞

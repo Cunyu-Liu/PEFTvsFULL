@@ -44,6 +44,10 @@ $PY sync/rra_sync.py --watch --interval 300
 # 独立 proof（GPU 空闲时）
 $PY proof/rra_proof.py --run-dir <run-dir> --output-dir <proof-dir> \
   --device cuda:0 --ledger /root/rna_resource_adaptation/ledger.jsonl
+
+# 训练 scheduler 退出后，串行补齐 proof；不要与训练 scheduler 同时运行
+$PY proof/rra_proof_watch.py --watch --device cuda:0 \
+  --ledger /root/rna_resource_adaptation/ledger.jsonl
 ```
 
 ## 主机命令

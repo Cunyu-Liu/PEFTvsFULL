@@ -6,6 +6,11 @@ run packages into the canonical root:
 
     <canonical>/results/<rid>/{result.json,plateau.json,split_evidence.json,
                                job.json,head.pt}
+    plus audit copies of {proof.json,evaluation_summary.json,test_manifest.json,
+                          proof_log.txt} when present
+    <canonical>/proof/<rid>/{evaluation_summary.json,
+                             per_sample_test_predictions.npz,test_manifest.json,
+                             proof.json,proof_log.txt}   (when present)
     <canonical>/logs/<rid>/log.txt
     <canonical>/manifests/<rid>.manifest.json   (bridge manifest copy)
     <canonical>/manifests/_import_state.json    (idempotency state)
@@ -25,7 +30,13 @@ Guarantees:
 - disk watermark: canonical free space below --min-free-gb (default 5GB) or an
   unreadable statvfs pauses the pass (fail closed);
 - never overwrites unrelated files: writes are confined to the paths above,
-  keyed by RID; best.ckpt never crosses the bridge and is never imported.
+  keyed by RID; best.ckpt never crosses the bridge and is never imported;
+- acceptance: a run is canonical accepted ONLY when proof.json is present and
+  passes (rra_proof.py "pass": true, or legacy status/verdict PASS). A non-PASS
+  proof is still imported as rejected evidence (proof_status=rejected_evidence,
+  canonical_accepted=false); runs without proof keep the legacy behavior
+  (proof_status=no_proof, canonical_accepted=null). The NPZ prediction file is
+  SHA-verified and size-capped like every other payload file.
 
 Usage:
     python rra_primary_watch.py --once
@@ -50,6 +61,7 @@ import rra_sync as base  # noqa: E402  (shared contract/helpers, same directory)
 DEFAULT_CANONICAL = Path('/home/cunyuliu/rna-resource-adaptation')
 IMPORT_RECEIPT_SCHEMA = 'rra_sync_import_v1'
 RESULT_FILES = ('result.json', 'plateau.json', 'split_evidence.json', 'job.json', 'head.pt')
+PROOF_AUDIT_FILES = ('proof.json', 'evaluation_summary.json', 'test_manifest.json', 'proof_log.txt')
 STATE_NAME = '_import_state.json'
 REPORT_NAME = '_watch_report.json'
 WATCH_LOCK_NAME = '_watch.lock'
@@ -138,17 +150,46 @@ def verify_package(bridge, rid, manifest, rid_prefix=base.RID_PREFIX):
 
 
 def _dest_map(canonical, rid, manifest):
-    """Bridge file name -> canonical destination for every present payload file."""
+    """Bridge file name -> canonical destination tuple for every present file.
+    Proof artifacts land in proof/<rid>/; the four text proof files additionally
+    get an audit copy in results/<rid>/ (the NPZ stays proof-only)."""
     canonical = Path(canonical)
     dest = {}
     for name, meta in (manifest.get('files') or {}).items():
         if not meta.get('present'):
             continue
         if name == 'log.txt':
-            dest[name] = canonical / 'logs' / rid / 'log.txt'
+            dest[name] = (canonical / 'logs' / rid / 'log.txt',)
+        elif name in base.PROOF_FILE_NAMES:
+            targets = [canonical / 'proof' / rid / name]
+            if name in PROOF_AUDIT_FILES:
+                targets.append(canonical / 'results' / rid / name)
+            dest[name] = tuple(targets)
         elif name in RESULT_FILES:
-            dest[name] = canonical / 'results' / rid / name
+            dest[name] = (canonical / 'results' / rid / name,)
     return dest
+
+
+def _acceptance(bridge, rid, manifest):
+    """Canonical acceptance is derived from the SHA-verified proof.json itself,
+    never from the manifest's observability field. Non-PASS => rejected
+    evidence (imported, but canonical_accepted=False)."""
+    meta = (manifest.get('files') or {}).get('proof.json') or {}
+    if not meta.get('present'):
+        return {'proof_status': 'no_proof', 'proof_verdict': None,
+                'canonical_accepted': None}
+    proof_path = Path(bridge) / 'runs' / rid / 'proof.json'
+    verdict = base.proof_verdict(proof_path)
+    try:
+        doc = base.load_json(proof_path)
+        proof_rid = doc.get('run_id') if isinstance(doc, dict) else None
+    except (OSError, ValueError):
+        proof_rid = None
+    if proof_rid is not None and proof_rid != rid:
+        verdict = 'RID_MISMATCH'
+    accepted = verdict == 'PASS'
+    return {'proof_status': 'accepted' if accepted else 'rejected_evidence',
+            'proof_verdict': verdict, 'canonical_accepted': accepted}
 
 
 def _already_imported(canonical, rid, manifest, manifest_sha):
@@ -160,10 +201,11 @@ def _already_imported(canonical, rid, manifest, manifest_sha):
     entry = state.get(rid)
     if not entry or entry.get('manifest_sha256') != manifest_sha:
         return False
-    for name, dest in _dest_map(canonical, rid, manifest).items():
+    for name, dests in _dest_map(canonical, rid, manifest).items():
         meta = manifest['files'][name]
-        if not dest.is_file() or base.sha256_file(dest) != meta['sha256']:
-            return False
+        for dest in dests:
+            if not dest.is_file() or base.sha256_file(dest) != meta['sha256']:
+                return False
     manifest_copy = Path(canonical) / 'manifests' / f'{rid}.manifest.json'
     if not manifest_copy.is_file() or base.sha256_file(manifest_copy) != manifest_sha:
         return False
@@ -238,8 +280,10 @@ def import_package(canonical, bridge, rid, manifest, manifest_sha, job):
     canonical, bridge = Path(canonical), Path(bridge)
     pkg = bridge / 'runs' / rid
     dest_map = _dest_map(canonical, rid, manifest)
-    for name, dest in dest_map.items():
-        base.atomic_write_bytes(dest, (pkg / name).read_bytes())
+    for name, dests in dest_map.items():
+        data = (pkg / name).read_bytes()
+        for dest in dests:
+            base.atomic_write_bytes(dest, data)
     manifest_bytes = (pkg / 'manifest.json').read_bytes()
     base.atomic_write_bytes(canonical / 'manifests' / f'{rid}.manifest.json', manifest_bytes)
     n_appended = 0
@@ -248,6 +292,7 @@ def import_package(canonical, bridge, rid, manifest, manifest_sha, job):
         rows = [json.loads(x) for x in
                 (bridge / 'ledger' / f'{rid}.jsonl').read_text().splitlines()]
         n_appended = merge_ledger_slice(canonical, rid, rows)
+    acceptance = _acceptance(bridge, rid, manifest)
     receipt = {
         'schema': IMPORT_RECEIPT_SCHEMA,
         'project': base.PROJECT,
@@ -262,6 +307,7 @@ def import_package(canonical, bridge, rid, manifest, manifest_sha, job):
         'protocol_warnings': manifest.get('protocol_warnings', []),
         'imported_utc': base.utc(),
         'import_host': socket.gethostname(),
+        **acceptance,
     }
     base.atomic_json(canonical / 'proof' / f'{rid}.sync_import.json', receipt)
     state_path = canonical / 'manifests' / STATE_NAME
@@ -271,10 +317,12 @@ def import_package(canonical, bridge, rid, manifest, manifest_sha, job):
         state = {}
     state[rid] = {'manifest_sha256': manifest_sha, 'imported_utc': receipt['imported_utc'],
                   'files': {name: meta['sha256'] for name, meta in manifest['files'].items()
-                            if meta.get('present')}}
+                            if meta.get('present')},
+                  **acceptance}
     base.atomic_json(state_path, state)
-    return {'rid': rid, 'action': 'imported', 'files': len(dest_map),
-            'ledger_rows_appended': n_appended}
+    return {'rid': rid, 'action': 'imported',
+            'files': sum(len(d) for d in dest_map.values()),
+            'ledger_rows_appended': n_appended, **acceptance}
 
 
 def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
@@ -290,6 +338,7 @@ def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
         report['paused'] = True
         report['pause_reason'] = f'canonical free {free}GB < {min_free_gb}GB (or unreadable)'
         report['n_imported'] = report['n_up_to_date'] = report['n_rejected'] = 0
+        report['n_accepted'] = report['n_rejected_evidence'] = 0
         return report
     runs_dir = bridge / 'runs'
     packages = sorted(runs_dir.glob('*/manifest.json')) if runs_dir.is_dir() else []
@@ -325,6 +374,10 @@ def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
     report['n_imported'] = len(report['imported'])
     report['n_up_to_date'] = len(report['up_to_date'])
     report['n_rejected'] = len(report['rejected'])
+    report['n_accepted'] = sum(1 for o in report['imported']
+                               if o.get('proof_status') == 'accepted')
+    report['n_rejected_evidence'] = sum(1 for o in report['imported']
+                                        if o.get('proof_status') == 'rejected_evidence')
     for sub in ('results', 'logs', 'proof', 'manifests'):
         (canonical / sub).mkdir(parents=True, exist_ok=True)
     try:
@@ -360,7 +413,7 @@ def selftest():
         canonical = Path(td) / 'canonical'
         rid = fx['rid']
         report = base.sync_pass(fx['runs_root'], bridge, fx['ledger'])
-        assert report['n_synced'] == 1 and report['n_errors'] == 0
+        assert report['n_synced'] == 3 and report['n_errors'] == 0
 
         # Unrelated files that must survive every pass untouched.
         (canonical / 'results').mkdir(parents=True)
@@ -371,26 +424,61 @@ def selftest():
         pred_proof.write_text('{"owned_by":"proof_worker"}')
 
         r1 = watch_pass(bridge, canonical)
-        assert not r1['paused'] and r1['n_imported'] == 1 and r1['n_rejected'] == 0, r1
-        for name in base.SYNC_FILE_NAMES:
-            dest = (canonical / 'logs' / rid / 'log.txt' if name == 'log.txt'
-                    else canonical / 'results' / rid / name)
+        assert not r1['paused'] and r1['n_imported'] == 3 and r1['n_rejected'] == 0, r1
+        assert r1['n_accepted'] == 1 and r1['n_rejected_evidence'] == 1
+        for name in ('result.json', 'plateau.json', 'split_evidence.json', 'job.json', 'head.pt'):
+            dest = canonical / 'results' / rid / name
             assert dest.is_file(), name
             assert base.sha256_file(dest) == base.sha256_file(bridge / 'runs' / rid / name)
+        assert (canonical / 'logs' / rid / 'log.txt').is_file()
+        # Full PASS proof set: proof/<rid>/ holds all five; results/<rid>/ holds
+        # the four text audit copies but NOT the NPZ.
+        for name in base.PROOF_FILE_NAMES:
+            dest = canonical / 'proof' / rid / name
+            assert dest.is_file(), name
+            assert base.sha256_file(dest) == base.sha256_file(bridge / 'runs' / rid / name)
+        for name in PROOF_AUDIT_FILES:
+            assert (canonical / 'results' / rid / name).is_file(), name
+        assert not (canonical / 'results' / rid / 'per_sample_test_predictions.npz').exists()
         assert not list(canonical.rglob('best.ckpt')) and not list(canonical.rglob('*.ckpt'))
         assert unrelated.read_text() == 'other-project-data'
         assert pred_proof.read_text() == '{"owned_by":"proof_worker"}'
         receipt = base.load_json(canonical / 'proof' / f'{rid}.sync_import.json')
         assert receipt['schema'] == IMPORT_RECEIPT_SCHEMA and receipt['rid'] == rid
+        assert receipt['proof_status'] == 'accepted' and receipt['canonical_accepted'] is True
+        assert receipt['proof_verdict'] == 'PASS'
         ledger_lines = (canonical / 'ledger.jsonl').read_text().splitlines()
         rows = [json.loads(x) for x in ledger_lines]
         assert len(rows) == 2 and all(r['run_id'] == rid for r in rows)
         assert rid.startswith('ft_') and rid.endswith('_ra_s0')
         checks.append('real_queue_ft_ra_job_imported')
+        checks.append('proof_package_imported_accepted')
         checks.append('import_sha_verified_no_overwrite')
 
+        # Backward compat: no-proof run imports exactly like before, no
+        # acceptance claim, no proof/<rid>/ directory created.
+        rid_np = fx['rid_noproof']
+        assert (canonical / 'results' / rid_np / 'result.json').is_file()
+        assert not (canonical / 'proof' / rid_np).exists()
+        r_np = base.load_json(canonical / 'proof' / f'{rid_np}.sync_import.json')
+        assert r_np['proof_status'] == 'no_proof' and r_np['canonical_accepted'] is None
+        checks.append('no_proof_backward_compatible')
+
+        # FAIL proof: imported as rejected evidence, never canonical accepted.
+        rid_fail = fx['rid_fail']
+        assert (canonical / 'proof' / rid_fail / 'proof.json').is_file()
+        assert (canonical / 'results' / rid_fail / 'proof.json').is_file()
+        assert not (canonical / 'proof' / rid_fail / 'per_sample_test_predictions.npz').exists()
+        r_fail = base.load_json(canonical / 'proof' / f'{rid_fail}.sync_import.json')
+        assert r_fail['proof_status'] == 'rejected_evidence'
+        assert r_fail['canonical_accepted'] is False and r_fail['proof_verdict'] == 'FAIL'
+        state = base.load_json(canonical / 'manifests' / STATE_NAME)
+        assert state[rid_fail]['canonical_accepted'] is False
+        assert state[rid]['canonical_accepted'] is True
+        checks.append('fail_proof_rejected_evidence_not_accepted')
+
         r2 = watch_pass(bridge, canonical)
-        assert r2['n_imported'] == 0 and r2['n_up_to_date'] == 1
+        assert r2['n_imported'] == 0 and r2['n_up_to_date'] == 3
         assert (canonical / 'ledger.jsonl').read_text().splitlines() == ledger_lines
         checks.append('idempotent_second_pass_ledger_dedup')
 
@@ -416,6 +504,21 @@ def selftest():
         pkg_result.write_bytes(original)
         checks.append('size_mismatch_rejected')
 
+        # Same-length tamper of the NPZ and of proof.json: SHA gate rejects,
+        # canonical copies stay intact.
+        for name in ('per_sample_test_predictions.npz', 'proof.json'):
+            src = bridge / 'runs' / rid / name
+            blob = src.read_bytes()
+            dest = canonical / 'proof' / rid / name
+            kept = dest.read_bytes()
+            src.write_bytes(blob[:-1] + bytes([blob[-1] ^ 0xFF]))
+            rt = watch_pass(bridge, canonical)
+            assert rt['n_imported'] == 0
+            assert any('sha256 mismatch' in x['reason'] for x in rt['rejected'])
+            assert dest.read_bytes() == kept
+            src.write_bytes(blob)
+        checks.append('proof_artifact_tamper_rejected')
+
         # Republished run (attempt 2) is re-imported; ledger stays deduped.
         result = json.loads((fx['run_dir'] / 'result.json').read_text())
         result['best_val'] = 0.72
@@ -427,6 +530,21 @@ def selftest():
         assert json.loads(canonical_result.read_text())['best_val'] == 0.72
         assert (canonical / 'ledger.jsonl').read_text().splitlines() == ledger_lines
         checks.append('republished_run_reimported')
+
+        # FAIL -> PASS proof upgrade: republished package is re-imported and
+        # only then becomes canonical accepted.
+        fail_proof_path = fx['run_dir_fail'] / 'proof.json'
+        fp = json.loads(fail_proof_path.read_text())
+        fp['pass'] = True
+        fp['reasons'] = []
+        fail_proof_path.write_text(json.dumps(fp))
+        rs2 = base.sync_pass(fx['runs_root'], bridge, fx['ledger'])
+        assert rs2['n_synced'] == 1
+        r4b = watch_pass(bridge, canonical)
+        assert r4b['n_imported'] == 1 and r4b['n_accepted'] == 1
+        r_fail2 = base.load_json(canonical / 'proof' / f'{rid_fail}.sync_import.json')
+        assert r_fail2['canonical_accepted'] is True and r_fail2['proof_verdict'] == 'PASS'
+        checks.append('fail_to_pass_upgrade_reimport_accepted')
 
         # Foreign ft_ job WITHOUT the _ra_ out_suffix: passes the prefix gate
         # but is refused by job-schema project isolation, even with a valid
