@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/
+scheduler_state/
+manifests/
+proof/selftest_*/
+*.log
+*.tmp
+项目优化完整提示词_RNA_LM资源感知适配与模型替代_20261207.md

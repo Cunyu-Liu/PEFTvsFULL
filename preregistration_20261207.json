@@ -1,0 +1,178 @@
+{
+  "preregistration_id": "RNA-LM-RESOURCE-SUBSTITUTION-20261207",
+  "version": "1.0",
+  "status": "frozen",
+  "frozen_at": "2026-12-07T15:43:26+08:00",
+  "timezone": "Asia/Shanghai",
+  "objective": "Determine when larger PEFT models substitute for smaller Full-FT models in RNA language models under joint label and compute budgets, and whether task-conditioned decision rules generalize across model families.",
+  "claim_boundaries": [
+    "Substitution is not statistical equivalence.",
+    "E1/F/G are preliminary case studies, not confirmatory evidence.",
+    "Shared-GPU wall time is exploratory unless collected in a controlled timing block.",
+    "No negative result will be reframed as a positive substitution claim.",
+    "Any design change after freezing requires a dated amendment and reason."
+  ],
+  "hypotheses": {
+    "H1": "Larger PEFT models can reach smaller Full-FT reference performance with fewer labels in a subset of RNA tasks, and the effect replicates across at least two model families.",
+    "H2": "The substitution boundary is jointly determined by scale gap, strategy/rank, tuned LR, task signal, split and resource budget; no single factor explains all tasks.",
+    "H3": "Optimization reachability, low-rank capacity, regularization/retention and task signal make distinct, testable predictions about substitution and non-substitution.",
+    "H4": "A preregistered resource-aware decision rule can outperform fixed LoRA, fixed Full and simple size-based rules on held-out tasks and model families."
+  },
+  "model_ladder": {
+    "core_families": [
+      {
+        "family_id": "rinalmo",
+        "models": [
+          {"id": "RiNALMo-micro", "params_m": 33.4, "role": "small_reference"},
+          {"id": "RiNALMo-mega", "params_m": 148.0, "role": "small_reference_or_candidate"},
+          {"id": "RiNALMo-650M", "params_m": 650.0, "role": "large_candidate"}
+        ],
+        "source": "official RiNALMo repository and Zenodo weights",
+        "license": "code Apache-2.0; weights CC-BY-4.0"
+      },
+      {
+        "family_id": "rna-sc-controlled",
+        "models": [
+          {"id": "RNA-Sc-30M", "params_m": 33.2, "role": "small_reference"},
+          {"id": "RNA-Sc-100M", "params_m": 91.6, "role": "small_reference_or_candidate"},
+          {"id": "RNA-Sc-300M", "params_m": 302.1, "role": "large_candidate"}
+        ],
+        "source": "user-controlled RNA-Sc checkpoints",
+        "license": "user-controlled derived research assets"
+      }
+    ],
+    "external_validation": [
+      {"id": "RNA-FM", "params_m": 99.5, "role": "external_large_candidate_vs_RiNALMo-micro"},
+      {"id": "ERNIE-RNA", "params_m": 85.7, "role": "external_large_candidate_vs_RiNALMo-micro"},
+      {"id": "SpliceBERT", "params_m": 19.7, "role": "external_splicing_validation"}
+    ]
+  },
+  "tasks": [
+    {"id": "modification", "metric": "m6A AUC", "granularity": "per-seq", "low_signal_floor": 0.55},
+    {"id": "mrl", "metric": "Pearson r", "granularity": "per-seq", "low_signal_floor": 0.10},
+    {"id": "secondary-structure", "metric": "pair-F1", "granularity": "per-base", "low_signal_floor": 0.20},
+    {"id": "crispr-off-target", "metric": "PR-AUC", "granularity": "per-seq", "low_signal_floor": 0.20}
+  ],
+  "splits": ["random", "family"],
+  "seeds": {
+    "main": [17, 29, 43],
+    "confirmation": [101, 127],
+    "all": [17, 29, 43, 101, 127]
+  },
+  "label_budgets": [1000, 2000, 3000],
+  "strategies": {
+    "primary": ["full", "lora"],
+    "lora_rank": 8,
+    "lora_alpha": 4,
+    "secondary_mechanism_only": ["dora", "ia3"]
+  },
+  "lr_policy": {
+    "existing_models": {
+      "models": ["RiNALMo-micro", "RiNALMo-mega", "RiNALMo-650M", "RNA-FM", "ERNIE-RNA"],
+      "source": "data/reference_targets_tuned_20261125.csv",
+      "source_sha256": "aa70fb4b157f3672ab5b2c9352c1cf7e533f4dadd0e59d95bfae53a62d3d1c89",
+      "rule": "Use the validation-selected LR for the exact model x task x split x strategy key; never select on test."
+    },
+    "rna_sc_tuning": {
+      "models": ["RNA-Sc-30M", "RNA-Sc-100M", "RNA-Sc-300M"],
+      "n_train": 1000,
+      "seed": 17,
+      "full_lr_grid": [1e-5, 3e-5, 1e-4],
+      "lora_lr_grid": [1e-4, 3e-4, 1e-3],
+      "selection_metric": "validation metric only",
+      "tie_break": "lower LR, then earlier checkpoint"
+    }
+  },
+  "training_protocol": {
+    "runner": "rnafteval",
+    "optimizer": "AdamW",
+    "batch_size": 8,
+    "max_epochs": 10,
+    "checkpoint_selection": "best validation metric",
+    "early_stopping": "rnafteval bestval convergence defaults",
+    "max_len": "task default",
+    "resume": true,
+    "no_preemption": true,
+    "record": ["actual_n", "requested_n", "steps", "tokens", "wall_seconds", "gpu_hours", "peak_memory_mb", "checkpoint_bytes", "inference_latency_ms"]
+  },
+  "comparisons": [
+    {"id": "C1", "candidate": "RiNALMo-650M", "candidate_strategy": "lora", "reference": "RiNALMo-mega", "reference_strategy": "full", "family": "rinalmo", "tier": "core"},
+    {"id": "C2", "candidate": "RiNALMo-mega", "candidate_strategy": "lora", "reference": "RiNALMo-micro", "reference_strategy": "full", "family": "rinalmo", "tier": "core"},
+    {"id": "C3", "candidate": "RNA-Sc-300M", "candidate_strategy": "lora", "reference": "RNA-Sc-100M", "reference_strategy": "full", "family": "rna-sc-controlled", "tier": "core"},
+    {"id": "C4", "candidate": "RNA-Sc-100M", "candidate_strategy": "lora", "reference": "RNA-Sc-30M", "reference_strategy": "full", "family": "rna-sc-controlled", "tier": "core"},
+    {"id": "C5", "candidate": "RNA-FM", "candidate_strategy": "lora", "reference": "RiNALMo-micro", "reference_strategy": "full", "family": "external", "tier": "external"},
+    {"id": "C6", "candidate": "ERNIE-RNA", "candidate_strategy": "lora", "reference": "RiNALMo-micro", "reference_strategy": "full", "family": "external", "tier": "external"}
+  ],
+  "reference_policy": {
+    "existing_reference": "For C1/C2/C5/C6, use the matching smaller Full-FT per-seed test value from the archived validation-tuned table at full training data.",
+    "new_reference": "For C3/C4, run RNA-Sc-30M and RNA-Sc-100M Full-FT at full training data with the frozen tuned LR for all five seeds.",
+    "confirmation_reference": "For confirmation seeds 101/127, run the matching smaller Full-FT reference for the confirmation subset.",
+    "no_test_tuning": true
+  },
+  "estimands": {
+    "primary": "actual_n_ratio = actual_n_candidate_to_reference / actual_n_reference_full_data",
+    "secondary": ["gpu_hours_ratio", "peak_memory_ratio", "checkpoint_bytes_ratio", "inference_latency_ratio"],
+    "substitution_event": "Candidate reaches the matching per-seed Full-FT reference test metric within the absolute near-match margin at a lower actual_n.",
+    "near_match_margin_abs": 0.02,
+    "right_censoring": "If the candidate does not reach the reference by n=3000, retain as right-censored; do not impute zero or infinity.",
+    "low_signal": "If the Full-FT reference is at or below the task floor, the unit is descriptive only and excluded from confirmatory counts."
+  },
+  "statistics": {
+    "seed_unit": "paired seed",
+    "primary_summary": "median actual_n_ratio across main seeds with paired-seed bootstrap 95% CI",
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 20261207,
+    "multiplicity": "Holm correction across 4 core comparisons x 4 tasks x 2 splits = 32 primary units",
+    "equivalence": "TOST with absolute margin 0.02 only when explicitly reported; CI covering zero is not equivalence.",
+    "sensitivity": ["reached-only", "right-censored survival", "exclude low-signal", "controlled-time subset"]
+  },
+  "experiment_stages": [
+    {"id": "S0", "name": "RNA-Sc LR calibration", "jobs": 120, "purpose": "Freeze RNA-Sc validation-only LR before label curves."},
+    {"id": "S1", "name": "Core candidate label curves", "jobs": 288, "purpose": "C1-C4 on four tasks, two splits, three main seeds, three label budgets."},
+    {"id": "S2", "name": "RNA-Sc full-data references", "jobs": 80, "purpose": "C3-C4 smaller Full-FT references for all five seeds."},
+    {"id": "S3", "name": "Confirmation subset", "jobs": 128, "purpose": "Two extra seeds on modification and secondary-structure for C1-C4 plus matching references."},
+    {"id": "S4", "name": "External validation", "jobs": 72, "purpose": "C5-C6 on modification and secondary-structure, two splits, three main seeds, three label budgets."},
+    {"id": "S5", "name": "Same-scale mechanism subset", "jobs": 96, "purpose": "Full vs LoRA for RiNALMo-mega/650M and RNA-Sc-100M/300M on two tasks, two splits, three seeds at n=3000."},
+    {"id": "S6", "name": "Controlled timing subset", "jobs": 24, "purpose": "Repeat selected C1/C3 cells in a low-contention block for GPU-hours-to-target."}
+  ],
+  "success_criteria": {
+    "comparison_level": "At least two task-split units have median actual_n_ratio <= 0.80 and at least two of three main seeds reach the reference by n=2000.",
+    "project_level": "At least two core comparisons, including one from each family, meet comparison_level; at least one external comparison shows the same direction.",
+    "H2": "A scale x strategy interaction replicates in both families for at least one preregistered task after LR control.",
+    "H3": "At least one mechanism signature improves out-of-sample prediction of substitution over a task-only baseline.",
+    "H4": "The decision rule improves held-out near-best rate by at least 10 percentage points over the best simple baseline without increasing budget-violation rate."
+  },
+  "stop_and_redirect_rules": [
+    "If substitution disappears after symmetric tuned LR, stop the strategy-substitution mainline and pivot to optimization-aware resource adaptation.",
+    "If only one family supports substitution, retain as a preliminary case study and do not claim a general frontier.",
+    "If label savings exist but controlled GPU-hours-to-target does not, drop the compute-substitution claim and reassess novelty.",
+    "If the decision rule does not beat simple baselines, drop the general decision-rule claim.",
+    "If mechanism signatures cannot distinguish competing explanations, report boundaries only and do not claim causal mechanism."
+  ],
+  "compute_budget": {
+    "estimated_total_jobs": 808,
+    "estimated_gpu_hours_median": 320,
+    "estimated_gpu_hours_conservative": 720,
+    "estimated_calendar_days_two_servers": [10, 21],
+    "estimated_checkpoint_storage_gb": [400, 900],
+    "storage_root_secondary": "/root/rna_resource_adaptation",
+    "canonical_root_primary": "/home/cunyuliu/rna-resource-adaptation"
+  },
+  "execution": {
+    "training_server": "px2-jcy.matpool.com:29874",
+    "canonical_proof_server": "px2-jcy.matpool.com:29375",
+    "scheduler_poll_seconds": 300,
+    "memory_gates_mb": {
+      "small_30M_100M_micro": 8000,
+      "medium_mega_RNA-FM_ERNIE": 12000,
+      "large_300M_650M": 20000
+    },
+    "parallelism": "One heavy job per GPU; small jobs may share only when free memory exceeds the sum of gates.",
+    "sync": "rsync canonical JSON/CSV/logs and selected checkpoints from secondary to primary with SHA-256 manifest."
+  },
+  "artifacts": {
+    "per_cell": ["result.json", "ledger.jsonl", "proof.json", "config.json", "log.txt"],
+    "canonical_outputs": ["label_curves.csv", "substitution_events.csv", "frontier.csv", "mechanism_diagnostics.csv", "decision_rule_metrics.csv"],
+    "release_gate": "No public release until dataset and weight license audit is fully closed."
+  }
+}

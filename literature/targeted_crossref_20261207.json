@@ -1,0 +1,402 @@
+[
+  {
+    "query": "RiNALMo RNA language model",
+    "rows": [
+      {
+        "title": "RiNALMo: general-purpose RNA language models can generalize well on structure prediction tasks",
+        "year": 2025,
+        "venue": "Nature Communications",
+        "doi": "10.1038/s41467-025-60872-5",
+        "url": "https://doi.org/10.1038/s41467-025-60872-5"
+      },
+      {
+        "title": "LESS-PseU: A Language Model-Enhanced Semistacking Framework for RNA Pseudouridine Site Prediction",
+        "year": null,
+        "venue": "",
+        "doi": "10.1021/acs.jcim.6c02817.s001",
+        "url": "https://doi.org/10.1021/acs.jcim.6c02817.s001"
+      },
+      {
+        "title": "LncRNA-BERT: An RNA Language Model for Classifying Coding and Long Non-Coding RNA",
+        "year": 2025,
+        "venue": "",
+        "doi": "10.1101/2025.01.09.632168",
+        "url": "https://doi.org/10.1101/2025.01.09.632168"
+      },
+      {
+        "title": "CoBRA: Compound Binding Site Prediction using RNA Language Model",
+        "year": 2025,
+        "venue": "",
+        "doi": "10.1101/2025.09.03.673903",
+        "url": "https://doi.org/10.1101/2025.09.03.673903"
+      },
+      {
+        "title": "Prediction of RNA-protein interactions using a nucleotide language model",
+        "year": 2021,
+        "venue": "",
+        "doi": "10.1101/2021.04.27.441365",
+        "url": "https://doi.org/10.1101/2021.04.27.441365"
+      }
+    ]
+  },
+  {
+    "query": "BEACON Benchmark Comprehensive RNA Tasks",
+    "rows": [
+      {
+        "title": "BEACON: Benchmark for Comprehensive RNA Tasks and Language Models",
+        "year": 2024,
+        "venue": "",
+        "doi": "10.1101/2024.06.22.600190",
+        "url": "https://doi.org/10.1101/2024.06.22.600190"
+      },
+      {
+        "title": "BEACON: Benchmark for Comprehensive RNA Tasks and Language Models",
+        "year": 2024,
+        "venue": "Advances in Neural Information Processing Systems 37",
+        "doi": "10.52202/079017-2949",
+        "url": "https://doi.org/10.52202/079017-2949"
+      },
+      {
+        "title": "Optimizing GPT-4 for Internal Translation Tasks: A Comprehensive Multilingual Performance Benchmark",
+        "year": 2024,
+        "venue": "",
+        "doi": "10.36227/techrxiv.172651108.80814795/v1",
+        "url": "https://doi.org/10.36227/techrxiv.172651108.80814795/v1"
+      },
+      {
+        "title": "DRFormer: A Benchmark Model for RNA Sequence Downstream Tasks",
+        "year": 2025,
+        "venue": "Genes",
+        "doi": "10.3390/genes16030284",
+        "url": "https://doi.org/10.3390/genes16030284"
+      },
+      {
+        "title": "RRDB: a comprehensive and non-redundant benchmark for RNA–RNA docking and scoring",
+        "year": 2017,
+        "venue": "Bioinformatics",
+        "doi": "10.1093/bioinformatics/btx615",
+        "url": "https://doi.org/10.1093/bioinformatics/btx615"
+      }
+    ]
+  },
+  {
+    "query": "RNA-FM language model RNA secondary structure",
+    "rows": [
+      {
+        "title": "Using Unassigned NMR Chemical Shifts to Model RNA Secondary Structure",
+        "year": null,
+        "venue": "",
+        "doi": "10.1021/acs.jpca.2c00456.s001",
+        "url": "https://doi.org/10.1021/acs.jpca.2c00456.s001"
+      },
+      {
+        "title": "RNA-par: An RNA Exterior Loop Predicting Model for RNA Secondary Structure Prediction",
+        "year": 2022,
+        "venue": "",
+        "doi": "10.21203/rs.3.rs-2037841/v1",
+        "url": "https://doi.org/10.21203/rs.3.rs-2037841/v1"
+      },
+      {
+        "title": "RNA SECONDARY STRUCTURE PREDICTION TOOL",
+        "year": null,
+        "venue": "",
+        "doi": "10.31979/etd.v9y6-uzac",
+        "url": "https://doi.org/10.31979/etd.v9y6-uzac"
+      },
+      {
+        "title": "Incorporating RNA 3D Motifs into RNA secondary structure prediction",
+        "year": 2026,
+        "venue": "",
+        "doi": "10.64898/2026.12.04.771361",
+        "url": "https://doi.org/10.64898/2026.12.04.771361"
+      },
+      {
+        "title": "Equilibria in Ribosomal RNA Secondary Structure",
+        "year": 1986,
+        "venue": "Structure and Dynamics of RNA",
+        "doi": "10.1007/978-1-4684-5173-3_16",
+        "url": "https://doi.org/10.1007/978-1-4684-5173-3_16"
+      }
+    ]
+  },
+  {
+    "query": "ERNIE-RNA structure enhanced representations",
+    "rows": [
+      {
+        "title": "ERNIE-RNA: An RNA Language Model with Structure-enhanced Representations",
+        "year": 2024,
+        "venue": "",
+        "doi": "10.1101/2024.03.17.585376",
+        "url": "https://doi.org/10.1101/2024.03.17.585376"
+      },
+      {
+        "title": "ERNIE-RNA: an RNA language model with structure-enhanced representations",
+        "year": 2025,
+        "venue": "Nature Communications",
+        "doi": "10.1038/s41467-025-64972-0",
+        "url": "https://doi.org/10.1038/s41467-025-64972-0"
+      },
+      {
+        "title": "ERNIE-NLI: Analyzing the Impact of Domain-Specific External Knowledge on Enhanced Representations for NLI",
+        "year": 2021,
+        "venue": "Proceedings of Deep Learning Inside Out (DeeLIO): The 2nd Workshop on Knowledge Extraction and Integration for Deep Learning Architectures",
+        "doi": "10.18653/v1/2021.deelio-1.7",
+        "url": "https://doi.org/10.18653/v1/2021.deelio-1.7"
+      },
+      {
+        "title": "ERNIE-ViL: Knowledge Enhanced Vision-Language Representations through Scene Graphs",
+        "year": 2021,
+        "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "doi": "10.1609/aaai.v35i4.16431",
+        "url": "https://doi.org/10.1609/aaai.v35i4.16431"
+      },
+      {
+        "title": "Algorithm Development for the Enhanced Radiological Nuclear Inspection and Evaluation (ERNIE) Tool",
+        "year": 2013,
+        "venue": "",
+        "doi": "10.2172/1090010",
+        "url": "https://doi.org/10.2172/1090010"
+      }
+    ]
+  },
+  {
+    "query": "SpliceBERT RNA pre training",
+    "rows": [
+      {
+        "title": "Some effects of RNA precursors on development and maintenance of long-term memory: Hippocampal and cortical pre- and post-training application of RNA precursors",
+        "year": 1973,
+        "venue": "Psychopharmacologia",
+        "doi": "10.1007/bf00421404",
+        "url": "https://doi.org/10.1007/bf00421404"
+      },
+      {
+        "title": "Figure 2: Overview of pre-training, further pre-training, classification, and fine-tuning of FinBERT.",
+        "year": null,
+        "venue": "",
+        "doi": "10.7717/peerjcs.1403/fig-2",
+        "url": "https://doi.org/10.7717/peerjcs.1403/fig-2"
+      },
+      {
+        "title": "RDscan: Extracting RNA-disease relationship from literature Using pre-training model",
+        "year": 2024,
+        "venue": "",
+        "doi": "10.21203/rs.3.rs-3931187/v1",
+        "url": "https://doi.org/10.21203/rs.3.rs-3931187/v1"
+      },
+      {
+        "title": "Contrastive pre-training and 3D convolution neural network for RNA and small molecule binding affinity prediction",
+        "year": 2024,
+        "venue": "Bioinformatics",
+        "doi": "10.1093/bioinformatics/btae155",
+        "url": "https://doi.org/10.1093/bioinformatics/btae155"
+      },
+      {
+        "title": "Pre‐ <scp>m</scp> <scp>RNA</scp> (Pre‐Messenger <scp>RNA</scp> )",
+        "year": 2004,
+        "venue": "Encyclopedic Dictionary of Genetics, Genomics and Proteomics",
+        "doi": "10.1002/0471684228.egp09978",
+        "url": "https://doi.org/10.1002/0471684228.egp09978"
+      }
+    ]
+  },
+  {
+    "query": "Parameter-efficient fine-tuning enables scalable transfer regulatory sequence models",
+    "rows": [
+      {
+        "title": "Parameter-efficient fine-tuning enables scalable transfer of regulatory sequence models to novel contexts",
+        "year": 2026,
+        "venue": "Genome Biology",
+        "doi": "10.1186/s13059-026-03935-0",
+        "url": "https://doi.org/10.1186/s13059-026-03935-0"
+      },
+      {
+        "title": "Parameter-Efficient Fine-Tuning of a Supervised Regulatory Sequence Model",
+        "year": 2025,
+        "venue": "",
+        "doi": "10.1101/2025.05.26.656171",
+        "url": "https://doi.org/10.1101/2025.05.26.656171"
+      },
+      {
+        "title": "Advances in Parameter-Efficient Fine-Tuning: Optimizing Foundation Models for Scalable AI",
+        "year": 2025,
+        "venue": "",
+        "doi": "10.20944/preprints202503.2048.v1",
+        "url": "https://doi.org/10.20944/preprints202503.2048.v1"
+      },
+      {
+        "title": "Privacy-Preserving Fine-Tuning of Artificial Intelligence (AI) Foundation Models with Federated Learning, Differential Privacy, Offsite Tuning, and Parameter-Efficient Fine-Tuning (PEFT)",
+        "year": 2023,
+        "venue": "",
+        "doi": "10.36227/techrxiv.24191886.v1",
+        "url": "https://doi.org/10.36227/techrxiv.24191886.v1"
+      },
+      {
+        "title": "Privacy-Preserving Fine-Tuning of Artificial Intelligence (AI) Foundation Models with Federated Learning, Differential Privacy, Offsite Tuning, and Parameter-Efficient Fine-Tuning (PEFT)",
+        "year": 2023,
+        "venue": "",
+        "doi": "10.36227/techrxiv.24191886",
+        "url": "https://doi.org/10.36227/techrxiv.24191886"
+      }
+    ]
+  },
+  {
+    "query": "Efficiency at Scale Diminutive Language Models Clinical Tasks",
+    "rows": [
+      {
+        "title": "Efficiency at Scale: Investigating the Performance of Diminutive Language Models in Clinical Tasks",
+        "year": 2024,
+        "venue": "",
+        "doi": "10.2139/ssrn.4777344",
+        "url": "https://doi.org/10.2139/ssrn.4777344"
+      },
+      {
+        "title": "Efficiency at scale: Investigating the performance of diminutive language models in clinical tasks",
+        "year": 2024,
+        "venue": "Artificial Intelligence in Medicine",
+        "doi": "10.1016/j.artmed.2024.103002",
+        "url": "https://doi.org/10.1016/j.artmed.2024.103002"
+      },
+      {
+        "title": "Efficiency Optimization of Large-Scale Language Models Based on Deep Learning in Natural Language Processing Tasks",
+        "year": 2024,
+        "venue": "2024 IEEE 2nd International Conference on Sensors, Electronics and Computer Engineering (ICSECE)",
+        "doi": "10.1109/icsece61636.2024.10729518",
+        "url": "https://doi.org/10.1109/icsece61636.2024.10729518"
+      },
+      {
+        "title": "GPT-Based Models Meet Simulation: How to Efficiently use Large-Scale Pre-Trained Language Models Across Simulation Tasks",
+        "year": 2023,
+        "venue": "2023 Winter Simulation Conference (WSC)",
+        "doi": "10.1109/wsc60868.2023.10408017",
+        "url": "https://doi.org/10.1109/wsc60868.2023.10408017"
+      },
+      {
+        "title": "Decision models can offload structured clinical tasks from large language models",
+        "year": 2026,
+        "venue": "",
+        "doi": "10.64898/2026.10.09.26365130",
+        "url": "https://doi.org/10.64898/2026.10.09.26365130"
+      }
+    ]
+  },
+  {
+    "query": "Post-Training Science for Supervised Fine-Tuning",
+    "rows": [
+      {
+        "title": "Table 6: Supervised fine tuning training parameters.",
+        "year": null,
+        "venue": "",
+        "doi": "10.7717/peerj-cs.2662/table-6",
+        "url": "https://doi.org/10.7717/peerj-cs.2662/table-6"
+      },
+      {
+        "title": "Table 9: comparison of parameters and training time of self-supervised-based methods (pre-training + fine-tuning).",
+        "year": null,
+        "venue": "",
+        "doi": "10.7717/peerj-cs.3194/table-9",
+        "url": "https://doi.org/10.7717/peerj-cs.3194/table-9"
+      },
+      {
+        "title": "Supervised Fine-Tuning versus Reinforcement Learning: A Study of Post-Training Methods for Large Language Models",
+        "year": 2026,
+        "venue": "",
+        "doi": "10.22541/au.177368679.96351489/v1",
+        "url": "https://doi.org/10.22541/au.177368679.96351489/v1"
+      },
+      {
+        "title": "Algorithm 1: Strategy 1: supervised transformer fine-tuning.",
+        "year": null,
+        "venue": "",
+        "doi": "10.7717/peerj-cs.3985/table-17",
+        "url": "https://doi.org/10.7717/peerj-cs.3985/table-17"
+      },
+      {
+        "title": "Massive Supervised Fine-tuning Experiments Reveal How Data, Layer, and Training Factors Shape LLM Alignment Quality",
+        "year": 2026,
+        "venue": "Journal of Natural Language Processing",
+        "doi": "10.5715/jnlp.33.388",
+        "url": "https://doi.org/10.5715/jnlp.33.388"
+      }
+    ]
+  },
+  {
+    "query": "LoRA is Slower Than You Think",
+    "rows": [
+      {
+        "title": "Consciousness is slower than you think",
+        "year": 2019,
+        "venue": "Cognitive Development and the Ageing Process",
+        "doi": "10.4324/9781315621142-10",
+        "url": "https://doi.org/10.4324/9781315621142-10"
+      },
+      {
+        "title": "The Speed of Adjustment to the Target Market Value Leverage is Slower than You Think",
+        "year": 2016,
+        "venue": "SSRN Electronic Journal",
+        "doi": "10.2139/ssrn.2839366",
+        "url": "https://doi.org/10.2139/ssrn.2839366"
+      },
+      {
+        "title": "&amp;#x201C;Slower than you think&amp;#x201D; &amp;#x2014; The evolution of processor and SoC architectures",
+        "year": 2009,
+        "venue": "2009 International Symposium on Systems, Architectures, Modeling, and Simulation",
+        "doi": "10.1109/icsamos.2009.5289234",
+        "url": "https://doi.org/10.1109/icsamos.2009.5289234"
+      },
+      {
+        "title": "Consciousness is slower than you think",
+        "year": 2002,
+        "venue": "The Quarterly Journal of Experimental Psychology Section A",
+        "doi": "10.1080/02724980244000080",
+        "url": "https://doi.org/10.1080/02724980244000080"
+      },
+      {
+        "title": "Mindfulness Meditation Is More Than You Think!Mindfulness Meditation Is More Than You Think!",
+        "year": 2015,
+        "venue": "PsycCRITIQUES",
+        "doi": "10.1037/a0039901",
+        "url": "https://doi.org/10.1037/a0039901"
+      }
+    ]
+  },
+  {
+    "query": "Can One Adapted Model Do It All Fine-Tuning Strategy Selection",
+    "rows": [
+      {
+        "title": "Integrating Coreset Selection in Language Model Fine-Tuning",
+        "year": 2026,
+        "venue": "",
+        "doi": "10.2139/ssrn.6345738",
+        "url": "https://doi.org/10.2139/ssrn.6345738"
+      },
+      {
+        "title": "Low-energy observables and fine-tuning in the MSSM",
+        "year": null,
+        "venue": "",
+        "doi": "10.33612/diss.655341930",
+        "url": "https://doi.org/10.33612/diss.655341930"
+      },
+      {
+        "title": "Review of: \"One Communication Round is All It Needs for Federated Fine-Tuning Foundation Models\"",
+        "year": 2025,
+        "venue": "",
+        "doi": "10.32388/ndlkhn",
+        "url": "https://doi.org/10.32388/ndlkhn"
+      },
+      {
+        "title": "Review of: \"One Communication Round is All It Needs for Federated Fine-Tuning Foundation Models\"",
+        "year": 2026,
+        "venue": "",
+        "doi": "10.32388/k2ezrf",
+        "url": "https://doi.org/10.32388/k2ezrf"
+      },
+      {
+        "title": "PRISM-IR: Fine-Grained Expert Selection for All-in-One Image Restoration_supp1-3740358.pdf",
+        "year": null,
+        "venue": "",
+        "doi": "10.1109/tip.2026.3740358/mm1",
+        "url": "https://doi.org/10.1109/tip.2026.3740358/mm1"
+      }
+    ]
+  }
+]

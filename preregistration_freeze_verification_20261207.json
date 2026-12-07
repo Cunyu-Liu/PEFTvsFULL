@@ -1,0 +1,50 @@
+{
+  "verification_date": "2026-12-07",
+  "status": "PASS",
+  "preregistration_id": "RNA-LM-RESOURCE-SUBSTITUTION-20261207",
+  "checks": {
+    "json_parses": true,
+    "status_frozen": true,
+    "four_core_tasks": true,
+    "two_splits": true,
+    "five_seeds_declared": true,
+    "six_comparisons_declared": true,
+    "all_candidates_larger_than_references": true,
+    "reference_target_sha_matches": true,
+    "stage_job_sum_808": true,
+    "markdown_json_id_and_timestamp_match": true,
+    "holm_right_censoring_tost_declared": true,
+    "model_loader_smoke_tests_passed": {
+      "RiNALMo-micro": true,
+      "RNA-FM": true,
+      "ERNIE-RNA": true,
+      "SpliceBERT": true,
+      "RNA-Sc-30M": true
+    },
+    "server_roles_and_storage_policy_recorded": true,
+    "license_blockers_recorded": true
+  },
+  "stage_jobs": {
+    "S0": 120,
+    "S1": 288,
+    "S2": 80,
+    "S3": 128,
+    "S4": 72,
+    "S5": 96,
+    "S6": 24,
+    "total": 808
+  },
+  "sha256": {
+    "preregistration_20261207.json": "6268e43f61dd36d954574b4b9d673bccd3201dadf547d4d85168fa6eeaa2ece5",
+    "preregistration_20261207.md": "4204b88872a72bbffdebc9d8d50ef96c7778a5845a0a956e9bfaeb3319287a5e",
+    "data/reference_targets_tuned_20261125.csv": "aa70fb4b157f3672ab5b2c9352c1cf7e533f4dadd0e59d95bfae53a62d3d1c89",
+    "server_inventory_20261207.json": "7cb3182a9f91780cb9d8512603fa7a8f71c9a62b6753393f6e296603862d2d30",
+    "server_inventory_20261207.md": "581dac29ec952ba1a9393f563f9760eb3d22fa24bd4fcb7953e4bada47376186",
+    "asset_license_audit_20261207.md": "45008c191ecc262a05092b02ce08d795738f189696aa51afe89a57c834f25464",
+    "license_audit_20261207.csv": "b0fc7b3929d57ab872bb897eaa01ede03d374d89dc037822c7cdcb7a39734133"
+  },
+  "remaining_release_blockers": [
+    "BEACON per-task upstream data license audit before public redistribution.",
+    "RNA-FM, SpliceBERT and ERNIE-RNA checkpoint license confirmation before public weight redistribution."
+  ]
+}

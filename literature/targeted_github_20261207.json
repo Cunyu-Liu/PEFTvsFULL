@@ -1,0 +1,47 @@
+[
+  {
+    "query": "\"Post-Training Science\" supervised fine-tuning",
+    "rows": []
+  },
+  {
+    "query": "\"Efficiency at Scale\" diminutive language models clinical",
+    "rows": []
+  },
+  {
+    "query": "\"LoRA Is Slower Than You Think\"",
+    "rows": []
+  },
+  {
+    "query": "Borzoi parameter efficient fine-tuning",
+    "rows": []
+  },
+  {
+    "query": "\"Can One Adapted Model Do It All\"",
+    "rows": []
+  },
+  {
+    "query": "\"Scaling Down the Scaling Laws\"",
+    "rows": []
+  },
+  {
+    "query": "\"Adaptation Circuits\" compute efficient fine tuning",
+    "rows": []
+  },
+  {
+    "query": "\"AutoPEFT\"",
+    "rows": [
+      {
+        "full_name": "cambridgeltl/autopeft",
+        "url": "https://github.com/cambridgeltl/autopeft",
+        "description": "AutoPEFT: Automatic Configuration Search for Parameter-Efficient Fine-Tuning (Zhou et al.; TACL 2024)",
+        "stars": 50
+      },
+      {
+        "full_name": "jiangshen95/AutoPEFT",
+        "url": "https://github.com/jiangshen95/AutoPEFT",
+        "description": null,
+        "stars": 2
+      }
+    ]
+  }
+]

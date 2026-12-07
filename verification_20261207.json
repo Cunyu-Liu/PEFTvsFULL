@@ -1,0 +1,49 @@
+{
+  "verification_date": "2026-12-07",
+  "status": "PASS",
+  "scope": "RNA-LM resource-aware adaptation and model substitution project documentation",
+  "checks": {
+    "required_files_exist": true,
+    "spec_tasks_checklist_v0_2_synchronized": true,
+    "evidence_matrix_29_rows_20_columns": true,
+    "evidence_matrix_required_fields_nonempty": true,
+    "question_data_mechanism_task_evaluation_evidence_columns_present": true,
+    "four_questions_each_have_evidence_gap_competing_explanation_prediction": true,
+    "search_counts_match_raw_log": true,
+    "search_raw_473_dedup_460": true,
+    "seven_api_failures_documented": true,
+    "internal_asset_paths_resolve": true,
+    "core_code_and_data_repositories_verified": true,
+    "pnas_cloudflare_limitation_documented": true,
+    "no_claim_of_exhaustive_coverage": true,
+    "not_uploaded_not_released": true
+  },
+  "counts": {
+    "evidence_matrix_rows": 29,
+    "evidence_matrix_columns": 20,
+    "high_novelty_threat": 20,
+    "medium_novelty_threat": 8,
+    "low_novelty_threat": 1,
+    "search_raw": 473,
+    "search_deduped": 460,
+    "api_errors": 7
+  },
+  "sha256": {
+    "spec.md": "ec0aff55d2b0cb6cdfa09b12cbbeb9977bf43c99a63d855411321d2b4bc334cf",
+    "tasks.md": "1bb6e455c5a5496b4acbb6f05d47b43e010a2264eb3403759d57cb9be4ae17bf",
+    "checklist.md": "d37c330bccb6527598cc24c00ae6684f43efd376359b884f882e9e04aee3aa33",
+    "four_questions_20261207.md": "28c4066b352fd1d5a7290789f1a1124baf22f3a1ea5c4cde8dc1ff75d25f9c98",
+    "literature/search_log_20261207.md": "72e3c1fd7a66a2f9a481e50397a7bd490caec36f4acff1d81796a5ce58735026",
+    "literature/search_log_20261207.json": "7a7352c522192f8926d2f470a9b7144abd13713efbb0dad32ec3337441afb84d",
+    "literature/search_log_supplementary_20261207.json": "0e38bd036fea551abcd3f45ef302386063a1821414bc2c9fefcfaaf36ef243db",
+    "literature/evidence_matrix_20261207.csv": "968ffc2b05707c3aabe21b13e24cbe7dd457e09e09ba71ad04dc9cb1dcdeda30",
+    "scripts/search_literature_20261207.py": "1682acfc250942ebb72beb118be3e61d92c2d0c6e22e87157bd13a29802984fb"
+  },
+  "remaining_unverified": [
+    "Europe PMC broad search remained unavailable due to HTTP 503.",
+    "Semantic Scholar broad search remained unavailable due to HTTP 429.",
+    "PNAS full text was blocked by Cloudflare; DOI and official repository were verified.",
+    "No official code repository was verified for Post-Training Science for Supervised Fine-Tuning.",
+    "Per-dataset and per-checkpoint license audit remains pending before experiments."
+  ]
+}

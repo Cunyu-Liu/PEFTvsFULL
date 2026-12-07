@@ -1,0 +1,1052 @@
+{
+  "generated_utc": "2026-12-07T10:10:13.670107+00:00",
+  "generator": "scripts/generate_queue_20261207.py",
+  "job_schema": [
+    "job_id",
+    "stage",
+    "priority",
+    "model",
+    "strategy",
+    "task",
+    "split",
+    "seed",
+    "n_train",
+    "requested_n",
+    "lr",
+    "rank",
+    "alpha",
+    "batch_size",
+    "epochs",
+    "gate_mb",
+    "module",
+    "args",
+    "out_root",
+    "out_suffix",
+    "run_id",
+    "depends_on",
+    "overlap_of"
+  ],
+  "preregistration_id": "RNA-LM-RESOURCE-SUBSTITUTION-20261207",
+  "preregistration_version": "1.0",
+  "preregistration_status": "frozen",
+  "preregistration_sha256": "6268e43f61dd36d954574b4b9d673bccd3201dadf547d4d85168fa6eeaa2ece5",
+  "tuned_lr_table_sha256": "aa70fb4b157f3672ab5b2c9352c1cf7e533f4dadd0e59d95bfae53a62d3d1c89",
+  "jobs_file": "jobs_20261207.json",
+  "jobs_file_sha256": "03e1f13da504f00210a870f91587242a668fc9ca06f81c70569e073ad1642191",
+  "total_jobs": 808,
+  "expected_total_jobs": 808,
+  "stage_counts": {
+    "S0": 120,
+    "S1": 288,
+    "S2": 80,
+    "S3": 128,
+    "S4": 72,
+    "S5": 96,
+    "S6": 24
+  },
+  "stage_counts_match_preregistration": true,
+  "s0_exact_120_composition_verified": true,
+  "run_id_global_unique": true,
+  "job_id_global_unique": true,
+  "overlap_repeats": {
+    "total": 88,
+    "expected_total": 88,
+    "by_stage": {
+      "S3": 16,
+      "S5": 48,
+      "S6": 24
+    },
+    "isolation": "stage out_suffix (_ra_s3/_ra_s5/_ra_s6) keeps run_id, artifact dir and ledger claim distinct from the source cell",
+    "pairs": {
+      "S3": [
+        {
+          "job_id": "S3-RNA-Sc-100M-modification-full-random-s101-n0",
+          "overlap_of": "S2-RNA-Sc-100M-modification-full-random-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-100M-modification-full-random-s127-n0",
+          "overlap_of": "S2-RNA-Sc-100M-modification-full-random-s127-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-100M-modification-full-family-s101-n0",
+          "overlap_of": "S2-RNA-Sc-100M-modification-full-family-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-100M-modification-full-family-s127-n0",
+          "overlap_of": "S2-RNA-Sc-100M-modification-full-family-s127-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-100M-secondary-structure-full-random-s101-n0",
+          "overlap_of": "S2-RNA-Sc-100M-secondary-structure-full-random-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-100M-secondary-structure-full-random-s127-n0",
+          "overlap_of": "S2-RNA-Sc-100M-secondary-structure-full-random-s127-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-100M-secondary-structure-full-family-s101-n0",
+          "overlap_of": "S2-RNA-Sc-100M-secondary-structure-full-family-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-100M-secondary-structure-full-family-s127-n0",
+          "overlap_of": "S2-RNA-Sc-100M-secondary-structure-full-family-s127-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-modification-full-random-s101-n0",
+          "overlap_of": "S2-RNA-Sc-30M-modification-full-random-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-modification-full-random-s127-n0",
+          "overlap_of": "S2-RNA-Sc-30M-modification-full-random-s127-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-modification-full-family-s101-n0",
+          "overlap_of": "S2-RNA-Sc-30M-modification-full-family-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-modification-full-family-s127-n0",
+          "overlap_of": "S2-RNA-Sc-30M-modification-full-family-s127-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-secondary-structure-full-random-s101-n0",
+          "overlap_of": "S2-RNA-Sc-30M-secondary-structure-full-random-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-secondary-structure-full-random-s127-n0",
+          "overlap_of": "S2-RNA-Sc-30M-secondary-structure-full-random-s127-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-secondary-structure-full-family-s101-n0",
+          "overlap_of": "S2-RNA-Sc-30M-secondary-structure-full-family-s101-n0"
+        },
+        {
+          "job_id": "S3-RNA-Sc-30M-secondary-structure-full-family-s127-n0",
+          "overlap_of": "S2-RNA-Sc-30M-secondary-structure-full-family-s127-n0"
+        }
+      ],
+      "S5": [
+        {
+          "job_id": "S5-RiNALMo-mega-modification-lora-random-s17-n3000",
+          "overlap_of": "S1-RiNALMo-mega-modification-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-modification-lora-random-s29-n3000",
+          "overlap_of": "S1-RiNALMo-mega-modification-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-modification-lora-random-s43-n3000",
+          "overlap_of": "S1-RiNALMo-mega-modification-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-modification-lora-family-s17-n3000",
+          "overlap_of": "S1-RiNALMo-mega-modification-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-modification-lora-family-s29-n3000",
+          "overlap_of": "S1-RiNALMo-mega-modification-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-modification-lora-family-s43-n3000",
+          "overlap_of": "S1-RiNALMo-mega-modification-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-secondary-structure-lora-random-s17-n3000",
+          "overlap_of": "S1-RiNALMo-mega-secondary-structure-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-secondary-structure-lora-random-s29-n3000",
+          "overlap_of": "S1-RiNALMo-mega-secondary-structure-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-secondary-structure-lora-random-s43-n3000",
+          "overlap_of": "S1-RiNALMo-mega-secondary-structure-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-secondary-structure-lora-family-s17-n3000",
+          "overlap_of": "S1-RiNALMo-mega-secondary-structure-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-secondary-structure-lora-family-s29-n3000",
+          "overlap_of": "S1-RiNALMo-mega-secondary-structure-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-mega-secondary-structure-lora-family-s43-n3000",
+          "overlap_of": "S1-RiNALMo-mega-secondary-structure-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-modification-lora-random-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-modification-lora-random-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-modification-lora-random-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-modification-lora-family-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-modification-lora-family-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-modification-lora-family-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-secondary-structure-lora-random-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-secondary-structure-lora-random-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-secondary-structure-lora-random-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-secondary-structure-lora-family-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-secondary-structure-lora-family-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RiNALMo-650M-secondary-structure-lora-family-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-modification-lora-random-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-modification-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-modification-lora-random-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-modification-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-modification-lora-random-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-modification-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-modification-lora-family-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-modification-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-modification-lora-family-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-modification-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-modification-lora-family-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-modification-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-secondary-structure-lora-random-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-secondary-structure-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-secondary-structure-lora-random-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-secondary-structure-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-secondary-structure-lora-random-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-secondary-structure-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-secondary-structure-lora-family-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-secondary-structure-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-secondary-structure-lora-family-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-secondary-structure-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-100M-secondary-structure-lora-family-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-100M-secondary-structure-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-modification-lora-random-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-modification-lora-random-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-modification-lora-random-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-modification-lora-family-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-modification-lora-family-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-modification-lora-family-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-secondary-structure-lora-random-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-secondary-structure-lora-random-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-secondary-structure-lora-random-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-secondary-structure-lora-family-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-secondary-structure-lora-family-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S5-RNA-Sc-300M-secondary-structure-lora-family-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-family-s43-n3000"
+        }
+      ],
+      "S6": [
+        {
+          "job_id": "S6-RiNALMo-650M-modification-lora-random-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-modification-lora-random-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-modification-lora-random-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-modification-lora-family-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-modification-lora-family-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-modification-lora-family-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-modification-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-secondary-structure-lora-random-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-secondary-structure-lora-random-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-secondary-structure-lora-random-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-secondary-structure-lora-family-s17-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-secondary-structure-lora-family-s29-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S6-RiNALMo-650M-secondary-structure-lora-family-s43-n3000",
+          "overlap_of": "S1-RiNALMo-650M-secondary-structure-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-modification-lora-random-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-modification-lora-random-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-modification-lora-random-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-modification-lora-family-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-modification-lora-family-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-modification-lora-family-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-modification-lora-family-s43-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-secondary-structure-lora-random-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-random-s17-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-secondary-structure-lora-random-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-random-s29-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-secondary-structure-lora-random-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-random-s43-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-secondary-structure-lora-family-s17-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-family-s17-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-secondary-structure-lora-family-s29-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-family-s29-n3000"
+        },
+        {
+          "job_id": "S6-RNA-Sc-300M-secondary-structure-lora-family-s43-n3000",
+          "overlap_of": "S1-RNA-Sc-300M-secondary-structure-lora-family-s43-n3000"
+        }
+      ]
+    }
+  },
+  "lr_resolution": {
+    "existing_models_source": "data/reference_targets_tuned_20261125.csv",
+    "rna_sc_formal_policy": "S0 validation-only selection; depends_on S0",
+    "s0_lr_table": null,
+    "pending_lr_jobs": 348,
+    "pending_lr_job_ids": [
+      "S1-RNA-Sc-300M-modification-lora-random-s17-n1000",
+      "S1-RNA-Sc-300M-modification-lora-random-s17-n2000",
+      "S1-RNA-Sc-300M-modification-lora-random-s17-n3000",
+      "S1-RNA-Sc-300M-modification-lora-random-s29-n1000",
+      "S1-RNA-Sc-300M-modification-lora-random-s29-n2000",
+      "S1-RNA-Sc-300M-modification-lora-random-s29-n3000",
+      "S1-RNA-Sc-300M-modification-lora-random-s43-n1000",
+      "S1-RNA-Sc-300M-modification-lora-random-s43-n2000",
+      "S1-RNA-Sc-300M-modification-lora-random-s43-n3000",
+      "S1-RNA-Sc-300M-modification-lora-family-s17-n1000",
+      "S1-RNA-Sc-300M-modification-lora-family-s17-n2000",
+      "S1-RNA-Sc-300M-modification-lora-family-s17-n3000",
+      "S1-RNA-Sc-300M-modification-lora-family-s29-n1000",
+      "S1-RNA-Sc-300M-modification-lora-family-s29-n2000",
+      "S1-RNA-Sc-300M-modification-lora-family-s29-n3000",
+      "S1-RNA-Sc-300M-modification-lora-family-s43-n1000",
+      "S1-RNA-Sc-300M-modification-lora-family-s43-n2000",
+      "S1-RNA-Sc-300M-modification-lora-family-s43-n3000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s17-n1000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s17-n2000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s17-n3000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s29-n1000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s29-n2000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s29-n3000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s43-n1000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s43-n2000",
+      "S1-RNA-Sc-300M-mrl-lora-random-s43-n3000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s17-n1000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s17-n2000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s17-n3000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s29-n1000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s29-n2000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s29-n3000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s43-n1000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s43-n2000",
+      "S1-RNA-Sc-300M-mrl-lora-family-s43-n3000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s17-n1000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s17-n2000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s17-n3000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s29-n1000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s29-n2000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s29-n3000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s43-n1000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s43-n2000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-random-s43-n3000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s17-n1000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s17-n2000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s17-n3000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s29-n1000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s29-n2000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s29-n3000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s43-n1000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s43-n2000",
+      "S1-RNA-Sc-300M-secondary-structure-lora-family-s43-n3000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s17-n1000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s17-n2000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s17-n3000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s29-n1000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s29-n2000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s29-n3000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s43-n1000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s43-n2000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-random-s43-n3000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s17-n1000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s17-n2000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s17-n3000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s29-n1000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s29-n2000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s29-n3000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s43-n1000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s43-n2000",
+      "S1-RNA-Sc-300M-crispr-off-target-lora-family-s43-n3000",
+      "S1-RNA-Sc-100M-modification-lora-random-s17-n1000",
+      "S1-RNA-Sc-100M-modification-lora-random-s17-n2000",
+      "S1-RNA-Sc-100M-modification-lora-random-s17-n3000",
+      "S1-RNA-Sc-100M-modification-lora-random-s29-n1000",
+      "S1-RNA-Sc-100M-modification-lora-random-s29-n2000",
+      "S1-RNA-Sc-100M-modification-lora-random-s29-n3000",
+      "S1-RNA-Sc-100M-modification-lora-random-s43-n1000",
+      "S1-RNA-Sc-100M-modification-lora-random-s43-n2000",
+      "S1-RNA-Sc-100M-modification-lora-random-s43-n3000",
+      "S1-RNA-Sc-100M-modification-lora-family-s17-n1000",
+      "S1-RNA-Sc-100M-modification-lora-family-s17-n2000",
+      "S1-RNA-Sc-100M-modification-lora-family-s17-n3000",
+      "S1-RNA-Sc-100M-modification-lora-family-s29-n1000",
+      "S1-RNA-Sc-100M-modification-lora-family-s29-n2000",
+      "S1-RNA-Sc-100M-modification-lora-family-s29-n3000",
+      "S1-RNA-Sc-100M-modification-lora-family-s43-n1000",
+      "S1-RNA-Sc-100M-modification-lora-family-s43-n2000",
+      "S1-RNA-Sc-100M-modification-lora-family-s43-n3000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s17-n1000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s17-n2000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s17-n3000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s29-n1000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s29-n2000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s29-n3000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s43-n1000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s43-n2000",
+      "S1-RNA-Sc-100M-mrl-lora-random-s43-n3000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s17-n1000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s17-n2000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s17-n3000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s29-n1000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s29-n2000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s29-n3000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s43-n1000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s43-n2000",
+      "S1-RNA-Sc-100M-mrl-lora-family-s43-n3000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s17-n1000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s17-n2000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s17-n3000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s29-n1000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s29-n2000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s29-n3000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s43-n1000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s43-n2000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-random-s43-n3000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s17-n1000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s17-n2000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s17-n3000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s29-n1000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s29-n2000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s29-n3000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s43-n1000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s43-n2000",
+      "S1-RNA-Sc-100M-secondary-structure-lora-family-s43-n3000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s17-n1000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s17-n2000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s17-n3000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s29-n1000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s29-n2000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s29-n3000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s43-n1000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s43-n2000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-random-s43-n3000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s17-n1000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s17-n2000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s17-n3000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s29-n1000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s29-n2000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s29-n3000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s43-n1000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s43-n2000",
+      "S1-RNA-Sc-100M-crispr-off-target-lora-family-s43-n3000",
+      "S2-RNA-Sc-100M-modification-full-random-s17-n0",
+      "S2-RNA-Sc-100M-modification-full-random-s29-n0",
+      "S2-RNA-Sc-100M-modification-full-random-s43-n0",
+      "S2-RNA-Sc-100M-modification-full-random-s101-n0",
+      "S2-RNA-Sc-100M-modification-full-random-s127-n0",
+      "S2-RNA-Sc-100M-modification-full-family-s17-n0",
+      "S2-RNA-Sc-100M-modification-full-family-s29-n0",
+      "S2-RNA-Sc-100M-modification-full-family-s43-n0",
+      "S2-RNA-Sc-100M-modification-full-family-s101-n0",
+      "S2-RNA-Sc-100M-modification-full-family-s127-n0",
+      "S2-RNA-Sc-100M-mrl-full-random-s17-n0",
+      "S2-RNA-Sc-100M-mrl-full-random-s29-n0",
+      "S2-RNA-Sc-100M-mrl-full-random-s43-n0",
+      "S2-RNA-Sc-100M-mrl-full-random-s101-n0",
+      "S2-RNA-Sc-100M-mrl-full-random-s127-n0",
+      "S2-RNA-Sc-100M-mrl-full-family-s17-n0",
+      "S2-RNA-Sc-100M-mrl-full-family-s29-n0",
+      "S2-RNA-Sc-100M-mrl-full-family-s43-n0",
+      "S2-RNA-Sc-100M-mrl-full-family-s101-n0",
+      "S2-RNA-Sc-100M-mrl-full-family-s127-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-random-s17-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-random-s29-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-random-s43-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-random-s101-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-random-s127-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-family-s17-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-family-s29-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-family-s43-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-family-s101-n0",
+      "S2-RNA-Sc-100M-secondary-structure-full-family-s127-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-random-s17-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-random-s29-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-random-s43-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-random-s101-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-random-s127-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-family-s17-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-family-s29-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-family-s43-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-family-s101-n0",
+      "S2-RNA-Sc-100M-crispr-off-target-full-family-s127-n0",
+      "S2-RNA-Sc-30M-modification-full-random-s17-n0",
+      "S2-RNA-Sc-30M-modification-full-random-s29-n0",
+      "S2-RNA-Sc-30M-modification-full-random-s43-n0",
+      "S2-RNA-Sc-30M-modification-full-random-s101-n0",
+      "S2-RNA-Sc-30M-modification-full-random-s127-n0",
+      "S2-RNA-Sc-30M-modification-full-family-s17-n0",
+      "S2-RNA-Sc-30M-modification-full-family-s29-n0",
+      "S2-RNA-Sc-30M-modification-full-family-s43-n0",
+      "S2-RNA-Sc-30M-modification-full-family-s101-n0",
+      "S2-RNA-Sc-30M-modification-full-family-s127-n0",
+      "S2-RNA-Sc-30M-mrl-full-random-s17-n0",
+      "S2-RNA-Sc-30M-mrl-full-random-s29-n0",
+      "S2-RNA-Sc-30M-mrl-full-random-s43-n0",
+      "S2-RNA-Sc-30M-mrl-full-random-s101-n0",
+      "S2-RNA-Sc-30M-mrl-full-random-s127-n0",
+      "S2-RNA-Sc-30M-mrl-full-family-s17-n0",
+      "S2-RNA-Sc-30M-mrl-full-family-s29-n0",
+      "S2-RNA-Sc-30M-mrl-full-family-s43-n0",
+      "S2-RNA-Sc-30M-mrl-full-family-s101-n0",
+      "S2-RNA-Sc-30M-mrl-full-family-s127-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-random-s17-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-random-s29-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-random-s43-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-random-s101-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-random-s127-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-family-s17-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-family-s29-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-family-s43-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-family-s101-n0",
+      "S2-RNA-Sc-30M-secondary-structure-full-family-s127-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-random-s17-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-random-s29-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-random-s43-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-random-s101-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-random-s127-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-family-s17-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-family-s29-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-family-s43-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-family-s101-n0",
+      "S2-RNA-Sc-30M-crispr-off-target-full-family-s127-n0",
+      "S3-RNA-Sc-300M-modification-lora-random-s101-n1000",
+      "S3-RNA-Sc-300M-modification-lora-random-s101-n2000",
+      "S3-RNA-Sc-300M-modification-lora-random-s101-n3000",
+      "S3-RNA-Sc-300M-modification-lora-random-s127-n1000",
+      "S3-RNA-Sc-300M-modification-lora-random-s127-n2000",
+      "S3-RNA-Sc-300M-modification-lora-random-s127-n3000",
+      "S3-RNA-Sc-300M-modification-lora-family-s101-n1000",
+      "S3-RNA-Sc-300M-modification-lora-family-s101-n2000",
+      "S3-RNA-Sc-300M-modification-lora-family-s101-n3000",
+      "S3-RNA-Sc-300M-modification-lora-family-s127-n1000",
+      "S3-RNA-Sc-300M-modification-lora-family-s127-n2000",
+      "S3-RNA-Sc-300M-modification-lora-family-s127-n3000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-random-s101-n1000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-random-s101-n2000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-random-s101-n3000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-random-s127-n1000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-random-s127-n2000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-random-s127-n3000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-family-s101-n1000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-family-s101-n2000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-family-s101-n3000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-family-s127-n1000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-family-s127-n2000",
+      "S3-RNA-Sc-300M-secondary-structure-lora-family-s127-n3000",
+      "S3-RNA-Sc-100M-modification-lora-random-s101-n1000",
+      "S3-RNA-Sc-100M-modification-lora-random-s101-n2000",
+      "S3-RNA-Sc-100M-modification-lora-random-s101-n3000",
+      "S3-RNA-Sc-100M-modification-lora-random-s127-n1000",
+      "S3-RNA-Sc-100M-modification-lora-random-s127-n2000",
+      "S3-RNA-Sc-100M-modification-lora-random-s127-n3000",
+      "S3-RNA-Sc-100M-modification-lora-family-s101-n1000",
+      "S3-RNA-Sc-100M-modification-lora-family-s101-n2000",
+      "S3-RNA-Sc-100M-modification-lora-family-s101-n3000",
+      "S3-RNA-Sc-100M-modification-lora-family-s127-n1000",
+      "S3-RNA-Sc-100M-modification-lora-family-s127-n2000",
+      "S3-RNA-Sc-100M-modification-lora-family-s127-n3000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-random-s101-n1000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-random-s101-n2000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-random-s101-n3000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-random-s127-n1000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-random-s127-n2000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-random-s127-n3000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-family-s101-n1000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-family-s101-n2000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-family-s101-n3000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-family-s127-n1000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-family-s127-n2000",
+      "S3-RNA-Sc-100M-secondary-structure-lora-family-s127-n3000",
+      "S3-RNA-Sc-100M-modification-full-random-s101-n0",
+      "S3-RNA-Sc-100M-modification-full-random-s127-n0",
+      "S3-RNA-Sc-100M-modification-full-family-s101-n0",
+      "S3-RNA-Sc-100M-modification-full-family-s127-n0",
+      "S3-RNA-Sc-100M-secondary-structure-full-random-s101-n0",
+      "S3-RNA-Sc-100M-secondary-structure-full-random-s127-n0",
+      "S3-RNA-Sc-100M-secondary-structure-full-family-s101-n0",
+      "S3-RNA-Sc-100M-secondary-structure-full-family-s127-n0",
+      "S3-RNA-Sc-30M-modification-full-random-s101-n0",
+      "S3-RNA-Sc-30M-modification-full-random-s127-n0",
+      "S3-RNA-Sc-30M-modification-full-family-s101-n0",
+      "S3-RNA-Sc-30M-modification-full-family-s127-n0",
+      "S3-RNA-Sc-30M-secondary-structure-full-random-s101-n0",
+      "S3-RNA-Sc-30M-secondary-structure-full-random-s127-n0",
+      "S3-RNA-Sc-30M-secondary-structure-full-family-s101-n0",
+      "S3-RNA-Sc-30M-secondary-structure-full-family-s127-n0",
+      "S5-RNA-Sc-100M-modification-full-random-s17-n3000",
+      "S5-RNA-Sc-100M-modification-full-random-s29-n3000",
+      "S5-RNA-Sc-100M-modification-full-random-s43-n3000",
+      "S5-RNA-Sc-100M-modification-full-family-s17-n3000",
+      "S5-RNA-Sc-100M-modification-full-family-s29-n3000",
+      "S5-RNA-Sc-100M-modification-full-family-s43-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-full-random-s17-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-full-random-s29-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-full-random-s43-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-full-family-s17-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-full-family-s29-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-full-family-s43-n3000",
+      "S5-RNA-Sc-100M-modification-lora-random-s17-n3000",
+      "S5-RNA-Sc-100M-modification-lora-random-s29-n3000",
+      "S5-RNA-Sc-100M-modification-lora-random-s43-n3000",
+      "S5-RNA-Sc-100M-modification-lora-family-s17-n3000",
+      "S5-RNA-Sc-100M-modification-lora-family-s29-n3000",
+      "S5-RNA-Sc-100M-modification-lora-family-s43-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-lora-random-s17-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-lora-random-s29-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-lora-random-s43-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-lora-family-s17-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-lora-family-s29-n3000",
+      "S5-RNA-Sc-100M-secondary-structure-lora-family-s43-n3000",
+      "S5-RNA-Sc-300M-modification-full-random-s17-n3000",
+      "S5-RNA-Sc-300M-modification-full-random-s29-n3000",
+      "S5-RNA-Sc-300M-modification-full-random-s43-n3000",
+      "S5-RNA-Sc-300M-modification-full-family-s17-n3000",
+      "S5-RNA-Sc-300M-modification-full-family-s29-n3000",
+      "S5-RNA-Sc-300M-modification-full-family-s43-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-full-random-s17-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-full-random-s29-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-full-random-s43-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-full-family-s17-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-full-family-s29-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-full-family-s43-n3000",
+      "S5-RNA-Sc-300M-modification-lora-random-s17-n3000",
+      "S5-RNA-Sc-300M-modification-lora-random-s29-n3000",
+      "S5-RNA-Sc-300M-modification-lora-random-s43-n3000",
+      "S5-RNA-Sc-300M-modification-lora-family-s17-n3000",
+      "S5-RNA-Sc-300M-modification-lora-family-s29-n3000",
+      "S5-RNA-Sc-300M-modification-lora-family-s43-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-lora-random-s17-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-lora-random-s29-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-lora-random-s43-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-lora-family-s17-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-lora-family-s29-n3000",
+      "S5-RNA-Sc-300M-secondary-structure-lora-family-s43-n3000",
+      "S6-RNA-Sc-300M-modification-lora-random-s17-n3000",
+      "S6-RNA-Sc-300M-modification-lora-random-s29-n3000",
+      "S6-RNA-Sc-300M-modification-lora-random-s43-n3000",
+      "S6-RNA-Sc-300M-modification-lora-family-s17-n3000",
+      "S6-RNA-Sc-300M-modification-lora-family-s29-n3000",
+      "S6-RNA-Sc-300M-modification-lora-family-s43-n3000",
+      "S6-RNA-Sc-300M-secondary-structure-lora-random-s17-n3000",
+      "S6-RNA-Sc-300M-secondary-structure-lora-random-s29-n3000",
+      "S6-RNA-Sc-300M-secondary-structure-lora-random-s43-n3000",
+      "S6-RNA-Sc-300M-secondary-structure-lora-family-s17-n3000",
+      "S6-RNA-Sc-300M-secondary-structure-lora-family-s29-n3000",
+      "S6-RNA-Sc-300M-secondary-structure-lora-family-s43-n3000"
+    ],
+    "dispatch_contract": "jobs with lr=PENDING_S0 must not be dispatched; after S0 closes, regenerate with --s0-lr-table queue/rnasc_lr_selection_20261207.json (selector evidence doc, all keys status=selected) or a flat map model|task|split|strategy -> lr to finalize lr, args and run_id"
+  },
+  "runner_contract": {
+    "command_template": "python -m {module} --model {model} --task {task} --strategy {strategy} --seed {seed} --split {split} --epochs {epochs} <args...>",
+    "identity_flags_from_schema_fields": true,
+    "epochs_source": "job.epochs (scheduler appends --epochs; not in args)",
+    "device": "args carry --device 0; identical duplicate is argparse-safe",
+    "lora_alpha": "alpha=4 enforced by strategies.apply_strategy default; no --alpha CLI flag exists, schema field is declarative",
+    "full_data_semantics": "converge mode seeded_sample: n_train<=0 uses full training data (S2/S3 references, requested_n=null)",
+    "out_suffix_prerequisite": "deployed rnafteval must accept --out-suffix and append it to _run_extra in all four runners; finetune_base/clf and the 20261116 production finetune_mrl already do; local finetune_ssp copies (and the github-copy finetune_mrl) need the one-line patch before S1 dispatch",
+    "task_module_map": {
+      "modification": "rnafteval.finetune_base",
+      "mrl": "rnafteval.finetune_mrl",
+      "secondary-structure": "rnafteval.finetune_ssp",
+      "crispr-off-target": "rnafteval.finetune_clf"
+    }
+  },
+  "training_protocol": {
+    "converge": true,
+    "convergence_mode": "bestval",
+    "patience": 3,
+    "min_delta": 0.02,
+    "device": 0,
+    "batch_size": 8,
+    "epochs": 10,
+    "lora_rank": 8,
+    "lora_alpha": 4
+  },
+  "memory_gates_mb": {
+    "small_30M_100M_micro": 8000,
+    "medium_mega_RNA-FM_ERNIE": 12000,
+    "large_300M_650M": 20000
+  },
+  "stages": {
+    "S0": {
+      "jobs": 120,
+      "models": {
+        "RNA-Sc-30M": 24,
+        "RNA-Sc-100M": 48,
+        "RNA-Sc-300M": 48
+      },
+      "tasks": {
+        "modification": 30,
+        "mrl": 30,
+        "secondary-structure": 30,
+        "crispr-off-target": 30
+      },
+      "splits": {
+        "random": 60,
+        "family": 60
+      },
+      "seeds": {
+        "17": 120
+      },
+      "n_train": {
+        "1000": 120
+      },
+      "pending_lr_jobs": 0,
+      "overlap_repeats": 0,
+      "priority": 1,
+      "depends_on": [],
+      "out_root": "/root/rna_resource_adaptation/S0",
+      "out_suffix": "_ra_s0"
+    },
+    "S1": {
+      "jobs": 288,
+      "models": {
+        "RiNALMo-650M": 72,
+        "RiNALMo-mega": 72,
+        "RNA-Sc-300M": 72,
+        "RNA-Sc-100M": 72
+      },
+      "tasks": {
+        "modification": 72,
+        "mrl": 72,
+        "secondary-structure": 72,
+        "crispr-off-target": 72
+      },
+      "splits": {
+        "random": 144,
+        "family": 144
+      },
+      "seeds": {
+        "17": 96,
+        "29": 96,
+        "43": 96
+      },
+      "n_train": {
+        "1000": 96,
+        "2000": 96,
+        "3000": 96
+      },
+      "pending_lr_jobs": 144,
+      "overlap_repeats": 0,
+      "priority": 2,
+      "depends_on": [
+        "S0"
+      ],
+      "out_root": "/root/rna_resource_adaptation/S1",
+      "out_suffix": "_ra_s1"
+    },
+    "S2": {
+      "jobs": 80,
+      "models": {
+        "RNA-Sc-100M": 40,
+        "RNA-Sc-30M": 40
+      },
+      "tasks": {
+        "modification": 20,
+        "mrl": 20,
+        "secondary-structure": 20,
+        "crispr-off-target": 20
+      },
+      "splits": {
+        "random": 40,
+        "family": 40
+      },
+      "seeds": {
+        "17": 16,
+        "29": 16,
+        "43": 16,
+        "101": 16,
+        "127": 16
+      },
+      "n_train": {
+        "0": 80
+      },
+      "pending_lr_jobs": 80,
+      "overlap_repeats": 0,
+      "priority": 2,
+      "depends_on": [
+        "S0"
+      ],
+      "out_root": "/root/rna_resource_adaptation/S2",
+      "out_suffix": "_ra_s2"
+    },
+    "S3": {
+      "jobs": 128,
+      "models": {
+        "RiNALMo-650M": 24,
+        "RiNALMo-mega": 32,
+        "RNA-Sc-300M": 24,
+        "RNA-Sc-100M": 32,
+        "RiNALMo-micro": 8,
+        "RNA-Sc-30M": 8
+      },
+      "tasks": {
+        "modification": 64,
+        "secondary-structure": 64
+      },
+      "splits": {
+        "random": 64,
+        "family": 64
+      },
+      "seeds": {
+        "101": 64,
+        "127": 64
+      },
+      "n_train": {
+        "1000": 32,
+        "2000": 32,
+        "3000": 32,
+        "0": 32
+      },
+      "pending_lr_jobs": 64,
+      "overlap_repeats": 16,
+      "priority": 3,
+      "depends_on": [
+        "S1",
+        "S2"
+      ],
+      "out_root": "/root/rna_resource_adaptation/S3",
+      "out_suffix": "_ra_s3",
+      "overlap_note": "16 RNA-Sc full-data confirmation-seed reference cells re-execute S2 cells under _ra_s3; RiNALMo confirmation references (16) are new."
+    },
+    "S4": {
+      "jobs": 72,
+      "models": {
+        "RNA-FM": 36,
+        "ERNIE-RNA": 36
+      },
+      "tasks": {
+        "modification": 36,
+        "secondary-structure": 36
+      },
+      "splits": {
+        "random": 36,
+        "family": 36
+      },
+      "seeds": {
+        "17": 24,
+        "29": 24,
+        "43": 24
+      },
+      "n_train": {
+        "1000": 24,
+        "2000": 24,
+        "3000": 24
+      },
+      "pending_lr_jobs": 0,
+      "overlap_repeats": 0,
+      "priority": 3,
+      "depends_on": [
+        "S0"
+      ],
+      "out_root": "/root/rna_resource_adaptation/S4",
+      "out_suffix": "_ra_s4"
+    },
+    "S5": {
+      "jobs": 96,
+      "models": {
+        "RiNALMo-mega": 24,
+        "RiNALMo-650M": 24,
+        "RNA-Sc-100M": 24,
+        "RNA-Sc-300M": 24
+      },
+      "tasks": {
+        "modification": 48,
+        "secondary-structure": 48
+      },
+      "splits": {
+        "random": 48,
+        "family": 48
+      },
+      "seeds": {
+        "17": 32,
+        "29": 32,
+        "43": 32
+      },
+      "n_train": {
+        "3000": 96
+      },
+      "pending_lr_jobs": 48,
+      "overlap_repeats": 48,
+      "priority": 4,
+      "depends_on": [
+        "S1"
+      ],
+      "out_root": "/root/rna_resource_adaptation/S5",
+      "out_suffix": "_ra_s5",
+      "mechanism_subset_note": "Same-scale Full vs LoRA at n=3000 on modification/secondary-structure; 48 LoRA cells re-execute S1 n=3000 candidate cells under _ra_s5."
+    },
+    "S6": {
+      "jobs": 24,
+      "models": {
+        "RiNALMo-650M": 12,
+        "RNA-Sc-300M": 12
+      },
+      "tasks": {
+        "modification": 12,
+        "secondary-structure": 12
+      },
+      "splits": {
+        "random": 12,
+        "family": 12
+      },
+      "seeds": {
+        "17": 8,
+        "29": 8,
+        "43": 8
+      },
+      "n_train": {
+        "3000": 24
+      },
+      "pending_lr_jobs": 12,
+      "overlap_repeats": 24,
+      "priority": 5,
+      "depends_on": [
+        "S1"
+      ],
+      "out_root": "/root/rna_resource_adaptation/S6",
+      "out_suffix": "_ra_s6",
+      "timing_repeat": true,
+      "timing_repeat_note": "Controlled low-contention timing block: all 24 cells re-execute S1 C1/C3 candidate cells (modification/secondary-structure x random/family x seeds 17/29/43, n_train=3000) under the _ra_s6 suffix; only S6 wall times may back controlled GPU-hours-to-target claims."
+    }
+  }
+}
