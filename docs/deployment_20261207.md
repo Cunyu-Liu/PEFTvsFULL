@@ -31,7 +31,9 @@ PY=/home/cunyuliu/llr_env/bin/python
 $PY scheduler/rra_scheduler.py discover
 
 # 单 worker；poll-seconds 必须为 300
-$PY scheduler/rra_scheduler.py worker --worker-id 0 --poll-seconds 300
+# D0 共享 GPU 紧张时使用 micro 队列；正式 S0 使用 queue/jobs_20261207.json
+RRA_QUEUE_PATH=/home/cunyuliu/rna-resource-adaptation/queue/dryrun_micro_jobs_20261207.json \
+  $PY scheduler/rra_scheduler.py worker --worker-id 0 --poll-seconds 300 --max-cells 2
 
 # 或 supervisor
 bash scheduler/rra_supervisor.sh start

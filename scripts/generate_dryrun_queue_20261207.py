@@ -27,8 +27,16 @@ The written queue is then re-loaded through scheduler.load_queue and a
 subprocess `rra_scheduler.py discover` (env-overridden to local paths, no
 GPU / no SSH) must report n_jobs=2 / n_invalid=0.
 
+With --micro, a second 2-job profile is generated instead for the ~3 GB
+shared-GPU D0 micro dry-run: n_train=8, batch_size=1, gate_mb=1800,
+gate_margin_mb=512 (declarative job field; the scheduler's own MARGIN_MB
+constant is untouched), SSP --n-test 8, distinct _ra_dryrun_micro_* suffixes
+and job_ids so the micro run_ids never collide with the standard dry-run.
+Model/strategy/split/seed/lr and the bestval patience-1 protocol are identical.
+
 Output:
-  queue/dryrun_jobs_20261207.json   JSON array of 2 job objects (common schema)
+  queue/dryrun_jobs_20261207.json        JSON array of 2 job objects (default)
+  queue/dryrun_micro_jobs_20261207.json  JSON array of 2 job objects (--micro)
 """
 from __future__ import annotations
 
@@ -79,6 +87,41 @@ CELLS = [
     {"job_id": "DRYRUN-secondary-structure", "task": "secondary-structure",
      "out_suffix": "_ra_dryrun_ssp"},
 ]
+MICRO_N_TRAIN = 8
+MICRO_BATCH_SIZE = 1
+MICRO_GATE_MB = 1800
+MICRO_GATE_MARGIN_MB = 512
+MICRO_SSP_N_TEST = 8
+MICRO_CELLS = [
+    {"job_id": "DRYRUN-MICRO-modification", "task": "modification",
+     "out_suffix": "_ra_dryrun_micro_mod"},
+    {"job_id": "DRYRUN-MICRO-secondary-structure", "task": "secondary-structure",
+     "out_suffix": "_ra_dryrun_micro_ssp"},
+]
+MICRO_JOB_SCHEMA_FIELDS = (
+    JOB_SCHEMA_FIELDS[:JOB_SCHEMA_FIELDS.index("gate_mb") + 1]
+    + ["gate_margin_mb"]
+    + JOB_SCHEMA_FIELDS[JOB_SCHEMA_FIELDS.index("gate_mb") + 1:])
+DRYRUN_PROFILE = {
+    "queue_name": "dryrun_jobs_20261207.json",
+    "cells": CELLS,
+    "schema_fields": JOB_SCHEMA_FIELDS,
+    "n_train": N_TRAIN,
+    "batch_size": BATCH_SIZE,
+    "gate_mb": GATE_MB,
+    "gate_margin_mb": None,
+    "ssp_n_test": SSP_N_TEST,
+}
+MICRO_PROFILE = {
+    "queue_name": "dryrun_micro_jobs_20261207.json",
+    "cells": MICRO_CELLS,
+    "schema_fields": MICRO_JOB_SCHEMA_FIELDS,
+    "n_train": MICRO_N_TRAIN,
+    "batch_size": MICRO_BATCH_SIZE,
+    "gate_mb": MICRO_GATE_MB,
+    "gate_margin_mb": MICRO_GATE_MARGIN_MB,
+    "ssp_n_test": MICRO_SSP_N_TEST,
+}
 
 
 def load_module(name: str, path: Path):
@@ -124,12 +167,12 @@ def real_parser_and_run_extra(task: str, vp):
     return ns["ap"], extra_ns["_run_extra"]
 
 
-def build_job(cell: dict) -> dict:
+def build_job(cell: dict, profile: dict) -> dict:
     args = list(DRYRUN_PROTOCOL_ARGS)
     if cell["task"] == "secondary-structure":
-        args += ["--n-test", str(SSP_N_TEST)]
+        args += ["--n-test", str(profile["ssp_n_test"])]
     args += ["--out-suffix", cell["out_suffix"]]
-    return {
+    job = {
         "job_id": cell["job_id"],
         "stage": "dryrun",
         "priority": 0,
@@ -138,14 +181,14 @@ def build_job(cell: dict) -> dict:
         "task": cell["task"],
         "split": SPLIT,
         "seed": SEED,
-        "n_train": N_TRAIN,
-        "requested_n": N_TRAIN,
+        "n_train": profile["n_train"],
+        "requested_n": profile["n_train"],
         "lr": LR,
         "rank": None,
         "alpha": None,
-        "batch_size": BATCH_SIZE,
+        "batch_size": profile["batch_size"],
         "epochs": EPOCHS,
-        "gate_mb": GATE_MB,
+        "gate_mb": profile["gate_mb"],
         "module": TASK_MODULE[cell["task"]],
         "args": args,
         "out_root": OUT_ROOT,
@@ -154,9 +197,17 @@ def build_job(cell: dict) -> dict:
         "depends_on": [],
         "overlap_of": None,
     }
+    if profile["gate_margin_mb"] is not None:
+        ordered = {}
+        for key, value in job.items():
+            ordered[key] = value
+            if key == "gate_mb":
+                ordered["gate_margin_mb"] = profile["gate_margin_mb"]
+        job = ordered
+    return job
 
 
-def assign_real_run_id(job: dict, scheduler, ledger, vp) -> dict:
+def assign_real_run_id(job: dict, scheduler, ledger, vp, profile: dict) -> dict:
     """Parse the scheduler-built argv with the runner's real parser and
     recompute run_id with the runner's real _run_extra + ledger.run_id."""
     cmd = scheduler.command_for(job)
@@ -167,11 +218,11 @@ def assign_real_run_id(job: dict, scheduler, ledger, vp) -> dict:
     assert ns.smoke is False, job["job_id"]
     assert ns.converge is True and ns.convergence_mode == "bestval"
     assert ns.patience == int(PATIENCE) and ns.min_delta == float(MIN_DELTA)
-    assert ns.device == 0 and ns.batch_size == BATCH_SIZE
-    assert ns.n_train == N_TRAIN and ns.epochs == EPOCHS and ns.lr == LR
+    assert ns.device == 0 and ns.batch_size == profile["batch_size"]
+    assert ns.n_train == profile["n_train"] and ns.epochs == EPOCHS and ns.lr == LR
     assert ns.out_suffix == job["out_suffix"]
     if job["task"] == "secondary-structure":
-        assert ns.n_test == SSP_N_TEST
+        assert ns.n_test == profile["ssp_n_test"]
     else:
         assert not hasattr(ns, "n_test"), "finetune_base must not receive --n-test"
     extra = run_extra(ns)
@@ -184,13 +235,18 @@ def assign_real_run_id(job: dict, scheduler, ledger, vp) -> dict:
             "command": cmd}
 
 
-def validate(jobs, scheduler, queue_path: Path):
+def validate(jobs, scheduler, queue_path: Path, profile: dict):
     assert len(jobs) == 2
     assert len({j["run_id"] for j in jobs}) == 2, "run_id collision"
     assert len({j["job_id"] for j in jobs}) == 2, "job_id collision"
     for job in jobs:
-        assert list(job.keys()) == JOB_SCHEMA_FIELDS, job["job_id"]
+        assert list(job.keys()) == profile["schema_fields"], job["job_id"]
         assert job["module"] == TASK_MODULE[job["task"]]
+        assert job["gate_mb"] == profile["gate_mb"]
+        if profile["gate_margin_mb"] is None:
+            assert "gate_margin_mb" not in job
+        else:
+            assert job["gate_margin_mb"] == profile["gate_margin_mb"]
         assert "--smoke" not in job["args"]
         assert "--alpha" not in job["args"]
         assert ("--n-test" in job["args"]) == (job["task"] == "secondary-structure")
@@ -238,16 +294,24 @@ def main() -> int:
     ap.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "queue")
     ap.add_argument("--verify-only", action="store_true",
                     help="run all assertions without writing the queue")
+    ap.add_argument("--micro", action="store_true",
+                    help="generate the ~3 GB micro dry-run profile "
+                         "(n_train=8, batch_size=1, gate_mb=1800, "
+                         "gate_margin_mb=512, SSP n_test=8) into "
+                         "dryrun_micro_jobs_20261207.json")
     args = ap.parse_args()
 
+    profile = MICRO_PROFILE if args.micro else DRYRUN_PROFILE
     scheduler = load_module("rra_scheduler", SCHEDULER_PATH)
     ledger, vp = load_runner_symbols()
 
-    jobs = [build_job(cell) for cell in CELLS]
-    evidence = [assign_real_run_id(job, scheduler, ledger, vp) for job in jobs]
+    jobs = [build_job(cell, profile) for cell in profile["cells"]]
+    evidence = [assign_real_run_id(job, scheduler, ledger, vp, profile)
+                for job in jobs]
 
-    queue_path = args.out_dir / "dryrun_jobs_20261207.json"
-    result = {"jobs": [{"job_id": j["job_id"], "run_id": j["run_id"],
+    queue_path = args.out_dir / profile["queue_name"]
+    result = {"mode": "micro" if args.micro else "dryrun",
+              "jobs": [{"job_id": j["job_id"], "run_id": j["run_id"],
                         "run_extra": e["run_extra"]}
                        for j, e in zip(jobs, evidence)],
               "verify_only": args.verify_only}
@@ -255,12 +319,12 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as td:
             probe = Path(td) / queue_path.name
             atomic_write_json(probe, jobs)
-            validate(jobs, scheduler, probe)
+            validate(jobs, scheduler, probe, profile)
             report = discover_check(probe)
     else:
         args.out_dir.mkdir(parents=True, exist_ok=True)
         queue_sha = atomic_write_json(queue_path, jobs)
-        validate(jobs, scheduler, queue_path)
+        validate(jobs, scheduler, queue_path, profile)
         report = discover_check(queue_path)
         result["output"] = str(queue_path)
         result["queue_sha256"] = queue_sha

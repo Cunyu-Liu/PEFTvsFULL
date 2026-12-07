@@ -4,10 +4,12 @@
 Project: RNA-LM resource-aware adaptation / model substitution (20261207).
 Reads queue/jobs_20261207.json (common job schema), polls every 300 s, admits
 one heavy job at a time behind a fail-closed nvidia-smi free-memory gate
-(free >= gate_mb + 2048 MiB), with a 5 s double recheck under a global
-admission flock before every launch. Small jobs may share the GPU only when
-free memory covers the sum of active gates plus the candidate gate plus the
-margin. Never signals other projects' processes. A fresh proof_active.json
+(free >= gate_mb + margin, default 2048 MiB), with a 5 s double recheck
+under a global admission flock before every launch. The optional per-job
+gate_margin_mb field may lower the margin only for dryrun/smoke jobs;
+formal S0-S6 stages always keep at least 2048 MiB. Small jobs may share
+the GPU only when free memory covers the sum of active gates plus the
+candidate gate plus the margin. Never signals other projects' processes. A fresh proof_active.json
 claim in the shared scheduler_state directory (heartbeat_utc within a 180 s
 TTL) fail-closes every admission of this project, rechecked under the
 admission lock during the 5 s double recheck; an expired claim is ignored,
@@ -211,6 +213,19 @@ def is_heavy(job):
     return job.get('strategy') != 'lora' or int(job.get('gate_mb', 0)) >= HEAVY_GATE_MB
 
 
+def job_margin_mb(job):
+    """Effective admission margin. Defaults to MARGIN_MB; only dryrun/smoke
+    jobs may lower it via the optional gate_margin_mb field. Formal stages
+    are clamped to >= MARGIN_MB and an invalid value fails closed to
+    MARGIN_MB."""
+    raw = job.get('gate_margin_mb', MARGIN_MB)
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        return MARGIN_MB
+    if job.get('stage') in DRY_STAGES:
+        return raw
+    return max(raw, MARGIN_MB)
+
+
 def canonical_pairs_flags(job):
     pairs = [
         ('--model', str(job['model'])), ('--task', str(job['task'])),
@@ -295,6 +310,12 @@ def validate_job(job):
         return problems
     if int(job['gate_mb']) <= 0:
         problems.append('gate_mb must be positive')
+    if 'gate_margin_mb' in job:
+        margin = job['gate_margin_mb']
+        if isinstance(margin, bool) or not isinstance(margin, int) or margin <= 0:
+            problems.append('gate_margin_mb must be a positive int')
+        elif is_formal(job) and margin < MARGIN_MB:
+            problems.append(f'formal stages require gate_margin_mb >= {MARGIN_MB}')
     if int(job['n_train']) < 0:
         problems.append('n_train must be >= 0')
     if job['requested_n'] is not None and int(job['requested_n']) < 0:
@@ -599,10 +620,11 @@ def admission_reason(job, latest, free, active, external, disk_gb, deps=(), proo
     if disk_gb is not None and disk_gb < MIN_ROOT_FREE_GB:
         return 'insufficient_disk'
     gate = int(job['gate_mb'])
+    margin = job_margin_mb(job)
     if is_heavy(job):
         if active or external:
             return 'heavy_slot_busy'
-        if free < gate + MARGIN_MB:
+        if free < gate + margin:
             return 'insufficient_free_memory'
         return 'admit'
     # Small job: may share only when free covers every active our-gate plus
@@ -611,7 +633,7 @@ def admission_reason(job, latest, free, active, external, disk_gb, deps=(), proo
     for other_rid, rows in active.items():
         if rows:
             active_gate_sum += int(rows[0].get('gate_mb', 0))
-    if free < active_gate_sum + gate + MARGIN_MB:
+    if free < active_gate_sum + gate + margin:
         return 'insufficient_free_memory'
     return 'admit'
 
@@ -1155,6 +1177,55 @@ def selftest():
     checks += ['memory_gate_plus_2048', 'single_heavy_job', 'external_blocks_heavy_only',
                'small_sum_of_gates', 'root_disk_100gb_guard', 'depends_on_gate',
                'active_process_recheck']
+    assert job_margin_mb(mk()) == MARGIN_MB
+    assert job_margin_mb(heavy) == MARGIN_MB and job_margin_mb(small) == MARGIN_MB
+    formal_low = mk(gate_margin_mb=512)
+    assert job_margin_mb(formal_low) == MARGIN_MB
+    assert admission_reason(formal_low, {}, 12000 + 512, {}, {}, 200) == 'insufficient_free_memory'
+    assert admission_reason(formal_low, {}, 12000 + MARGIN_MB, {}, {}, 200) == 'admit'
+    assert any('gate_margin_mb' in p for p in validate_job(formal_low))
+    assert validate_job(mk(gate_margin_mb=MARGIN_MB)) == []
+    assert job_margin_mb(mk(gate_margin_mb=4096)) == 4096
+    for stage in FORMAL_STAGES:
+        j = mk(stage=stage, out_suffix=f'_{stage.lower()}_x',
+               args=['--out-suffix', f'_{stage.lower()}_x'], gate_margin_mb=512)
+        assert any('gate_margin_mb' in p for p in validate_job(j))
+        assert job_margin_mb(j) == MARGIN_MB
+
+    def mkdry(rid='rra_dry_micro', **kw):
+        base = dict(stage='dryrun', run_id=rid, job_id=rid, gate_mb=1500,
+                    out_suffix='_dryrun_micro', args=['--out-suffix', '_dryrun_micro'])
+        base.update(kw)
+        return mk(**base)
+
+    dry_micro = mkdry(gate_margin_mb=256)
+    assert validate_job(dry_micro) == []
+    assert job_margin_mb(dry_micro) == 256
+    assert admission_reason(dry_micro, {}, 1500 + 256 - 1, {}, {}, 200) == 'insufficient_free_memory'
+    assert admission_reason(dry_micro, {}, 1500 + 256, {}, {}, 200) == 'admit'
+    assert admission_reason(dry_micro, {}, 1500 + 1500 + 256 - 1,
+                            {'rra_other': [{'pid': 9, 'gate_mb': 1500}]}, {}, 200) == 'insufficient_free_memory'
+    assert admission_reason(dry_micro, {}, 1500 + 1500 + 256,
+                            {'rra_other': [{'pid': 9, 'gate_mb': 1500}]}, {}, 200) == 'admit'
+    dry_default = mkdry()
+    assert job_margin_mb(dry_default) == MARGIN_MB
+    assert admission_reason(dry_default, {}, 1500 + MARGIN_MB - 1, {}, {}, 200) == 'insufficient_free_memory'
+    assert admission_reason(dry_default, {}, 1500 + MARGIN_MB, {}, {}, 200) == 'admit'
+    smoke_micro = mkdry(rid='rra_smoke_micro', stage='smoke', gate_margin_mb=128)
+    assert validate_job(smoke_micro) == [] and job_margin_mb(smoke_micro) == 128
+    assert admission_reason(smoke_micro, {}, 1500 + 128, {}, {}, 200) == 'admit'
+    dry_heavy = mkdry(rid='rra_dry_heavy', strategy='full', rank=None, alpha=None,
+                      gate_mb=2500, gate_margin_mb=256)
+    assert validate_job(dry_heavy) == [] and is_heavy(dry_heavy)
+    assert admission_reason(dry_heavy, {}, 2500 + 256 - 1, {}, {}, 200) == 'insufficient_free_memory'
+    assert admission_reason(dry_heavy, {}, 2500 + 256, {}, {}, 200) == 'admit'
+    assert admission_reason(dry_heavy, {}, 40000, {}, {99: {'argv': []}}, 200) == 'heavy_slot_busy'
+    for bad_margin in (0, -256, True, '256', None, 1.5):
+        assert job_margin_mb(mkdry(gate_margin_mb=bad_margin)) == MARGIN_MB
+        assert any('gate_margin_mb' in p for p in validate_job(mkdry(gate_margin_mb=bad_margin)))
+    checks += ['gate_margin_default_2048', 'dryrun_smoke_custom_margin',
+               'formal_margin_never_below_2048', 'invalid_margin_fail_closed',
+               'small_sum_of_gates_uses_job_margin', 'dry_heavy_mutex_unchanged']
     proof_row = {'pid': 4242, 'run_id': 'proof_x', 'gate_mb': 16000,
                  'started_utc': utc(), 'heartbeat_utc': utc()}
     assert admission_reason(heavy, {}, 40000, {}, {}, 200, proof=proof_row) == 'proof_active'
@@ -1465,6 +1536,11 @@ def selftest():
     checks += ['cooldown_never_counts_failure', 'no_signals_to_any_process_from_scheduler']
     assert "POLL_SECONDS = 300" in src and 'MARGIN_MB = 2048' in src and 'MIN_ROOT_FREE_GB = 100' in src
     checks.append('poll_300s_margin_2048_disk_100gb_constants')
+    assert "job.get('gate_margin_mb', MARGIN_MB)" in impl_src
+    adm_src = impl_src.split('def admission_reason')[1].split('\n\n\n')[0]
+    assert 'margin = job_margin_mb(job)' in adm_src
+    assert 'gate + MARGIN_MB' not in adm_src
+    checks.append('gate_margin_wired_in_admission_and_5s_recheck')
     print(json.dumps({'selftest': 'pass', 'n_checks': len(checks), 'checks': checks}, indent=2))
     return 0
 
