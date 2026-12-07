@@ -31,6 +31,7 @@
     "three_strike_and_resource_cooldown_contract_passed": true,
     "proof_watcher_standby_started": true,
     "daily_status_secondary_primary_passed": true,
+    "full_pre_delivery_audit_passed": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
