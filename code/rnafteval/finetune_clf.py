@@ -227,6 +227,17 @@ def main():
     for k in parts:
         for r in parts[k]:
             r["label_id"] = lab2id[r["label"]]
+    try:
+        assert_no_overlap(parts["train"], parts["val"] + parts["test"],
+                          unit="seq")
+    except Exception as exc:
+        if args.converge:
+            data_evidence["status"] = "INVALID"
+            data_evidence["error"] = str(exc)
+            with open(evidence_path + ".tmp", "w") as fh:
+                json.dump(data_evidence, fh, indent=2)
+            os.replace(evidence_path + ".tmp", evidence_path)
+        raise
     if args.converge:
         supported = {row["label"] for row in parts["train"]}
         data_evidence["label_support"] = {
@@ -244,7 +255,6 @@ def main():
         with open(evidence_path + ".tmp", "w") as fh:
             json.dump(data_evidence, fh, indent=2)
         os.replace(evidence_path + ".tmp", evidence_path)
-    assert_no_overlap(parts["train"], parts["val"] + parts["test"], unit="seq")
     print("data: train %d val %d test %d classes %d" % (
         len(parts["train"]), len(parts["val"]), len(parts["test"]),
         len(labels)), flush=True)
