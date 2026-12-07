@@ -11,7 +11,11 @@ evaluation_summary.json / per_sample_test_predictions.npz / test_manifest.json
 GPU admission mirrors scheduler/rra_scheduler.py (read-only reuse of its
 discipline, no scheduler/sync modification):
   * nvidia-smi free memory, fail-closed (any error/timeout -> 0 MiB);
-  * admit only when free >= gate_mb + 2048 MiB, with a 5 s double recheck;
+  * admit only when free >= gate_mb + margin, with a 5 s double recheck;
+    the margin comes from the run job.json's optional gate_margin_mb
+    (default 2048 MiB; only dryrun/smoke stages may lower it, formal stages
+    are clamped to >= 2048, invalid values fail closed to 2048), so a micro
+    dryrun with gate_mb=1800 and gate_margin_mb=512 admits at 2312 MiB;
   * gate_mb comes from the run's job.json (fallback --default-gate-mb);
   * --watch polls every 300 s; --once performs a single pass.
 
@@ -69,6 +73,7 @@ DEFAULT_SCHEDULER_STATE_DIR = os.environ.get(
 PROOF_ACTIVE_TTL_SECONDS = 180
 PROOF_HEARTBEAT_SECONDS = 60
 DEFAULT_GATE_MB = 8000
+DRY_STAGES = ("dryrun", "smoke")
 PROOF_TIMEOUT_SECONDS = 7200
 INPUT_FILES = ("result.json", "best.ckpt", "job.json",
                "split_evidence.json", "log.txt")
@@ -112,14 +117,15 @@ def free_mb() -> int:
         return 0
 
 
-def admit(gate_mb: int, free_fn=free_mb, sleep_fn=time.sleep):
-    """free >= gate + MARGIN with a 5 s double recheck (scheduler discipline)."""
+def admit(gate_mb: int, free_fn=free_mb, sleep_fn=time.sleep,
+          margin_mb=MARGIN_MB):
+    """free >= gate + margin with a 5 s double recheck (scheduler discipline)."""
     first = free_fn()
-    if first < gate_mb + MARGIN_MB:
+    if first < gate_mb + margin_mb:
         return False, "insufficient_free_memory", first
     sleep_fn(RECHECK_SECONDS)
     second = free_fn()
-    if second < gate_mb + MARGIN_MB:
+    if second < gate_mb + margin_mb:
         return False, "recheck_failed", second
     return True, "admit", second
 
@@ -338,6 +344,29 @@ def gate_for_run(run_dir: Path, default_gate_mb: int) -> int:
         return default_gate_mb
 
 
+def job_margin_mb(job: dict) -> int:
+    """Effective admission margin, same rule as the scheduler's job_margin_mb:
+    defaults to MARGIN_MB; only dryrun/smoke jobs may lower it via the optional
+    gate_margin_mb field; formal stages are clamped to >= MARGIN_MB and an
+    invalid value fails closed to MARGIN_MB."""
+    raw = job.get("gate_margin_mb", MARGIN_MB)
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        return MARGIN_MB
+    if job.get("stage") in DRY_STAGES:
+        return raw
+    return max(raw, MARGIN_MB)
+
+
+def margin_for_run(run_dir: Path) -> int:
+    try:
+        job = json.loads((Path(run_dir) / "job.json").read_text())
+    except (OSError, ValueError):
+        return MARGIN_MB
+    if not isinstance(job, dict):
+        return MARGIN_MB
+    return job_margin_mb(job)
+
+
 def current_input_shas(run_dir: Path) -> dict:
     return {name: rra_proof.sha256_file(Path(run_dir) / name)
             for name in INPUT_FILES if (Path(run_dir) / name).is_file()}
@@ -474,6 +503,7 @@ def watch_pass(roots, state_dir, args, free_fn=free_mb, proof_runner=None,
                      detail=detail)
             continue
         gate = gate_for_run(run_dir, args.default_gate_mb)
+        margin = margin_for_run(run_dir)
         # Mutual exclusion with the scheduler: check + claim under the shared
         # admission lock, release it before the proof process starts.
         admission = acquire_nb_lock(shared / "locks" / "admission.lock")
@@ -495,11 +525,11 @@ def watch_pass(roots, state_dir, args, free_fn=free_mb, proof_runner=None,
                 log.emit("defer", run_id=rid, gate_mb=gate,
                          why="proof_active_present", proof_active=info)
                 continue
-            ok, why, free = admit(gate, free_fn, sleep_fn)
+            ok, why, free = admit(gate, free_fn, sleep_fn, margin)
             if not ok:
                 summary["deferred"] += 1
-                log.emit("defer", run_id=rid, gate_mb=gate, free_mb=free,
-                         why=why)
+                log.emit("defer", run_id=rid, gate_mb=gate, margin_mb=margin,
+                         free_mb=free, why=why)
                 continue
             try:
                 write_proof_active(shared, rid, gate)
@@ -511,7 +541,8 @@ def watch_pass(roots, state_dir, args, free_fn=free_mb, proof_runner=None,
         finally:
             release_lock(admission)
         log.emit("proof_start", run_id=rid, run_dir=str(run_dir),
-                 gate_mb=gate, free_mb=free, action_detail=detail)
+                 gate_mb=gate, margin_mb=margin, free_mb=free,
+                 action_detail=detail)
         summary["ran"] += 1
         rc, output, restored = run_proof_with_heartbeat(
             run_dir, rid, gate, shared, runner, heartbeat_seconds)
@@ -995,6 +1026,82 @@ def run_selftest(output_dir: Path) -> dict:
         require(raised and not (shared / "proof_active.json").exists(),
                 "proof_active not cleaned after runner exception")
         checks["proof_active_heartbeat_and_exception_cleanup"] = True
+
+        # 19. Per-job gate_margin_mb rule (identical to scheduler
+        #     job_margin_mb): default 2048, invalid fail-closed, only
+        #     dryrun/smoke may lower, formal stages clamped to >= 2048.
+        require(job_margin_mb({}) == MARGIN_MB, "default margin not 2048")
+        for bad in (0, -256, True, "512", None, 1.5):
+            require(job_margin_mb({"stage": "dryrun", "gate_margin_mb": bad})
+                    == MARGIN_MB, f"invalid margin {bad!r} not fail-closed")
+        require(job_margin_mb({"stage": "dryrun", "gate_margin_mb": 512}) == 512
+                and job_margin_mb({"stage": "smoke", "gate_margin_mb": 128}) == 128,
+                "dryrun/smoke custom margin not honored")
+        require(job_margin_mb({"stage": "dryrun", "gate_margin_mb": 4096}) == 4096,
+                "larger dryrun margin not honored")
+        for stage in ("S0", "S1", "S2", "S3", "S4", "S5", "S6", None, "unknown"):
+            require(job_margin_mb({"stage": stage, "gate_margin_mb": 512})
+                    == MARGIN_MB, f"stage {stage!r} margin not clamped to 2048")
+        require(job_margin_mb({"stage": "S1", "gate_margin_mb": 4096}) == 4096,
+                "larger formal margin not honored")
+        checks["gate_margin_default_invalid_and_stage_rules"] = True
+
+        # 20. Micro dryrun end-to-end: gate 1800 + margin 512 = 2312 MiB
+        #     boundary; 2311 defers, 2312 admits, mutex record cleaned.
+        rid_micro = "ft_watch_micro_dryrun_s17"
+        run_micro, *_ = rra_proof.make_run_fixture(roots[0], "mrl", rid_micro)
+        job = json.loads((run_micro / "job.json").read_text())
+        job.update({"stage": "dryrun", "gate_mb": 1800, "gate_margin_mb": 512})
+        (run_micro / "job.json").write_text(json.dumps(job))
+        require(gate_for_run(run_micro, 8000) == 1800 and
+                margin_for_run(run_micro) == 512,
+                "micro dryrun gate/margin not read from job.json")
+        before = len(runs_seen)
+        summary = watch_pass(roots, state, args,
+                             free_fn=lambda: 1800 + 512 - 1,
+                             proof_runner=counting_runner,
+                             sleep_fn=lambda s: None, event_log=log)
+        require(summary["deferred"] >= 1 and len(runs_seen) == before and
+                not (shared / "proof_active.json").exists(),
+                f"micro dryrun admitted below 2312 MiB: {summary}")
+        summary = watch_pass(roots, state, args, free_fn=lambda: 1800 + 512,
+                             proof_runner=counting_runner,
+                             sleep_fn=lambda s: None, event_log=log)
+        require(summary["ran"] == 1 and summary["pass"] == 1 and
+                runs_seen[-1] == rid_micro and
+                not (shared / "proof_active.json").exists(),
+                f"micro dryrun not admitted at 2312 MiB: {summary}")
+        checks["micro_dryrun_1800_plus_512_boundary"] = True
+
+        # 21. Formal stage with gate_margin_mb=512 is clamped end-to-end:
+        #     8000+512 defers with margin_mb=2048 logged, 8000+2048 admits.
+        rid_clamp = "ft_watch_formalclamp_s17"
+        run_clamp, *_ = rra_proof.make_run_fixture(roots[0], "mrl", rid_clamp)
+        job = json.loads((run_clamp / "job.json").read_text())
+        job.update({"stage": "S1", "gate_mb": 8000, "gate_margin_mb": 512})
+        (run_clamp / "job.json").write_text(json.dumps(job))
+        require(margin_for_run(run_clamp) == MARGIN_MB,
+                "formal run margin not clamped from job.json")
+        before = len(runs_seen)
+        summary = watch_pass(roots, state, args, free_fn=lambda: 8000 + 512,
+                             proof_runner=counting_runner,
+                             sleep_fn=lambda s: None, event_log=log)
+        require(summary["ran"] == 0 and len(runs_seen) == before and
+                summary["deferred"] >= 1,
+                f"formal clamp bypassed at gate+512: {summary}")
+        events = [json.loads(line) for line in
+                  (state / "proof_watch_events.jsonl").read_text().splitlines()]
+        require(any(e["event"] == "defer" and e.get("run_id") == rid_clamp and
+                    e.get("margin_mb") == MARGIN_MB for e in events),
+                "clamped margin not logged in defer event")
+        summary = watch_pass(roots, state, args,
+                             free_fn=lambda: 8000 + MARGIN_MB,
+                             proof_runner=counting_runner,
+                             sleep_fn=lambda s: None, event_log=log)
+        require(rid_clamp in runs_seen and summary["pass"] >= 1 and
+                not (shared / "proof_active.json").exists(),
+                f"formal run not admitted at gate+2048: {summary}")
+        checks["formal_margin_clamped_end_to_end"] = True
 
     report = {"schema": SCHEMA, "mode": "synthetic_selftest",
               "status": "PASS" if all(checks.values()) else "FAIL",
