@@ -28,6 +28,7 @@
     "four_task_validation_metric_lr_priority_passed": true,
     "storage_audit_no_bulk_artifacts_passed": true,
     "ledger_running_done_duplicate_claim_guard_passed": true,
+    "three_strike_and_resource_cooldown_contract_passed": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
