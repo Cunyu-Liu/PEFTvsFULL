@@ -8,6 +8,9 @@ best.ckpt (and any other bulk checkpoint) is NEVER copied.
 Bridge layout (single writer per run package, manifest published last):
     <bridge>/runs/<rid>/{result.json,plateau.json,split_evidence.json,
                          head.pt,job.json,log.txt,manifest.json}
+    plus optional proof artifacts when present in the run dir:
+        {evaluation_summary.json,per_sample_test_predictions.npz,
+         test_manifest.json,proof.json,proof_log.txt}
     <bridge>/ledger/<rid>.jsonl
     <bridge>/sync_report.json
 
@@ -18,9 +21,12 @@ other projects, so ownership = RID prefix ``ft_`` AND job.out_suffix starting
 with ``_ra_`` (e.g. run_id ``ft_..._ra_s0``, out_suffix ``_ra_s0_cal``).
 Foreign ``ft_`` jobs without the ``_ra_`` suffix are never exported. Missing
 optional files are recorded as present=false in the manifest; required files
-are result.json and job.json. Re-running the exporter is idempotent: unchanged
-runs are skipped, changed runs are republished atomically (files first,
-manifest last).
+are result.json and job.json. The NPZ prediction file obeys the same per-file
+size cap (default 256MB) as everything else; best.ckpt stays forbidden. The
+manifest records proof_verdict (PASS/FAIL/UNREADABLE/null) for observability;
+the primary watcher re-derives acceptance from proof.json itself. Re-running
+the exporter is idempotent: unchanged runs are skipped, changed runs are
+republished atomically (files first, manifest last).
 
 The primary-side importer is rra_primary_watch.py, which shares the helpers
 and the manifest schema defined here.
@@ -67,8 +73,10 @@ JOB_REQUIRED_KEYS = (
     'depends_on', 'overlap_of',
 )
 
+PROOF_FILE_NAMES = ('evaluation_summary.json', 'per_sample_test_predictions.npz',
+                    'test_manifest.json', 'proof.json', 'proof_log.txt')
 SYNC_FILE_NAMES = ('result.json', 'plateau.json', 'split_evidence.json',
-                   'head.pt', 'job.json', 'log.txt')
+                   'head.pt', 'job.json', 'log.txt') + PROOF_FILE_NAMES
 REQUIRED_SYNC_FILES = ('result.json', 'job.json')
 DONE_STATUSES = ('CONVERGED',)
 
@@ -130,6 +138,23 @@ def atomic_json(path, payload, verify=True):
 
 def load_json(path):
     return json.loads(Path(path).read_text())
+
+
+def proof_verdict(path):
+    """Verdict from proof.json. rra_proof.py writes "pass": true/false; also
+    accept legacy status/verdict == 'PASS'. Anything else is FAIL; unreadable
+    or non-object content is UNREADABLE. Never raises."""
+    try:
+        doc = load_json(path)
+    except (OSError, ValueError):
+        return 'UNREADABLE'
+    if not isinstance(doc, dict):
+        return 'UNREADABLE'
+    if doc.get('pass') is True:
+        return 'PASS'
+    if str(doc.get('status', doc.get('verdict', ''))).upper() == 'PASS':
+        return 'PASS'
+    return 'FAIL'
 
 
 def disk_free_gb(path):
@@ -340,6 +365,8 @@ def sync_run(run, bridge, ledger_path, max_file_mb=MAX_FILE_MB_DEFAULT):
         'job_id': run['job'].get('job_id'),
         'stage': run['job'].get('stage'),
         'result_status': run['result'].get('status'),
+        'proof_verdict': (proof_verdict(run['dir'] / 'proof.json')
+                          if files_meta.get('proof.json', {}).get('present') else None),
         'source_dir': str(run['dir']),
         'source_host': socket.gethostname(),
         'synced_utc': utc(),
@@ -439,6 +466,40 @@ def build_selftest_fixture(root):
     (run_dir / 'head.pt').write_bytes(b'fake-head-weights' * 100)
     (run_dir / 'log.txt').write_text('=== START ===\nepoch 1 val 0.71\n=== END RC=0 ===\n')
     (run_dir / 'best.ckpt').write_bytes(b'BULK-CHECKPOINT' * 1000)
+    # Full PASS proof set (rra_proof.py writes these into the run dir).
+    (run_dir / 'evaluation_summary.json').write_text(json.dumps(
+        {'schema': 'rra_proof_v1', 'run_id': rid, 'pass': True, 'value': 0.71}))
+    (run_dir / 'per_sample_test_predictions.npz').write_bytes(b'PK\x03\x04fake-npz' * 500)
+    (run_dir / 'test_manifest.json').write_text(json.dumps({'run_id': rid, 'n_test': 128}))
+    (run_dir / 'proof.json').write_text(json.dumps(
+        {'schema': 'rra_proof_v1', 'run_id': rid, 'pass': True, 'reasons': [],
+         'checks': {'metric_agreement': True}}))
+    (run_dir / 'proof_log.txt').write_text('RESULT PASS reasons=[]\n')
+
+    # Backward-compat run: finished, NO proof artifacts at all.
+    rid_noproof = 'ft_rnasc30m_full_modification_random_s17_n1000_lr3e-5_ra_s0'
+    run_dir_noproof = runs_root / 'S0' / rid_noproof
+    run_dir_noproof.mkdir(parents=True)
+    (run_dir_noproof / 'job.json').write_text(json.dumps(make_fixture_job(rid_noproof)))
+    (run_dir_noproof / 'result.json').write_text(json.dumps(
+        {'run_id': rid_noproof, 'status': 'CONVERGED', 'best_val': 0.69}))
+    (run_dir_noproof / 'log.txt').write_text('=== END RC=0 ===\n')
+
+    # FAIL-proof run: partial proof set, must import as rejected evidence.
+    rid_fail = 'ft_rnasc100m_lora_mrl_family_s29_n2000_lr1e-4_ra_s0'
+    run_dir_fail = runs_root / 'S0' / rid_fail
+    run_dir_fail.mkdir(parents=True)
+    (run_dir_fail / 'job.json').write_text(json.dumps(
+        make_fixture_job(rid_fail, task='mrl', strategy='lora', model='RNA-Sc-100M')))
+    (run_dir_fail / 'result.json').write_text(json.dumps(
+        {'run_id': rid_fail, 'status': 'CONVERGED', 'best_val': 0.55}))
+    (run_dir_fail / 'log.txt').write_text('=== END RC=0 ===\n')
+    (run_dir_fail / 'evaluation_summary.json').write_text(json.dumps(
+        {'schema': 'rra_proof_v1', 'run_id': rid_fail, 'pass': False, 'value': 0.55}))
+    (run_dir_fail / 'proof.json').write_text(json.dumps(
+        {'schema': 'rra_proof_v1', 'run_id': rid_fail, 'pass': False,
+         'reasons': ['metric mismatch'], 'checks': {'metric_agreement': False}}))
+    (run_dir_fail / 'proof_log.txt').write_text("RESULT FAIL reasons=['metric mismatch']\n")
 
     running = runs_root / 'S0' / 'ft_s0_running_ra_s0'
     running.mkdir(parents=True)
@@ -459,7 +520,9 @@ def build_selftest_fixture(root):
     ]
     ledger.write_text(''.join(json.dumps(r) + '\n' for r in rows))
     return {'root': root, 'runs_root': runs_root, 'ledger': ledger,
-            'rid': rid, 'run_dir': run_dir, 'job': job}
+            'rid': rid, 'run_dir': run_dir, 'job': job,
+            'rid_noproof': rid_noproof, 'run_dir_noproof': run_dir_noproof,
+            'rid_fail': rid_fail, 'run_dir_fail': run_dir_fail}
 
 
 def selftest():
@@ -498,7 +561,8 @@ def selftest():
 
         report = sync_pass(fx['runs_root'], bridge, fx['ledger'])
         assert not report['paused'] and report['n_errors'] == 0, report
-        assert report['n_synced'] == 1 and report['synced'][0]['rid'] == rid
+        assert report['n_synced'] == 3
+        assert {s['rid'] for s in report['synced']} == {rid, fx['rid_noproof'], fx['rid_fail']}
         assert len(report['skipped']) == 2  # RUNNING + foreign
         pkg = bridge / 'runs' / rid
         for name in SYNC_FILE_NAMES:
@@ -508,6 +572,7 @@ def selftest():
         assert not list(bridge.rglob('*.ckpt'))
         manifest = load_json(pkg / 'manifest.json')
         assert manifest['schema'] == MANIFEST_SCHEMA and manifest['rid'] == rid
+        assert manifest['proof_verdict'] == 'PASS'
         for name, meta in manifest['files'].items():
             if meta.get('present'):
                 assert sha256_file(pkg / name) == meta['sha256'], name
@@ -517,8 +582,33 @@ def selftest():
         assert len(slice_rows) == 2 and all(r['run_id'] == rid for r in slice_rows)
         checks.append('export_payload_sha_and_ledger_slice')
 
+        # Proof artifacts cross the bridge under the same SHA manifest; the
+        # no-proof run stays backward compatible; FAIL verdict is recorded.
+        m_np = load_json(bridge / 'runs' / fx['rid_noproof'] / 'manifest.json')
+        assert m_np['proof_verdict'] is None
+        assert all(not m_np['files'][n].get('present') for n in PROOF_FILE_NAMES)
+        assert not m_np['ledger_slice']['present']
+        m_fail = load_json(bridge / 'runs' / fx['rid_fail'] / 'manifest.json')
+        assert m_fail['proof_verdict'] == 'FAIL'
+        assert m_fail['files']['proof.json']['present']
+        assert not m_fail['files']['per_sample_test_predictions.npz']['present']
+        assert proof_verdict(pkg / 'proof.json') == 'PASS'
+        assert proof_verdict(bridge / 'runs' / fx['rid_fail'] / 'proof.json') == 'FAIL'
+        assert proof_verdict(pkg / 'missing.json') == 'UNREADABLE'
+        checks.append('proof_artifacts_bridged_and_verdicts')
+
+        # NPZ obeys the per-file size cap (cap between job.json and NPZ sizes).
+        runs, _ = discover_runs(fx['runs_root'])
+        main_run = next(r for r in runs if r['rid'] == rid)
+        try:
+            _package_payload(main_run, fx['ledger'], max_file_mb=0.005)
+            raise AssertionError('size cap did not trigger')
+        except RuntimeError as exc:
+            assert 'per_sample_test_predictions.npz' in str(exc) and 'cap' in str(exc)
+        checks.append('npz_size_cap_enforced')
+
         report2 = sync_pass(fx['runs_root'], bridge, fx['ledger'])
-        assert report2['n_synced'] == 0 and report2['n_up_to_date'] == 1
+        assert report2['n_synced'] == 0 and report2['n_up_to_date'] == 3
         checks.append('idempotent_second_pass')
 
         result = json.loads((run_dir / 'result.json').read_text())
