@@ -38,6 +38,8 @@
     "core_data_manifest_generated": true,
     "core_model_manifest_generated": true,
     "micro_dryrun_modification_converged": true,
+    "micro_dryrun_modification_synced_primary": true,
+    "proof_watcher_margin_parity_passed": true,
     "micro_dryrun_all_completed": false,
     "d0_real_gpu_dryrun_completed": false
   },
