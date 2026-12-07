@@ -16,6 +16,7 @@
     "model_loader_smoke_tests_passed": true,
     "public_release_blockers_explicit": true,
     "d0_queue_scheduler_sync_proof_static_selftests_passed": true,
+    "s0_synthetic_120_to_808_contract_passed": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
@@ -27,7 +28,7 @@
   },
   "sha256": {
     "spec.md": "efe67b120a6f71adb691117532456dddca41a2b04b49e68c0cea76867f00fa96",
-    "tasks.md": "ce57ed250e66a102c08e3d97c603637ad02f672947ccd1a35e02cc4c730d5272",
+    "tasks.md": "2bf99c051d5bb4baae428c0fcddd1460af125d3b1057114154b0f61a1317aa23",
     "checklist.md": "d0fc2f7fb5100985532a6915dba1cfedcd0d55fec6132e0e01b80096471f01de",
     "preregistration_20261207.json": "6268e43f61dd36d954574b4b9d673bccd3201dadf547d4d85168fa6eeaa2ece5",
     "preregistration_20261207.md": "4204b88872a72bbffdebc9d8d50ef96c7778a5845a0a956e9bfaeb3319287a5e",
