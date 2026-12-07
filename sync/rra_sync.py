@@ -174,6 +174,19 @@ def disk_free_gb(path):
     return result.get('v')
 
 
+def nearest_existing_ancestor(path):
+    """Nearest existing path at or above `path`, for statvfs on bridge trees
+    that do not exist yet (first sync must not fail closed just because the
+    directory was never created). The filesystem root always exists."""
+    path = Path(path).resolve()
+    while not path.exists():
+        parent = path.parent
+        if parent == path:
+            break
+        path = parent
+    return path
+
+
 def is_forbidden_file(name):
     if name in ALLOWED_WEIGHT_NAMES:
         return False
@@ -394,7 +407,7 @@ def sync_pass(runs_root=DEFAULT_RUNS_ROOT, bridge=DEFAULT_BRIDGE, ledger=None,
               'runs_root': str(runs_root), 'bridge': str(bridge),
               'paused': False, 'synced': [], 'up_to_date': [], 'errors': [],
               'skipped': []}
-    free = disk_free_gb(bridge if bridge.exists() else bridge.parent)
+    free = disk_free_gb(nearest_existing_ancestor(bridge))
     report['bridge_free_gb'] = free
     if free is None or free < min_free_gb:
         report['paused'] = True
@@ -627,6 +640,30 @@ def selftest():
         assert report4['n_synced'] == 0
         assert any('job.json' in s.get('reason', '') for s in report4['skipped'])
         checks.append('missing_required_file_skipped')
+
+        # First sync into a nested not-yet-existing bridge: the watermark must
+        # statvfs the nearest existing ancestor, not fail closed on a missing
+        # path; the bridge tree is created and the run exported normally.
+        (run_dir / 'job.json').write_text(json.dumps(fx['job']))  # restore after skip test
+        nested_bridge = Path(td) / 'deep' / 'nested' / 'bridge'
+        assert not nested_bridge.parent.exists()
+        assert nearest_existing_ancestor(nested_bridge) == Path(td).resolve()
+        assert nearest_existing_ancestor(fx['runs_root']) == fx['runs_root'].resolve()
+        seen = {}
+        saved = globals()['disk_free_gb']
+        try:
+            def _spy(path):
+                seen['path'] = Path(path)
+                return 100.0
+            globals()['disk_free_gb'] = _spy
+            report6 = sync_pass(fx['runs_root'], nested_bridge, fx['ledger'])
+            assert not report6['paused'] and report6['n_synced'] == 3, report6
+            assert seen['path'].exists()
+            assert (nested_bridge / 'runs' / rid / 'manifest.json').is_file()
+        finally:
+            globals()['disk_free_gb'] = saved
+        assert disk_free_gb(nearest_existing_ancestor(Path(td) / 'a' / 'b' / 'c')) is not None
+        checks.append('nested_missing_bridge_first_sync')
 
         # Disk watermark pauses the exporter (fail closed).
         saved = globals()['disk_free_gb']

@@ -332,7 +332,7 @@ def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
               'host': socket.gethostname(), 'updated_utc': base.utc(),
               'bridge': str(bridge), 'canonical': str(canonical),
               'paused': False, 'imported': [], 'up_to_date': [], 'rejected': []}
-    free = base.disk_free_gb(canonical if canonical.exists() else canonical.parent)
+    free = base.disk_free_gb(base.nearest_existing_ancestor(canonical))
     report['canonical_free_gb'] = free
     if free is None or free < min_free_gb:
         report['paused'] = True
@@ -360,7 +360,7 @@ def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
         if _already_imported(canonical, rid, manifest, manifest_sha):
             report['up_to_date'].append({'rid': rid})
             continue
-        free = base.disk_free_gb(canonical)
+        free = base.disk_free_gb(base.nearest_existing_ancestor(canonical))
         if free is None or free < min_free_gb:
             report['paused'] = True
             report['pause_reason'] = f'canonical free {free}GB < {min_free_gb}GB mid-pass'
@@ -610,6 +610,31 @@ def selftest():
         fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
         lock.close()
         checks.append('single_watcher_lock')
+
+        # First import into a nested not-yet-existing canonical: the watermark
+        # must statvfs the nearest existing ancestor (shared helper), not fail
+        # closed on a missing path; the canonical tree is created normally.
+        nested_canonical = Path(td) / 'deepc' / 'nested' / 'canonical'
+        assert not nested_canonical.parent.exists()
+        assert base.nearest_existing_ancestor(nested_canonical) == Path(td).resolve()
+        seen = {}
+        saved = base.disk_free_gb
+        try:
+            def _spy(path):
+                seen['path'] = Path(path)
+                return 100.0
+            base.disk_free_gb = _spy
+            r8 = watch_pass(bridge, nested_canonical)
+            assert not r8['paused'] and r8['n_imported'] == 3, r8
+            assert seen['path'].exists()
+            assert (nested_canonical / 'results' / rid / 'result.json').is_file()
+            assert (nested_canonical / 'proof' / rid / 'proof.json').is_file()
+            assert (nested_canonical / 'manifests' / STATE_NAME).is_file()
+        finally:
+            base.disk_free_gb = saved
+        assert base.disk_free_gb(base.nearest_existing_ancestor(
+            Path(td) / 'x' / 'y' / 'z')) is not None
+        checks.append('nested_missing_canonical_first_import')
 
     print('rra_primary_watch selftest PASS: ' + ', '.join(checks))
     return 0

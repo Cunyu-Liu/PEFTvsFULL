@@ -17,6 +17,7 @@
     "public_release_blockers_explicit": true,
     "d0_queue_scheduler_sync_proof_static_selftests_passed": true,
     "s0_synthetic_120_to_808_contract_passed": true,
+    "cross_machine_pass_proof_sync_accepted": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
