@@ -7,7 +7,11 @@ one heavy job at a time behind a fail-closed nvidia-smi free-memory gate
 (free >= gate_mb + 2048 MiB), with a 5 s double recheck under a global
 admission flock before every launch. Small jobs may share the GPU only when
 free memory covers the sum of active gates plus the candidate gate plus the
-margin. Never signals other projects' processes.
+margin. Never signals other projects' processes. A fresh proof_active.json
+claim in the shared scheduler_state directory (heartbeat_utc within a 180 s
+TTL) fail-closes every admission of this project, rechecked under the
+admission lock during the 5 s double recheck; an expired claim is ignored,
+a present-but-unreadable/malformed claim blocks (fail-closed).
 
 State lives under /root/rna_resource_adaptation (root disk, >= 100 GB free
 required); the project ledger is /root/rna_resource_adaptation/ledger.jsonl,
@@ -57,6 +61,7 @@ COOLDOWN_MAX_SECONDS = 3600
 CELL_TIMEOUT_SECONDS = 21600
 SLOW_SSP_TIMEOUT_SECONDS = 86400
 DOUBLE_RECHECK_SECONDS = 5
+PROOF_TTL_SECONDS = 180
 LAUNCH_SETTLE_SECONDS = 10
 LEDGER_FLUSH_WAIT_SECONDS = 30
 
@@ -581,10 +586,12 @@ def pending_deps(job, jobs_by_ref, latest, jobs=(), invalid_stages=frozenset()):
     return out
 
 
-def admission_reason(job, latest, free, active, external, disk_gb, deps=()):
+def admission_reason(job, latest, free, active, external, disk_gb, deps=(), proof=None):
     rid = job['run_id']
     if cell_done(job, latest):
         return 'done'
+    if proof:
+        return 'proof_active'
     if active.get(rid):
         return 'active_process'
     if deps:
@@ -614,6 +621,47 @@ def admission_reason(job, latest, free, active, external, disk_gb, deps=()):
 RID_FAILURES_PATH = STATE / 'rid_failures.json'
 RID_FAILURES_LOCK = STATE / 'locks/rid_failures.json.lock'
 TRAIN_COOLDOWN_PATH = STATE / 'train_resource_cooldowns.json'
+PROOF_ACTIVE_PATH = STATE / 'proof_active.json'
+
+
+def proof_active_status(path=None, now=None):
+    """Read the proof watcher's mutual-exclusion claim (shared contract:
+    proof_active.json with pid/run_id/gate_mb/started_utc/heartbeat_utc,
+    refreshed every 60 s, TTL 180 s). Returns None when the file is absent
+    or its heartbeat is older than PROOF_TTL_SECONDS; otherwise a truthy
+    row that blocks every admission. Fail-closed: a present but unreadable,
+    malformed, or heartbeat-less claim counts as active. Future heartbeats
+    count as fresh (clock skew must never open the gate)."""
+    path = Path(path) if path is not None else PROOF_ACTIVE_PATH
+    try:
+        text = path.read_text()
+    except FileNotFoundError:
+        return None
+    except OSError as exc:
+        return {'fail_closed': True, 'reason': f'proof_active_unreadable: {exc}'}
+    try:
+        row = json.loads(text)
+    except ValueError:
+        return {'fail_closed': True, 'reason': 'proof_active_invalid_json'}
+    if not isinstance(row, dict):
+        return {'fail_closed': True, 'reason': 'proof_active_not_an_object'}
+    stamp = row.get('heartbeat_utc') or row.get('started_utc')
+    ts = None
+    if isinstance(stamp, str):
+        try:
+            parsed = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            ts = parsed.timestamp()
+        except ValueError:
+            ts = None
+    if ts is None:
+        return {**row, 'fail_closed': True, 'reason': 'proof_active_heartbeat_unparseable'}
+    now = time.time() if now is None else now
+    age = now - ts
+    if age > PROOF_TTL_SECONDS:
+        return None
+    return {**row, 'fresh': True, 'age_s': round(age, 3)}
 
 
 def _read_json(path, default):
@@ -871,6 +919,7 @@ class Worker:
                 disk = root_free_gb()
                 quarantined = quarantined_rids()
                 cooldowns = load_train_cooldowns()
+                proof = proof_active_status()
                 day = datetime.now(timezone.utc).strftime('%Y-%m-%d')
                 if day != self.last_summary_day:
                     self.last_summary_day = day
@@ -902,7 +951,8 @@ class Worker:
                         continue
                     admission = None
                     try:
-                        reason = admission_reason(job, latest, free, active, external, disk, deps)
+                        reason = admission_reason(job, latest, free, active, external, disk, deps,
+                                                  proof=proof)
                         if reason != 'admit':
                             first_block = first_block or {'reason': reason, 'run_id': rid,
                                                           'free_mb': free, 'gate_mb': job['gate_mb'],
@@ -923,12 +973,13 @@ class Worker:
                         free2 = free_mb()
                         disk2 = root_free_gb()
                         deps2 = pending_deps(job, jobs_by_ref, latest2, jobs, invalid_stages)
+                        proof2 = proof_active_status()
                         if cell_done(job, latest2):
                             self.skipped += 1
                             self.progress('skipped_done', rid, post_wait_recheck=True)
                             continue
                         reason2 = admission_reason(job, latest2, free2, active2, external2,
-                                                   disk2, deps2)
+                                                   disk2, deps2, proof=proof2)
                         if reason2 != 'admit':
                             first_block = first_block or {'reason': 'post_wait_' + reason2,
                                                           'run_id': rid, 'free_mb': free2}
@@ -960,6 +1011,7 @@ class Worker:
                                       blocked_cell=first_block, free_mb=free, disk_free_gb=disk,
                                       pending=n_pending, n_jobs=len(jobs),
                                       external_finetune_pids=sorted(external),
+                                      proof_active=proof,
                                       queue_snapshot=self.queue_snapshot(jobs, latest))
                     time.sleep(self.poll_seconds)
         finally:
@@ -985,6 +1037,8 @@ def discover_action():
         'quarantined': sorted(quarantined_rids()),
         'cooldowns': load_train_cooldowns(),
         'gpu_free_mb': free_mb(), 'root_free_gb': root_free_gb(),
+        'proof_active': proof_active_status(),
+        'proof_ttl_seconds': PROOF_TTL_SECONDS,
         'ledger_path': str(LEDGER), 'artifact_root': str(ARTIFACT_ROOT),
     }, indent=2))
     return 0
@@ -1101,6 +1155,74 @@ def selftest():
     checks += ['memory_gate_plus_2048', 'single_heavy_job', 'external_blocks_heavy_only',
                'small_sum_of_gates', 'root_disk_100gb_guard', 'depends_on_gate',
                'active_process_recheck']
+    proof_row = {'pid': 4242, 'run_id': 'proof_x', 'gate_mb': 16000,
+                 'started_utc': utc(), 'heartbeat_utc': utc()}
+    assert admission_reason(heavy, {}, 40000, {}, {}, 200, proof=proof_row) == 'proof_active'
+    assert admission_reason(small, {}, 40000, {}, {}, 200, proof=proof_row) == 'proof_active'
+    assert admission_reason(heavy, {}, 40000, {}, {}, 200,
+                            proof={'fail_closed': True}) == 'proof_active'
+    assert admission_reason(heavy, {}, 40000, {}, {}, 200, proof=None) == 'admit'
+    checks.append('proof_active_blocks_heavy_and_small_fail_closed')
+    with tempfile.TemporaryDirectory() as td:
+        saved_proof = PROOF_ACTIVE_PATH
+        try:
+            globals()['PROOF_ACTIVE_PATH'] = Path(td) / 'proof_active.json'
+            pp = PROOF_ACTIVE_PATH
+            now = time.time()
+
+            def stamp(age):
+                return datetime.fromtimestamp(now - age, timezone.utc).isoformat()
+
+            assert proof_active_status() is None
+            atomic_json(pp, {**proof_row, 'heartbeat_utc': stamp(0)})
+            row = proof_active_status()
+            assert row and row.get('fresh') and row['pid'] == 4242
+            assert admission_reason(heavy, {}, 40000, {}, {}, 200, proof=row) == 'proof_active'
+            atomic_json(pp, {**proof_row, 'heartbeat_utc': stamp(PROOF_TTL_SECONDS - 1)})
+            assert proof_active_status() is not None
+            atomic_json(pp, {**proof_row, 'heartbeat_utc': stamp(PROOF_TTL_SECONDS + 1)})
+            assert proof_active_status() is None
+            assert admission_reason(heavy, {}, 40000, {}, {}, 200,
+                                    proof=proof_active_status()) == 'admit'
+            checks.append('proof_ttl_180s_fresh_blocks_expired_admits')
+            atomic_json(pp, {'pid': 1, 'run_id': 'p', 'gate_mb': 100, 'started_utc': stamp(0)})
+            assert proof_active_status() is not None
+            atomic_json(pp, {'pid': 1, 'run_id': 'p', 'gate_mb': 100,
+                             'started_utc': stamp(PROOF_TTL_SECONDS + 5)})
+            assert proof_active_status() is None
+            pp.write_text('{broken')
+            assert proof_active_status().get('fail_closed')
+            pp.write_text('[]')
+            assert proof_active_status().get('fail_closed')
+            atomic_json(pp, {'pid': 1, 'heartbeat_utc': 'not-a-time'})
+            assert proof_active_status().get('fail_closed')
+            atomic_json(pp, {'pid': 1})
+            assert proof_active_status().get('fail_closed')
+            atomic_json(pp, {**proof_row, 'heartbeat_utc': stamp(-30)})
+            assert proof_active_status().get('fresh')
+            naive = datetime.fromtimestamp(now, timezone.utc).replace(tzinfo=None).isoformat()
+            atomic_json(pp, {**proof_row, 'heartbeat_utc': naive})
+            assert proof_active_status() is not None
+            zulu = datetime.fromtimestamp(now, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            atomic_json(pp, {**proof_row, 'heartbeat_utc': zulu})
+            assert proof_active_status() is not None
+            checks.append('proof_corrupt_missing_heartbeat_fail_closed_future_and_naive_fresh')
+            rid_lock = acquire_nb_lock(Path(td) / 'rid.lock')
+            adm_lock = acquire_nb_lock(Path(td) / 'admission.lock')
+            assert rid_lock is not None and adm_lock is not None
+            try:
+                atomic_json(pp, {**proof_row, 'heartbeat_utc': stamp(0)})
+                assert admission_reason(heavy, {}, 40000, {}, {}, 200,
+                                        proof=proof_active_status()) == 'proof_active'
+                atomic_json(pp, {**proof_row, 'heartbeat_utc': stamp(PROOF_TTL_SECONDS + 1)})
+                assert admission_reason(heavy, {}, 40000, {}, {}, 200,
+                                        proof=proof_active_status()) == 'admit'
+            finally:
+                release_lock(adm_lock)
+                release_lock(rid_lock)
+            checks.append('proof_recheck_under_held_rid_and_admission_locks')
+        finally:
+            globals()['PROOF_ACTIVE_PATH'] = saved_proof
     saved_co = subprocess.check_output
     try:
         def _timeout(*a, **k):
@@ -1322,6 +1444,20 @@ def selftest():
     assert 'time.sleep(DOUBLE_RECHECK_SECONDS)' in src and 'DOUBLE_RECHECK_SECONDS = 5' in src
     assert 'post_wait_' in src
     checks.append('five_second_double_recheck_wired')
+    assert 'PROOF_TTL_SECONDS = 180' in src and "PROOF_ACTIVE_PATH = STATE / 'proof_active.json'" in src
+    run_src = src.split('\n    def run(')[1].split('\ndef discover_action')[0]
+    assert run_src.index("acquire_nb_lock(STATE / 'locks' / 'rid'") < run_src.index(
+        "acquire_nb_lock(STATE / 'locks' / 'admission.lock')")
+    assert run_src.index('time.sleep(DOUBLE_RECHECK_SECONDS)') < run_src.index(
+        'proof2 = proof_active_status()')
+    assert run_src.index('proof2 = proof_active_status()') < run_src.index('reason2 = admission_reason')
+    assert run_src.index('reason2 = admission_reason') < run_src.index('outcome = self.run_cell')
+    assert 'proof=proof2' in run_src and 'proof=proof' in run_src
+    assert 'last_heartbeat >= 60' in run_cell_src and 60 * 2 < PROOF_TTL_SECONDS
+    checks += ['proof_ttl_and_shared_state_path_constants',
+               'proof_recheck_inside_admission_lock_after_5s_wait',
+               'rid_lock_before_admission_lock_order',
+               'worker_heartbeat_60s_well_within_proof_ttl']
     oom_branch = src.split("if rc != 0 and is_oom(log_text):")[1].split('if rc == 124')[0]
     assert 'note_rid_failure' not in oom_branch
     impl_src = src.split('def selftest')[0]
