@@ -207,8 +207,26 @@ def main() -> int:
                 break
         ledger.update(rid, "running", note="epoch %d heartbeat" % ep)
 
+    best_val_metric = None
     if args.converge and args.convergence_mode == "bestval":
         vp.restore_best_checkpoint(tracker, backbone, head, device)
+        backbone.eval()
+        head.eval()
+        vys, vps = [], []
+        with torch.no_grad():
+            for b in batches(val, args.batch_size * 2):
+                enc, y = run_batch(b)
+                h = backbone(**enc).last_hidden_state
+                pad = enc["attention_mask"] == 0
+                pred = head(h, pad).squeeze(-1)
+                vys.append(y.cpu().numpy())
+                vps.append(pred.cpu().numpy())
+        vy_all = np.concatenate(vys)
+        vpred_all = np.concatenate(vps)
+        best_val_metric = float(np.corrcoef(vy_all, vpred_all)[0, 1])
+        if not np.isfinite(best_val_metric):
+            raise FloatingPointError(
+                "non-finite best-checkpoint validation metric: PEARSON_R")
     backbone.eval()
     head.eval()
     ys, ps = [], []
@@ -242,6 +260,12 @@ def main() -> int:
     }
     if args.converge:
         result.update(tracker.result_fields())
+        if best_val_metric is not None:
+            result.update(
+                best_val_metric=float(best_val_metric),
+                best_val_metric_name="PEARSON_R",
+                best_val_metric_epoch=int(tracker.best_epoch),
+                validation_metric_source="best_checkpoint_validation")
         result.update(n_val=len(val), runtime=runtime,
                       data_evidence=data_evidence,
                       acceptance_eligible=not args.smoke)

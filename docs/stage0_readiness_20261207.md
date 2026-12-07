@@ -23,7 +23,7 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 
 1. **GPU 门控**：辅机最近空闲约 2.5 GB，最低门限 8 GB；dry-run 与 S0 必须等待，不得抢占 RARESeq/EFG/RNA-Sc。
 2. **公开 release 许可证**：bpRNA、Optimus/GEO、MultiRM、DeepCRISPR 上游条款未清障；此外 multimolecule 端口（含 RiNALMo/RNA-FM/SpliceBERT/ERNIE-RNA）为 AGPL-3.0，公开微调权重可能触发对应源码与训练数据义务。内部训练可用，公开 release 仍阻塞。
-3. **S0 validation 信号**：现有 bestval runner 主要记录 validation loss；选择器默认使用 `best_val`，并支持未来显式 validation task metric 字段。正式选择前必须在 dry-run result 中确认字段语义并记录。
+3. **S0 validation 信号已补齐**：四个 runner 已在 best-validation checkpoint 上记录 `best_val_metric` 及任务指标名/epoch/source；LR 选择器优先最大化该验证任务指标，validation loss 仅作收敛与后备信号。仍需真实 dry-run 确认字段落盘。
 4. **共享盘**：`/teams` 余约 139 GB，禁止新 bulk checkpoint；只允许小文件 bridge。
 5. **SSH 稳定性**：辅机短时间多连接会触发限流；部署与监控尽量串行。
 

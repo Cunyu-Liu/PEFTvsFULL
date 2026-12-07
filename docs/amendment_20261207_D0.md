@@ -14,7 +14,7 @@ S0 使用以下 5 个 model×strategy 组合，每个组合覆盖 4 任务×2 sp
 - RNA-Sc-300M Full
 - RNA-Sc-300M LoRA
 
-因此 `5×4×2×3=120`。RNA-Sc-30M LoRA 不在 S0 中，因为下游预注册比较没有该组合。Full LR 网格为 `1e-5, 3e-5, 1e-4`；LoRA LR 网格为 `1e-4, 3e-4, 1e-3`。所有 S0 使用 seed 17、requested_n=1000，只允许 validation 信号选 LR。
+因此 `5×4×2×3=120`。RNA-Sc-30M LoRA 不在 S0 中，因为下游预注册比较没有该组合。Full LR 网格为 `1e-5, 3e-5, 1e-4`；LoRA LR 网格为 `1e-4, 3e-4, 1e-3`。所有 S0 使用 seed 17、requested_n=1000，只允许 validation 信号选 LR。四个 runner 在 best-validation checkpoint 上额外记录 `best_val_metric`（modification=m6A AUC、mrl=Pearson r、secondary-structure=pair-F1、crispr-off-target=PR-AUC），LR 选择器优先使用该验证任务指标；validation loss 仅作收敛与后备信号，测试集不参与选择。
 
 ## 2. 808 次执行中的 88 次有意重复
 
