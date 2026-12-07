@@ -60,6 +60,22 @@ $PY sync/rra_primary_watch.py --once
 $PY sync/rra_primary_watch.py --watch --interval 300
 ```
 
+## 每日状态
+
+```bash
+# 辅机
+$PY scripts/daily_status_20261207.py --role secondary \
+  --base-dir /root/rna_resource_adaptation \
+  --project-dir /home/cunyuliu/rna-resource-adaptation
+
+# 主机
+$PY scripts/daily_status_20261207.py --role primary \
+  --base-dir /home/cunyuliu/rna-resource-adaptation \
+  --project-dir /home/cunyuliu/rna-resource-adaptation
+```
+
+输出为 `<base>/daily/<UTC日期>/` 下的 `progress.json`、`ledger_slice.jsonl`、`proof_status.json`、`sync_manifest.json`、`daily_note.md`。实验前缺失 ledger/artifacts 视为空状态；损坏 JSON 仍 fail-closed。
+
 ## Dry-run 验收
 
 1. `discover` 显示 S0=120 可解析，pending 后续格被 fail-closed。

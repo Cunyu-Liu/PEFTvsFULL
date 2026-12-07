@@ -5,6 +5,7 @@ __pycache__/
 logs/
 scheduler_state/
 manifests/
+daily/
 proof/selftest_*/
 *.log
 *.tmp
