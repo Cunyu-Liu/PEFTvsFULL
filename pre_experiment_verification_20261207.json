@@ -1,0 +1,51 @@
+{
+  "verification_date": "2026-12-07",
+  "status": "PASS",
+  "scope": "Pre-experiment readiness for RNA-LM resource-aware adaptation and model substitution",
+  "checks": {
+    "required_files_exist": true,
+    "spec_tasks_checklist_v0_3_synchronized": true,
+    "preregistration_frozen": true,
+    "preregistration_jobs_808": true,
+    "queue_plan_jobs_808": true,
+    "reference_target_sha_matches": true,
+    "core_dataset_license_rows_4": true,
+    "server_inventory_two_servers": true,
+    "T4_1_through_T4_7_done": true,
+    "D1_D2_E3_F1_done": true,
+    "model_loader_smoke_tests_passed": true,
+    "public_release_blockers_explicit": true,
+    "d0_queue_scheduler_sync_proof_static_selftests_passed": true,
+    "d0_real_gpu_dryrun_completed": false
+  },
+  "counts": {
+    "required_files": 13,
+    "preregistration_jobs": 808,
+    "queue_plan_jobs": 808,
+    "core_dataset_license_rows": 4,
+    "servers": 2
+  },
+  "sha256": {
+    "spec.md": "efe67b120a6f71adb691117532456dddca41a2b04b49e68c0cea76867f00fa96",
+    "tasks.md": "ce57ed250e66a102c08e3d97c603637ad02f672947ccd1a35e02cc4c730d5272",
+    "checklist.md": "d0fc2f7fb5100985532a6915dba1cfedcd0d55fec6132e0e01b80096471f01de",
+    "preregistration_20261207.json": "6268e43f61dd36d954574b4b9d673bccd3201dadf547d4d85168fa6eeaa2ece5",
+    "preregistration_20261207.md": "4204b88872a72bbffdebc9d8d50ef96c7778a5845a0a956e9bfaeb3319287a5e",
+    "data/reference_targets_tuned_20261125.csv": "aa70fb4b157f3672ab5b2c9352c1cf7e533f4dadd0e59d95bfae53a62d3d1c89",
+    "server_inventory_20261207.json": "7cb3182a9f91780cb9d8512603fa7a8f71c9a62b6753393f6e296603862d2d30",
+    "server_inventory_20261207.md": "581dac29ec952ba1a9393f563f9760eb3d22fa24bd4fcb7953e4bada47376186",
+    "asset_license_audit_20261207.md": "ff9bdeaae75ab3760cd438926fd5dfebc91aaf17d518bda93be7dfea6fbd6e22",
+    "license_audit_20261207.csv": "b0fc7b3929d57ab872bb897eaa01ede03d374d89dc037822c7cdcb7a39734133",
+    "core_dataset_license_audit_20261207.csv": "b9d9079780b862d7fa456a4c06226bdc513eb0dd391cb90e979159d31551c299",
+    "execution_schedule_20261207.md": "2db557a542ab008c2c608139291c2e8733175b97d708aef749e2941ca505a492",
+    "queue_plan_20261207.csv": "03034ea1fc7b814670e14b3d7bc856b85284fa6a3f7c6ddb63f2f9f7da6eb7fa"
+  },
+  "remaining_release_blockers": [
+    "bpRNA-1m has no explicit official license; public redistribution is not cleared.",
+    "Optimus 5-Prime code is GPL-3.0 and data are tied to GEO GSE114002; derived-data redistribution needs review.",
+    "MultiRM code is MIT but underlying epitranscriptome data terms require confirmation before bulk redistribution.",
+    "DeepCRISPR code/data archives are Apache-2.0 but ENCODE and other upstream terms still require confirmation.",
+    "RNA-FM, SpliceBERT and ERNIE-RNA checkpoint terms require confirmation before public weight redistribution."
+  ],
+  "next_action": "Wait for the secondary GPU memory gate, complete two real GPU dry-runs with proof and canonical sync, then start S0 RNA-Sc LR calibration."
+}

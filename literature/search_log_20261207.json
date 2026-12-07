@@ -1,0 +1,89 @@
+{
+  "started_utc": "2026-12-07T07:02:09.518411+00:00",
+  "queries": {
+    "arxiv:peft_vs_full": "all:\"parameter-efficient fine-tuning\" AND all:\"full fine-tuning\"",
+    "arxiv:substitution": "all:\"model substitution\" AND (all:\"fine-tuning\" OR all:\"adaptation\")",
+    "arxiv:compute_optimal": "all:\"compute\" AND all:\"fine-tuning\" AND (all:\"large language model\" OR all:\"protein\" OR all:\"RNA\")",
+    "arxiv:label_efficiency": "all:\"label efficiency\" AND (all:\"fine-tuning\" OR all:\"adaptation\")",
+    "arxiv:rna": "all:\"RNA language model\" AND (all:\"fine-tuning\" OR all:\"adapter\" OR all:\"PEFT\")",
+    "arxiv:protein": "all:\"protein language model\" AND (all:\"fine-tuning\" OR all:\"adapter\" OR all:\"PEFT\")",
+    "semantic_scholar:peft_vs_full": "parameter efficient fine-tuning versus full fine-tuning model size",
+    "semantic_scholar:substitution": "model substitution fine-tuning compute label efficiency",
+    "semantic_scholar:rna": "RNA language model parameter efficient fine-tuning",
+    "semantic_scholar:protein": "protein language model parameter efficient fine-tuning full fine-tuning",
+    "crossref:peft_vs_full": "parameter-efficient fine-tuning full fine-tuning comparative study",
+    "crossref:compute": "compute-efficient fine-tuning large language models",
+    "crossref:rna": "RNA language model fine-tuning adaptation",
+    "europe_pmc:rna": "(TITLE_ABS:\"RNA language model\" OR TITLE_ABS:\"RNA-LM\") AND (TITLE_ABS:\"fine-tuning\" OR TITLE_ABS:\"adapter\" OR TITLE_ABS:\"parameter-efficient\")",
+    "europe_pmc:protein": "(TITLE_ABS:\"protein language model\") AND (TITLE_ABS:\"fine-tuning\" OR TITLE_ABS:\"adapter\" OR TITLE_ABS:\"parameter-efficient\")",
+    "europe_pmc:peft": "(TITLE_ABS:\"parameter-efficient fine-tuning\" OR TITLE_ABS:\"PEFT\") AND (TITLE_ABS:\"full fine-tuning\" OR TITLE_ABS:\"compute\" OR TITLE_ABS:\"data efficiency\")",
+    "github:peft": "parameter efficient fine-tuning full fine-tuning",
+    "github:rna": "RNA language model fine-tuning",
+    "github:rinalmo": "RiNALMo",
+    "github:beacon": "BEACON RNA benchmark",
+    "github:substitution": "model substitution fine-tuning",
+    "huggingface_models:rinalmo": "rinalmo",
+    "huggingface_models:rna-fm": "rna-fm",
+    "huggingface_models:ernie-rna": "ernie-rna",
+    "huggingface_models:splicebert": "splicebert",
+    "huggingface_datasets:BEACON RNA": "BEACON RNA",
+    "huggingface_datasets:RNAGym": "RNAGym",
+    "huggingface_datasets:noncoding RNA family": "noncoding RNA family"
+  },
+  "errors": [
+    {
+      "group": "semantic_scholar:peft_vs_full",
+      "error": "<HTTPError 429: ''>"
+    },
+    {
+      "group": "semantic_scholar:substitution",
+      "error": "<HTTPError 429: ''>"
+    },
+    {
+      "group": "semantic_scholar:rna",
+      "error": "<HTTPError 429: ''>"
+    },
+    {
+      "group": "semantic_scholar:protein",
+      "error": "<HTTPError 429: ''>"
+    },
+    {
+      "group": "europe_pmc:rna",
+      "error": "<HTTPError 503: ''>"
+    },
+    {
+      "group": "europe_pmc:protein",
+      "error": "<HTTPError 503: ''>"
+    },
+    {
+      "group": "europe_pmc:peft",
+      "error": "<HTTPError 503: ''>"
+    }
+  ],
+  "counts": {
+    "arxiv:peft_vs_full": 50,
+    "arxiv:substitution": 7,
+    "arxiv:compute_optimal": 50,
+    "arxiv:label_efficiency": 50,
+    "arxiv:rna": 0,
+    "arxiv:protein": 50,
+    "crossref:peft_vs_full": 50,
+    "crossref:compute": 50,
+    "crossref:rna": 50,
+    "github:peft": 50,
+    "github:rna": 5,
+    "github:rinalmo": 11,
+    "github:beacon": 1,
+    "github:substitution": 7,
+    "huggingface_models:rinalmo": 13,
+    "huggingface_models:rna-fm": 10,
+    "huggingface_models:ernie-rna": 5,
+    "huggingface_models:splicebert": 9,
+    "huggingface_datasets:BEACON RNA": 2,
+    "huggingface_datasets:RNAGym": 2,
+    "huggingface_datasets:noncoding RNA family": 1
+  },
+  "finished_utc": "2026-12-07T07:05:46.962119+00:00",
+  "total_raw": 473,
+  "total_deduped": 460
+}

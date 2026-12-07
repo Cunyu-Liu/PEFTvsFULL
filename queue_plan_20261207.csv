@@ -1,0 +1,9 @@
+stage,job_count,primary_server,memory_gate_mb,priority,depends_on,estimated_gpu_hours_median,estimated_gpu_hours_conservative,output_root,notes
+S0,120,secondary,8000-20000,1,none,36,72,/root/rna_resource_adaptation/S0,RNA-Sc validation-only LR calibration; seed 17 n=1000
+S1,288,secondary,8000-20000,2,S0,130,259,/root/rna_resource_adaptation/S1,C1-C4 core label curves; main seeds 17/29/43
+S2,80,secondary,8000-20000,2,S0,32,64,/root/rna_resource_adaptation/S2,RNA-Sc smaller Full-FT full-data references; all five seeds
+S3,128,secondary,8000-20000,3,S1+S2,58,115,/root/rna_resource_adaptation/S3,Confirmation seeds 101/127 on two tasks plus matching references
+S4,72,secondary,8000-12000,3,S0,25,50,/root/rna_resource_adaptation/S4,RNA-FM and ERNIE-RNA external validation
+S5,96,secondary,8000-20000,4,S1,48,96,/root/rna_resource_adaptation/S5,Same-scale Full/LoRA mechanism subset
+S6,24,secondary,12000-20000,5,S1,12,24,/root/rna_resource_adaptation/S6,Controlled low-contention timing subset
+P0,0,primary,0,1,continuous,0,0,/home/cunyuliu/rna-resource-adaptation,Canonical rsync proof and final analysis; not part of 808 training jobs

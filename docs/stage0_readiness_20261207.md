@@ -1,0 +1,33 @@
+# Stage 0 就绪审计（2026-12-07）
+
+## 结论
+
+D0 代码与目录已部署到辅机；静态、合成和远程只读自检通过。真实 GPU dry-run 尚未执行，因为辅机在最近快照中仅约 2.5 GB 空闲显存，低于最低 8 GB 门限。当前不得宣称阶段 0 已完成。
+
+## 已核实事实
+
+- 主服务器 `:29375`：RTX 5090 32,607 MiB，根盘余约 24 GB；承担 canonical/proof/最终同步，不承担重型训练。
+- 辅服务器 `:29874`：RTX 5090 32,607 MiB，根盘余约 2.2 TB；承担训练、checkpoint 和 proof GPU 队列。
+- 既有代码基线：`c694af098c8e552c08c2a6b6eb60bfe64322225c`。两台旧工作树均有未提交修改，因此新项目使用独立副本，未改动旧工作树。
+- 独立 runner：`/home/cunyuliu/rna-resource-adaptation/code`，已打 ledger 路径隔离与 SSP `--out-suffix` 补丁；460 个可解析 job 的真实 run_id 对账零 mismatches。
+- RNA-Sc loader：已建立 `/root/rna-sc/runs -> /teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights`。
+- 四核心任务 random/family 数据齐全；n=1000/2000/3000 由 runner 按 seed 采样，actual_n 以结果文件为准。
+- RiNALMo、RNA-FM、ERNIE-RNA、SpliceBERT 与 RNA-Sc-30M/100M/300M 权重路径已核实。
+- 队列：808 格；S0=120 可派发，348 个 RNA-Sc 后续格为 `PENDING_S0`，S0 闭合前 fail-closed。
+- 调度器：300 秒轮询、free≥gate+2048 MiB、单重任务、三振隔离、OOM 冷却、独立 ledger、不发送信号给其他项目。
+- 同步：辅机只把 result/plateau/split_evidence/head.pt/job/log 与 ledger slice 写入共享桥；best.ckpt 永不跨桥；主机 watcher 校验 SHA、5 GB 水位和 `_ra_` 项目后缀。
+- Proof：`proof/rra_proof.py` 已实现独立 test-only prediction proof；合成自测 9/9 PASS，真实 GPU proof 待 dry-run 后执行。
+
+## 风险与阻塞
+
+1. **GPU 门控**：辅机最近空闲约 2.5 GB，最低门限 8 GB；dry-run 与 S0 必须等待，不得抢占 RARESeq/EFG/RNA-Sc。
+2. **公开 release 许可证**：bpRNA、Optimus/GEO、MultiRM、DeepCRISPR 上游条款未清障；此外 multimolecule 端口（含 RiNALMo/RNA-FM/SpliceBERT/ERNIE-RNA）为 AGPL-3.0，公开微调权重可能触发对应源码与训练数据义务。内部训练可用，公开 release 仍阻塞。
+3. **S0 validation 信号**：现有 bestval runner 主要记录 validation loss；选择器默认使用 `best_val`，并支持未来显式 validation task metric 字段。正式选择前必须在 dry-run result 中确认字段语义并记录。
+4. **共享盘**：`/teams` 余约 139 GB，禁止新 bulk checkpoint；只允许小文件 bridge。
+5. **SSH 稳定性**：辅机短时间多连接会触发限流；部署与监控尽量串行。
+
+## 下一步
+
+1. 生成 1–2 个 `dryrun` smoke job，启动受限 scheduler，等待显存门控。
+2. dry-run 验收：CUDA、独立 ledger、result/job/log 五件套、重复提交 exit 75、sync 到主机、独立 proof PASS。
+3. 通过后才启动 S0 120 格；S0 闭合后生成 LR 表并定稿 348 个 pending job。

@@ -1,0 +1,56 @@
+{
+  "inventory_date_local": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "servers": [
+    {
+      "role": "primary_canonical_and_proof",
+      "host": "px2-jcy.matpool.com",
+      "port": 29375,
+      "hostname": "ZDLg6Y",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "gpu_count": 1,
+      "vram_total_mib": 32607,
+      "initial_vram_used_mib": 26044,
+      "initial_gpu_utilization_percent": 100,
+      "root_free_gb": 24,
+      "teams_free_gb": 144,
+      "code_path": "/home/cunyuliu/rna-ft-eval",
+      "python": "/home/cunyuliu/llr_env/bin/python",
+      "torch": "2.11.0+cu128",
+      "peft": "0.13.2 (via /root/rna-ft-eval/pypath)",
+      "data_path": "/root/rna-ft-eval/data/beacon_raw",
+      "hf_cache": "/root/hf_home",
+      "notes": "Existing EFG schedulers and other projects are active. Do not preempt. Shared /teams is 99% full."
+    },
+    {
+      "role": "secondary_training_and_checkpoint_storage",
+      "host": "px2-jcy.matpool.com",
+      "port": 29874,
+      "hostname": "PlmGGO",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "gpu_count": 1,
+      "vram_total_mib": 32607,
+      "initial_vram_used_mib": 17511,
+      "initial_gpu_utilization_percent": 100,
+      "root_free_gb": 2200,
+      "teams_free_gb": 144,
+      "code_path": "/home/cunyuliu/rna-ft-eval",
+      "python": "/home/cunyuliu/llr_env/bin/python",
+      "torch": "2.11.0+cu128",
+      "peft": "0.13.2 (via /root/rna-ft-eval/pypath)",
+      "data_path": "/root/rna-ft-eval/data/beacon_raw -> /teams/HoulabData_1788502323/liucuniu/rna-ft-eval/runtime/px1_20261118_v2/data",
+      "hf_cache": "/root/hf_home",
+      "rna_sc_weights": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights",
+      "notes": "Existing EFG, RARESeq, RNA-Sc and other jobs are active. Do not preempt. Use root disk for new checkpoints; avoid /teams."
+    }
+  ],
+  "execution_policy": {
+    "scheduling": "memory-gated queue; no preemption; poll every 300 seconds",
+    "primary_use": "canonical result sync, independent proof, final analysis and packaging",
+    "secondary_use": "training, LR search, checkpoint generation and mechanism probes",
+    "checkpoint_root_secondary": "/root/rna_resource_adaptation",
+    "canonical_root_primary": "/home/cunyuliu/rna-resource-adaptation",
+    "sync_policy": "rsync canonical JSON/CSV/logs and selected checkpoints from secondary to primary; full intermediate checkpoints remain on secondary",
+    "storage_warning": "Both servers share a /teams filesystem with only about 144 GB free; do not write new bulk artifacts there."
+  }
+}

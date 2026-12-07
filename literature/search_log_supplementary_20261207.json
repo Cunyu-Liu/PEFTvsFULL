@@ -1,0 +1,47 @@
+{
+  "search_date_local": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "purpose": "Supplementary exact-title, primary-page, code and data availability checks after the broad API search",
+  "queries": [
+    "\"RNA-FM\" foundation model RNA secondary structure",
+    "SpliceBERT deep transformer model splice junction prediction DOI",
+    "\"RNA foundation model from unannotated data\" Nature Methods DOI",
+    "RNA language model LoRA PEFT benchmark fine-tuning",
+    "\"Democratizing protein language models with parameter-efficient fine-tuning\" code GitHub",
+    "\"Parameter-efficient fine-tuning enables scalable transfer\" code GitHub Borzoi",
+    "\"Efficiency at Scale\" \"Diminutive Language Models\" code GitHub",
+    "\"Post-Training Science for Supervised Fine-Tuning\" code"
+  ],
+  "direct_primary_pages_verified": [
+    "https://arxiv.org/abs/2204.00300",
+    "https://arxiv.org/abs/2608.25677",
+    "https://arxiv.org/abs/2611.11152",
+    "https://link.springer.com/article/10.1186/s13059-026-03935-0"
+  ],
+  "repositories_verified": [
+    "https://github.com/lbcb-sci/RiNALMo",
+    "https://github.com/ml4bio/RNA-FM",
+    "https://github.com/chenkenbio/SpliceBERT",
+    "https://github.com/terry-r123/RNABenchmark",
+    "https://github.com/microsoft/peft_proteomics",
+    "https://github.com/nlpie-research/efficient-ml",
+    "https://github.com/calico/baskerville",
+    "https://github.com/cambridgeltl/autopeft"
+  ],
+  "metadata_confirmed_from_search_results": {
+    "rna_fm_nature_methods_doi": "10.1038/s41592-024-02487-0",
+    "splicebert_doi": "10.1093/bib/bbae163",
+    "splicebert_preprint_doi": "10.1101/2023.01.31.526427",
+    "protein_peft_pnas_doi": "10.1073/pnas.2405840121",
+    "borzoi_peft_doi": "10.1186/s13059-026-03935-0",
+    "clinical_efficiency_doi": "10.1016/j.artmed.2024.103002"
+  },
+  "limitations": [
+    "PNAS page was blocked by Cloudflare; DOI and official repository were verified, but full text was not directly inspected.",
+    "Google AI overviews were used only as discovery aids and were not treated as evidence.",
+    "No official code repository was found for Post-Training Science for Supervised Fine-Tuning in the targeted search; a third-party snippet claimed code but was not accepted as verification.",
+    "Repository README and license were inspected, but repositories were not cloned or independently reproduced.",
+    "Europe PMC remained unavailable after the broad search due to HTTP 503; PubMed/PMC discovery was partially covered through Google and publisher pages.",
+    "AutoGLM deepresearch local token service and AMiner token were unavailable; no claim of exhaustive coverage is made."
+  ]
+}
