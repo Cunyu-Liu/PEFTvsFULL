@@ -14,7 +14,9 @@
     "T4_1_through_T4_7_done": true,
     "D1_D2_E3_F1_done": true,
     "model_loader_smoke_tests_passed": true,
-    "public_release_blockers_explicit": true
+    "public_release_blockers_explicit": true,
+    "d0_queue_scheduler_sync_proof_static_selftests_passed": true,
+    "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
     "required_files": 13,
@@ -24,9 +26,9 @@
     "servers": 2
   },
   "sha256": {
-    "spec.md": "c892e47cab51e3ee8bb9942fb91db9ba10fa3bc73977ff5bdbec95b438a472e2",
-    "tasks.md": "65f0df1a6561629855e20e45c700347d15446029ce74f55e501b51e5681b1f1b",
-    "checklist.md": "237c3babdd2424d1db21d73a74105d93fe4155587932a0abaf277ac890372c37",
+    "spec.md": "efe67b120a6f71adb691117532456dddca41a2b04b49e68c0cea76867f00fa96",
+    "tasks.md": "ce57ed250e66a102c08e3d97c603637ad02f672947ccd1a35e02cc4c730d5272",
+    "checklist.md": "d0fc2f7fb5100985532a6915dba1cfedcd0d55fec6132e0e01b80096471f01de",
     "preregistration_20261207.json": "6268e43f61dd36d954574b4b9d673bccd3201dadf547d4d85168fa6eeaa2ece5",
     "preregistration_20261207.md": "4204b88872a72bbffdebc9d8d50ef96c7778a5845a0a956e9bfaeb3319287a5e",
     "data/reference_targets_tuned_20261125.csv": "aa70fb4b157f3672ab5b2c9352c1cf7e533f4dadd0e59d95bfae53a62d3d1c89",
@@ -45,5 +47,5 @@
     "DeepCRISPR code/data archives are Apache-2.0 but ENCODE and other upstream terms still require confirmation.",
     "RNA-FM, SpliceBERT and ERNIE-RNA checkpoint terms require confirmation before public weight redistribution."
   ],
-  "next_action": "Deploy the memory-gated queue, run dry-run checks, and start S0 RNA-Sc LR calibration on the secondary server."
+  "next_action": "Wait for the secondary GPU memory gate, complete two real GPU dry-runs with proof and canonical sync, then start S0 RNA-Sc LR calibration."
 }
