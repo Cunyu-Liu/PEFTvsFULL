@@ -1,0 +1,80 @@
+{
+  "generated_utc": "2026-12-07T13:46:34.199424+00:00",
+  "host": "PlmGGO",
+  "models": [
+    {
+      "bytes": 132860263,
+      "license_note": "user-controlled derived research asset",
+      "model_id": "RNA-Sc-30M",
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-30M_s17/ckpt_nt1900121822_step202784.pt",
+      "resolved_path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-30M_s17/ckpt_nt1900121822_step202784.pt",
+      "sha256": "21b9e8594c46648610a9221019e3f0b1b846b7c652966111cb3e09100e8f7037"
+    },
+    {
+      "bytes": 366586871,
+      "license_note": "user-controlled derived research asset",
+      "model_id": "RNA-Sc-100M",
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-100M_s17/ckpt_nt1900122218_step202784.pt",
+      "resolved_path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-100M_s17/ckpt_nt1900122218_step202784.pt",
+      "sha256": "7e73e31317b7a4eac601356942bff4dd885729556f5255b9c079b61749d3bb45"
+    },
+    {
+      "bytes": 1208467879,
+      "license_note": "user-controlled derived research asset",
+      "model_id": "RNA-Sc-300M",
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-300M_s17/ckpt_nt1900122218_step202784.pt",
+      "resolved_path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-300M_s17/ckpt_nt1900122218_step202784.pt",
+      "sha256": "465ca31b2c520c2aa5168a7d57f660c6191d4198ce5811489e7db7ee7edfc443"
+    },
+    {
+      "bytes": 134009168,
+      "license_note": "AGPL-3.0 (multimolecule port); upstream weights CC-BY-4.0",
+      "model_id": "RiNALMo-micro",
+      "path": "/root/hf_home/models/multimolecule--rinalmo-micro/snapshots/main/model.safetensors",
+      "resolved_path": "/root/hf_home/hub/blobs/48/489a606628c21022f1d6576077d4a641fdbb78b0231a93bb0e657c2cedfd0849",
+      "sha256": "3c3d0d2212c813b5759b98c4857e63e8278920ac54984c01967a68ed8b0b7aba"
+    },
+    {
+      "bytes": 592312640,
+      "license_note": "AGPL-3.0 (multimolecule port); upstream weights CC-BY-4.0",
+      "model_id": "RiNALMo-mega",
+      "path": "/root/hf_home/models/multimolecule--rinalmo-mega/snapshots/main/model.safetensors",
+      "resolved_path": "/dev/shm/hf_home/hub/blobs/c3/c339d0aa0bd38a14039fdc900901dc5bb2305bdb7d7ccb6a163744d2e30bd900",
+      "sha256": "a0e74d5cb944c9cfed51800e30f1af19239f9f92a036558ec132181c927c962f"
+    },
+    {
+      "bytes": 2603729260,
+      "license_note": "AGPL-3.0 (multimolecule port); upstream weights CC-BY-4.0",
+      "model_id": "RiNALMo-650M",
+      "path": "/root/hf_home/models/multimolecule--rinalmo-giga/snapshots/main/model.safetensors",
+      "resolved_path": "/dev/shm/hf_home/hub/blobs/d0/d05aaaabad42fa22ca0f25a34b0c2d16c14e55471740cceb5c164aed1f429b5a",
+      "sha256": "0b3f73b5c80d267f0b7e92655b28f16088e3d5a595c6dae631b52142aa38bcda"
+    },
+    {
+      "bytes": 398117588,
+      "license_note": "AGPL-3.0 (multimolecule port); public release review required",
+      "model_id": "RNA-FM",
+      "path": "/root/hf_home/models/multimolecule--rnafm/snapshots/main/model.safetensors",
+      "resolved_path": "/root/hf_home/hub/blobs/32/322723f496949a6075148e2c6748c4aaa0f42c38f3905611a068555906f9af98",
+      "sha256": "ec69333eb894dbefb580e690b0cbe1cbae9845fefd2bc78da914cd14226a2828"
+    },
+    {
+      "bytes": 345071800,
+      "license_note": "AGPL-3.0 (multimolecule port); public release review required",
+      "model_id": "ERNIE-RNA",
+      "path": "/root/hf_home/models/multimolecule--ernierna/snapshots/main/model.safetensors",
+      "resolved_path": "/root/hf_home/hub/blobs/49/492256a7abb3a40152aa8d5d47fce4032f3bfd0641957325ef6f5489c46f9223",
+      "sha256": "02274cb79699fb642a881fd1de6df56786291503aa9e2dcaec63e3ae46ab08eb"
+    },
+    {
+      "bytes": 78891064,
+      "license_note": "AGPL-3.0 (multimolecule port); upstream BSD-3-Clause",
+      "model_id": "SpliceBERT",
+      "path": "/root/hf_home/models/multimolecule--splicebert/snapshots/main/model.safetensors",
+      "resolved_path": "/root/hf_home/hub/blobs/da/da4333e85cd067fee9623bf04cd7e635308aed665dcdbc222796d3c0fe7df642",
+      "sha256": "1cadcee11fbb213e507f6c9a8241edbd7128f0f9ac76d6ab35dc5a80579fc898"
+    }
+  ],
+  "release_blockers": "See asset_license_audit_20261207.md; no public weight release until cleared.",
+  "schema": "rra_model_manifest_v1"
+}
