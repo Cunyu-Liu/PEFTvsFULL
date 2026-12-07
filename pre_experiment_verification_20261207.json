@@ -35,6 +35,7 @@
     "shared_bridge_sha_visible_both_nodes": true,
     "critical_file_sha_local_secondary_match": true,
     "preregistration_queue_consistency_audit_passed": true,
+    "core_data_manifest_generated": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
