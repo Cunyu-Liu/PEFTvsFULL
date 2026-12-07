@@ -33,6 +33,7 @@
     "daily_status_secondary_primary_passed": true,
     "full_pre_delivery_audit_passed": true,
     "shared_bridge_sha_visible_both_nodes": true,
+    "critical_file_sha_local_secondary_match": true,
     "d0_real_gpu_dryrun_completed": false
   },
   "counts": {
