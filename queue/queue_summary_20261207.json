@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-07T10:10:13.670107+00:00",
+  "generated_utc": "2026-12-08T10:43:28.531361+00:00",
   "generator": "scripts/generate_queue_20261207.py",
   "job_schema": [
     "job_id",
@@ -31,8 +31,18 @@
   "preregistration_status": "frozen",
   "preregistration_sha256": "6268e43f61dd36d954574b4b9d673bccd3201dadf547d4d85168fa6eeaa2ece5",
   "tuned_lr_table_sha256": "aa70fb4b157f3672ab5b2c9352c1cf7e533f4dadd0e59d95bfae53a62d3d1c89",
+  "gate_calibration": {
+    "date": "2026-12-08",
+    "gates_mb": {
+      "small_30M_100M_micro": 4000,
+      "medium_mega_RNA-FM_ERNIE": 12000,
+      "large_300M_650M": 20000
+    },
+    "margin_mb": 2048,
+    "evidence": "RNA-Sc-100M Full modification peak 1942.5MB; Full crispr 1766.5MB; LoRA 729.9MB. Small-model gate calibrated from 8000 to 4000MB; medium/large unchanged."
+  },
   "jobs_file": "jobs_20261207.json",
-  "jobs_file_sha256": "03e1f13da504f00210a870f91587242a668fc9ca06f81c70569e073ad1642191",
+  "jobs_file_sha256": "74f108bce488f9ce157703b4b069f57c915fc4dba752ffac793750b7b75e3343",
   "total_jobs": 808,
   "expected_total_jobs": 808,
   "stage_counts": {

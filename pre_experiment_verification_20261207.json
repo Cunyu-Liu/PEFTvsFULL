@@ -49,7 +49,8 @@
     "s0_first_crispr_best_val_metric_confirmed": true,
     "s0_completed_cells_contract_audit_passed": true,
     "s0_real_selector_partial_4_keys_passed": true,
-    "s0_first_modification_converged": true
+    "s0_first_modification_converged": true,
+    "small_model_gate_calibrated_4000mb": true
   },
   "counts": {
     "required_files": 13,
