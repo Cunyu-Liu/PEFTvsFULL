@@ -68,7 +68,8 @@ $PY sync/rra_primary_watch.py --watch --interval 300
 # 辅机
 $PY scripts/daily_status_20261207.py --role secondary \
   --base-dir /root/rna_resource_adaptation \
-  --project-dir /home/cunyuliu/rna-resource-adaptation
+  --project-dir /home/cunyuliu/rna-resource-adaptation \
+  --queue /home/cunyuliu/rna-resource-adaptation/queue/s0_jobs_20261207.json
 
 # 主机
 $PY scripts/daily_status_20261207.py --role primary \
