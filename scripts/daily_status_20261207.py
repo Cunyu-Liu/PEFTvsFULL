@@ -15,6 +15,16 @@ Roles:
     <project>/proof/**/*.sync_import.json; the ledger slice comes from the
     canonical <project>/ledger.jsonl, NEVER the secondary ledger.
 
+Queue fallback (secondary only): while a cell is running the worker
+progress.json carries only running_heartbeat and no queue_snapshot. With
+--queue QUEUE_JSON the daily report then computes total/done/remaining from
+the queue's run_ids: done requires the latest ledger row for the run_id to
+have status=done AND a bound result.json (artifacts/<rid>/, the job's
+out_root/<rid>/, or result_path) with status=CONVERGED (simple rule). The
+queue path is recorded as the queue source. A worker queue_snapshot always
+takes precedence; primary never reads the queue; a corrupt/missing/invalid
+queue is fail-closed.
+
 sync_manifest.json lists every regular file under the shared small-file
 bridge (path relative to the bridge, bytes, sha256); directories themselves
 are never listed. The bridge location defaults to the rra_sync.py contract
@@ -35,6 +45,7 @@ the output directory.
 Usage:
   python scripts/daily_status_20261207.py [--role secondary|primary]
       [--base-dir DIR] [--project-dir DIR] [--out-dir DIR] [--date YYYY-MM-DD]
+      [--queue QUEUE_JSON]
   python scripts/daily_status_20261207.py --selftest
 """
 from __future__ import annotations
@@ -182,10 +193,12 @@ def collect_worker(base: Path, errors: list, now: datetime):
 
 
 def collect_ledger_slice(ledger_path: Path, date: str, errors: list):
-    """Today's ledger rows, original line bytes preserved. Rows without a
-    parseable updated_utc are excluded and counted, never guessed. A missing
-    ledger is the pre-first-run empty state (rows_total=0), not an error;
-    a present-but-unreadable ledger stays fail-closed."""
+    """Today's ledger rows, original line bytes preserved, plus the latest
+    status per run_id (file order, latest wins — scheduler contract) for the
+    queue fallback. Rows without a parseable updated_utc are excluded from
+    the slice and counted, never guessed. A missing ledger is the
+    pre-first-run empty state (rows_total=0), not an error; a
+    present-but-unreadable ledger stays fail-closed."""
     ledger_path = Path(ledger_path)
     stats = {"source": str(ledger_path), "rows_total": None, "rows_today": None,
              "bad_json_lines": 0, "missing_updated_utc": 0,
@@ -194,13 +207,14 @@ def collect_ledger_slice(ledger_path: Path, date: str, errors: list):
     present, probe_err = probe_path(ledger_path, "file")
     if probe_err:
         errors.append({"source": str(ledger_path), "error": probe_err})
-        return [], stats
+        return [], stats, {}
     if not present:
         stats["rows_total"] = 0
         stats["rows_today"] = 0
         stats["missing_treated_empty"] = True
-        return [], stats
+        return [], stats, {}
     today_lines = []
+    latest = {}
     total = 0
     try:
         with ledger_path.open() as f:
@@ -213,7 +227,13 @@ def collect_ledger_slice(ledger_path: Path, date: str, errors: list):
                 except ValueError:
                     stats["bad_json_lines"] += 1
                     continue
-                if not isinstance(row, dict) or "updated_utc" not in row:
+                if not isinstance(row, dict):
+                    stats["missing_updated_utc"] += 1
+                    continue
+                rid = row.get("run_id")
+                if rid:
+                    latest[rid] = row.get("status")
+                if "updated_utc" not in row:
                     stats["missing_updated_utc"] += 1
                     continue
                 stamp = parse_utc(row.get("updated_utc"))
@@ -226,13 +246,95 @@ def collect_ledger_slice(ledger_path: Path, date: str, errors: list):
                     stats["other_day"] += 1
     except OSError as exc:
         errors.append({"source": str(ledger_path), "error": f"unreadable: {exc}"})
-        return [], stats
+        return [], stats, {}
     stats["rows_total"] = total
     stats["rows_today"] = len(today_lines)
     if stats["bad_json_lines"]:
         errors.append({"source": str(ledger_path),
                        "error": f"corrupt JSON lines: {stats['bad_json_lines']}"})
-    return today_lines, stats
+    return today_lines, stats, latest
+
+
+def load_queue_jobs(queue_path: Path, errors: list):
+    """Queue JSON (a list, or {"jobs": [...]}) -> job dicts with a non-empty
+    string run_id, duplicates kept once. Missing/corrupt/unreadable queue is
+    fail-closed (None + error); invalid entries are recorded, never silently
+    dropped."""
+    queue_path = Path(queue_path)
+    present, probe_err = probe_path(queue_path, "file")
+    if probe_err:
+        errors.append({"source": str(queue_path), "error": probe_err})
+        return None
+    if not present:
+        errors.append({"source": str(queue_path), "error": "missing"})
+        return None
+    try:
+        raw = json.loads(queue_path.read_text())
+    except (OSError, ValueError) as exc:
+        errors.append({"source": str(queue_path), "error": f"unreadable: {exc}"})
+        return None
+    if isinstance(raw, dict):
+        raw = raw.get("jobs")
+    if not isinstance(raw, list):
+        errors.append({"source": str(queue_path),
+                       "error": 'queue must be a list (or {"jobs": [...]})'})
+        return None
+    jobs, seen, invalid = [], set(), 0
+    for entry in raw:
+        rid = entry.get("run_id") if isinstance(entry, dict) else None
+        if not isinstance(rid, str) or not rid or rid in seen:
+            invalid += 1
+            continue
+        seen.add(rid)
+        jobs.append(entry)
+    if invalid:
+        errors.append({"source": str(queue_path),
+                       "error": f"invalid or duplicate queue entries: {invalid}"})
+    return jobs
+
+
+def result_converged(job: dict, base: Path, rid: str) -> bool:
+    """Simple done-binding rule (simplified scheduler contract): a candidate
+    result.json must carry run_id == rid and status == CONVERGED. Candidates:
+    artifacts/<rid>/result.json, the job's out_root/<rid>/result.json, and an
+    explicit result_path. Unreadable candidates never count as done."""
+    candidates = [base / "artifacts" / rid / "result.json"]
+    out_root = job.get("out_root")
+    if isinstance(out_root, str) and out_root:
+        candidates.append(Path(out_root) / rid / "result.json")
+    result_path = job.get("result_path")
+    if isinstance(result_path, str) and result_path:
+        candidates.append(Path(result_path))
+    for path in candidates:
+        try:
+            doc = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(doc, dict) and doc.get("run_id") == rid \
+                and doc.get("status") == "CONVERGED":
+            return True
+    return False
+
+
+def queue_fallback_snapshot(queue_path: Path, base: Path, latest: dict, errors: list):
+    """total/done/remaining from queue run_ids x latest ledger status x
+    CONVERGED result binding. Returns None when the queue is unusable
+    (fail-closed error already recorded)."""
+    jobs = load_queue_jobs(queue_path, errors)
+    if jobs is None:
+        return None
+    done, by_stage = 0, {}
+    for job in jobs:
+        rid = job["run_id"]
+        is_done = latest.get(rid) == "done" and result_converged(job, base, rid)
+        done += int(is_done)
+        stage = job.get("stage")
+        if isinstance(stage, str) and stage:
+            row = by_stage.setdefault(stage, {"total": 0, "done": 0})
+            row["total"] += 1
+            row["done"] += int(is_done)
+    return {"total": len(jobs), "done": done, "remaining": len(jobs) - done,
+            "by_stage": by_stage, "source": str(queue_path)}
 
 
 def collect_artifact_proofs(base: Path, errors: list):
@@ -466,7 +568,7 @@ def build_note(payload, proof_status, sync_manifest, ledger_stats) -> str:
 
 def run_daily(role="secondary", base_dir=DEFAULT_BASE_DIR,
               project_dir=DEFAULT_PROJECT_DIR, out_dir=None,
-              bridge=None, date=None, now=None):
+              bridge=None, date=None, now=None, queue=None):
     """Collect, write the five deliverables, return (payload, exit_code).
     exit_code: 0 = clean, 1 = fail-closed read errors recorded (outputs still
     written). Nothing outside <out_dir>/<date>/ is ever written."""
@@ -500,12 +602,16 @@ def run_daily(role="secondary", base_dir=DEFAULT_BASE_DIR,
         proof_status = {"schema": SCHEMA, "role": role, "date_utc": date,
                         "sync_imports": receipts}
 
-    today_lines, ledger_stats = collect_ledger_slice(ledger_path, date, errors)
+    today_lines, ledger_stats, ledger_latest = collect_ledger_slice(
+        ledger_path, date, errors)
     sync_manifest = collect_bridge_manifest(bridge, errors)
     sync_manifest.update({"role": role, "date_utc": date,
                           "generated_utc": now.isoformat()})
 
     # Queue / GPU / process: only what the recorded state actually carries.
+    # A worker queue_snapshot always wins; otherwise the secondary may fall
+    # back to --queue + latest ledger status + CONVERGED result binding.
+    queue_path = Path(queue) if queue is not None else None
     snapshot = (worker or {}).get("queue_snapshot")
     if isinstance(snapshot, dict):
         queue = {"total": snapshot.get("total"), "done": snapshot.get("done"),
@@ -514,6 +620,21 @@ def run_daily(role="secondary", base_dir=DEFAULT_BASE_DIR,
                  "quarantined": snapshot.get("quarantined"),
                  "cooldowns": snapshot.get("cooldowns"),
                  "source": (worker or {}).get("source")}
+    elif role == "secondary" and queue_path is not None:
+        fallback = queue_fallback_snapshot(queue_path, base, ledger_latest, errors)
+        if fallback is not None:
+            queue = {"total": fallback["total"], "done": fallback["done"],
+                     "remaining": fallback["remaining"],
+                     "by_stage": fallback["by_stage"],
+                     "quarantined": None, "cooldowns": None,
+                     "source": fallback["source"],
+                     "note": "fallback: queue run_ids x latest ledger status=done"
+                             " + result.json CONVERGED (simple rule)"}
+        else:
+            queue = {"total": None, "done": None, "remaining": None, "by_stage": None,
+                     "quarantined": None, "cooldowns": None,
+                     "source": str(queue_path),
+                     "note": "queue fallback failed; not guessed"}
     else:
         queue = {"total": None, "done": None, "remaining": None, "by_stage": None,
                  "quarantined": None, "cooldowns": None,
@@ -993,6 +1114,100 @@ def selftest():
                 ledger.chmod(0o644)
         checks.append("present_but_unusable_ledger_artifacts_still_fail_closed")
 
+        # 10. Queue fallback: running_heartbeat progress has no queue_snapshot;
+        #     --queue + latest ledger status (latest wins) + CONVERGED binding.
+        fb_base = td / "fb_base"
+        jwrite(fb_base / WORKER_PROGRESS_REL,
+               {"state": "running_heartbeat", "pid": 7, "run_id": "ft_r1_ra_s0",
+                "updated_utc": now.isoformat(), "free_mb": 3000, "elapsed_s": 120})
+        write(fb_base / PROOF_EVENTS_REL, "")
+        (fb_base / "artifacts").mkdir(parents=True)
+        rows = [
+            {"run_id": "ft_r1_ra_s0", "status": "running", "updated_utc": stamp(date)},
+            {"run_id": "ft_r2_ra_s0", "status": "running", "updated_utc": stamp(date)},
+            {"run_id": "ft_r2_ra_s0", "status": "done", "updated_utc": stamp(date)},
+            {"run_id": "ft_r3_ra_s0", "status": "done", "updated_utc": stamp(date)},
+            {"run_id": "ft_r4_ra_s0", "status": "done", "updated_utc": stamp(date)},
+        ]
+        write(fb_base / "ledger.jsonl", "".join(json.dumps(r) + "\n" for r in rows))
+        jwrite(fb_base / "artifacts/ft_r2_ra_s0/result.json",
+               {"run_id": "ft_r2_ra_s0", "status": "CONVERGED"})
+        jwrite(fb_base / "artifacts/ft_r3_ra_s0/result.json",
+               {"run_id": "ft_r3_ra_s0", "status": "RUNNING"})
+        jwrite(fb_base / "artifacts/ft_r5_ra_s0/result.json",
+               {"run_id": "ft_r5_ra_s0", "status": "CONVERGED"})  # no ledger row
+        jobs = [{"job_id": f"j{i}", "run_id": f"ft_r{i}_ra_s0", "stage": "S0"}
+                for i in range(1, 6)]
+        qpath = td / "jobs.json"
+        jwrite(qpath, jobs)
+        out = td / "out_fb"
+        payload, code = run_daily("secondary", fb_base, stale_project, out,
+                                  bridge=empty_bridge, date=date, now=now, queue=qpath)
+        assert code == 0 and payload["ok"] is True, payload["read_errors"]
+        q = payload["queue"]
+        assert (q["total"], q["done"], q["remaining"]) == (5, 1, 4)
+        assert q["source"] == str(qpath)
+        assert q["by_stage"] == {"S0": {"total": 5, "done": 1}}
+        assert q["quarantined"] is None and q["cooldowns"] is None
+        assert not any(b.get("reason") == "queue_snapshot_unavailable"
+                       for b in payload["blocking_reasons"])
+        assert json.loads((out / date / "progress.json").read_text())["queue"] == q
+        # out_root candidate: r4's CONVERGED result lives outside artifacts/.
+        alt = td / "fb_alt"
+        jwrite(alt / "ft_r4_ra_s0/result.json",
+               {"run_id": "ft_r4_ra_s0", "status": "CONVERGED"})
+        jobs[3]["out_root"] = str(alt)
+        jwrite(qpath, jobs)
+        payload, code = run_daily("secondary", fb_base, stale_project, td / "out_fb2",
+                                  bridge=empty_bridge, date=date, now=now, queue=qpath)
+        assert code == 0 and (payload["queue"]["done"], payload["queue"]["remaining"]) == (2, 3)
+        # {"jobs": [...]} dict form is accepted too.
+        jwrite(qpath, {"jobs": jobs})
+        payload, code = run_daily("secondary", fb_base, stale_project, td / "out_fb3",
+                                  bridge=empty_bridge, date=date, now=now, queue=qpath)
+        assert code == 0 and payload["queue"]["total"] == 5
+        checks.append("queue_fallback_heartbeat_latest_wins_converged_binding")
+
+        # 11. Corrupt / missing / invalid queue: fail-closed, never guessed.
+        write(qpath, "{broken")
+        payload, code = run_daily("secondary", fb_base, stale_project, td / "out_fq1",
+                                  bridge=empty_bridge, date=date, now=now, queue=qpath)
+        assert code == 1 and payload["queue"]["total"] is None
+        assert any(e["source"] == str(qpath) for e in payload["read_errors"])
+        assert any(b.get("reason") == "queue_snapshot_unavailable"
+                   for b in payload["blocking_reasons"])
+        payload, code = run_daily("secondary", fb_base, stale_project, td / "out_fq2",
+                                  bridge=empty_bridge, date=date, now=now,
+                                  queue=td / "absent_jobs.json")
+        assert code == 1 and payload["queue"]["total"] is None
+        jwrite(qpath, [{"run_id": "ft_ok_ra_s0"}, "not-a-dict",
+                       {"job_id": "no_rid"}, {"run_id": "ft_ok_ra_s0"}])
+        payload, code = run_daily("secondary", fb_base, stale_project, td / "out_fq3",
+                                  bridge=empty_bridge, date=date, now=now, queue=qpath)
+        assert code == 1 and payload["queue"]["total"] == 1
+        assert any("invalid or duplicate" in e["error"] for e in payload["read_errors"])
+        checks.append("corrupt_missing_invalid_queue_fail_closed")
+
+        # 12. A worker queue_snapshot always wins over --queue (the queue file
+        #     is not even read); primary ignores --queue entirely.
+        snap_base = td / "snap_base"
+        jwrite(snap_base / WORKER_PROGRESS_REL,
+               {"state": "waiting", "updated_utc": now.isoformat(),
+                "queue_snapshot": {"total": 808, "done": 5, "remaining": 803}})
+        write(snap_base / "ledger.jsonl", "")
+        write(snap_base / PROOF_EVENTS_REL, "")
+        (snap_base / "artifacts").mkdir()
+        write(qpath, "{broken")
+        payload, code = run_daily("secondary", snap_base, stale_project, td / "out_snap",
+                                  bridge=empty_bridge, date=date, now=now, queue=qpath)
+        assert code == 0 and payload["queue"]["total"] == 808
+        assert payload["queue"]["source"] == str(snap_base / WORKER_PROGRESS_REL)
+        payload, code = run_daily("primary", snap_base, canonical, td / "out_pq",
+                                  bridge=bridge, date=date, now=now, queue=qpath)
+        assert payload["queue"]["total"] is None
+        assert not any(e["source"] == str(qpath) for e in payload["read_errors"])
+        checks.append("snapshot_precedence_and_primary_ignores_queue")
+
     print(json.dumps({"selftest": "pass", "n_checks": len(checks), "checks": checks},
                      indent=2))
     return 0
@@ -1009,6 +1224,10 @@ def main(argv=None) -> int:
                         help="output root (default <base-dir>/daily); writes go to <out>/<date>/")
     parser.add_argument("--date", default=None,
                         help="UTC date YYYY-MM-DD (default today UTC)")
+    parser.add_argument("--queue", default=None,
+                        help="queue JSON fallback (secondary only; ignored for"
+                             " primary) when worker progress has no queue_snapshot,"
+                             " e.g. queue/jobs_20261207.json")
     parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args(argv)
     if args.selftest:
@@ -1020,7 +1239,7 @@ def main(argv=None) -> int:
         except ValueError:
             parser.error(f"--date must be YYYY-MM-DD, got {date!r}")
     payload, code = run_daily(args.role, args.base_dir, args.project_dir,
-                              args.out_dir, date=date)
+                              args.out_dir, date=date, queue=args.queue)
     print(json.dumps({"date_utc": payload["date_utc"], "role": payload["role"],
                       "ok": payload["ok"], "out_dir": payload["out_dir"],
                       "empty_before_first_run": payload["empty_before_first_run"],
