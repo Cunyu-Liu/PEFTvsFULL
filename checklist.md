@@ -48,7 +48,7 @@
 - [x] F1 实验前确认预注册时间戳与 SHA。
 - [x] F1.1 D0 队列、scheduler、sync watcher 与 proof 静态/合成自检通过；Git 基线已推送。
 - [x] F1.2 真实 GPU dry-run 的 result+ledger+proof+sync 闭环。
-- [ ] F1.3 S0 120 格 LR 校准闭合与 validation-only 选表。
+- [ ] F1.3 S0 120 格 LR 校准闭合与 validation-only 选表；小模型显存门限校准修订已记录。
 - [ ] F2 每格训练记录 result+ledger+proof。
 - [ ] F3 每张图绑定 canonical source 与 SHA。
 - [ ] F4 每轮结论经过至少三次独立检查：数字、口径、claim boundary。
