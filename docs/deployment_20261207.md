@@ -79,6 +79,29 @@ $PY scripts/daily_status_20261207.py --role primary \
 
 输出为 `<base>/daily/<UTC日期>/` 下的 `progress.json`、`ledger_slice.jsonl`、`proof_status.json`、`sync_manifest.json`、`daily_note.md`。实验前缺失 ledger/artifacts 视为空状态；损坏 JSON 仍 fail-closed。
 
+## S0 闭合与队列定稿
+
+仅当 S0 ledger 中 120 个 `_ra_s0` run 全部 `done` 且 result 均为 `CONVERGED` 后执行：
+
+```bash
+cd /home/cunyuliu/rna-resource-adaptation
+PY=/home/cunyuliu/llr_env/bin/python
+
+$PY scripts/select_rnasc_lr_20261207.py \
+  --queue queue/s0_jobs_20261207.json \
+  --s0-root /root/rna_resource_adaptation/artifacts \
+  --ledger /root/rna_resource_adaptation/ledger.jsonl \
+  --out-dir queue
+
+$PY scripts/generate_queue_20261207.py \
+  --s0-lr-table queue/rnasc_lr_selection_20261207.json
+
+RRA_QUEUE_PATH=$PWD/queue/jobs_20261207.json \
+  $PY scheduler/rra_scheduler.py discover
+```
+
+验收：selector 输出 40/40 selected；generator 输出 `pending_lr_jobs=0`；discover 输出 `n_jobs=808, n_invalid=0`。任一条件失败不得启动 S1/S2。
+
 ## Dry-run 验收
 
 1. `discover` 显示 S0=120 可解析，pending 后续格被 fail-closed。
