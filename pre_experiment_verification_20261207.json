@@ -40,8 +40,12 @@
     "micro_dryrun_modification_converged": true,
     "micro_dryrun_modification_synced_primary": true,
     "proof_watcher_margin_parity_passed": true,
-    "micro_dryrun_all_completed": false,
-    "d0_real_gpu_dryrun_completed": false
+    "micro_dryrun_all_completed": true,
+    "micro_dryrun_proofs_passed": true,
+    "micro_dryrun_primary_nonformal_imported": true,
+    "micro_dryrun_duplicate_submission_exit75": true,
+    "d0_real_gpu_dryrun_completed": true,
+    "s0_120_queue_started": true
   },
   "counts": {
     "required_files": 13,
@@ -51,9 +55,9 @@
     "servers": 2
   },
   "sha256": {
-    "spec.md": "efe67b120a6f71adb691117532456dddca41a2b04b49e68c0cea76867f00fa96",
-    "tasks.md": "2bf99c051d5bb4baae428c0fcddd1460af125d3b1057114154b0f61a1317aa23",
-    "checklist.md": "d0fc2f7fb5100985532a6915dba1cfedcd0d55fec6132e0e01b80096471f01de",
+    "spec.md": "9320c0218f1c8c7bc6b7faa4337bd969afc71a7c043e315a2fcb8c2cc407ea31",
+    "tasks.md": "427a5c6b100217e7e4ab2906045d4f8c0bd61698cfc3a081848e33e227572ef7",
+    "checklist.md": "b1d91f4667f4bd7f739e4984d05fe40a15babd664868cf9516aba21ad6e2b04d",
     "preregistration_20261207.json": "6268e43f61dd36d954574b4b9d673bccd3201dadf547d4d85168fa6eeaa2ece5",
     "preregistration_20261207.md": "4204b88872a72bbffdebc9d8d50ef96c7778a5845a0a956e9bfaeb3319287a5e",
     "data/reference_targets_tuned_20261125.csv": "aa70fb4b157f3672ab5b2c9352c1cf7e533f4dadd0e59d95bfae53a62d3d1c89",

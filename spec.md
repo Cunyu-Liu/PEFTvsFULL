@@ -243,5 +243,6 @@
 - [x] 预注册 v1.0 冻结：`preregistration_20261207.json` / `.md`；808 jobs，320–720 GPU-hours。
 - [x] 复用资产、核心数据集/模型许可证审计与双机排期完成；公开 release blocker 已记录。
 - [x] D0 基础设施部署：808 格队列、独立显存门控 scheduler、双机小文件同步 watcher、独立 test-only proof；静态/合成自检通过并建立 Git 基线。
-- [ ] 真实 GPU dry-run 闭环（当前辅机空闲显存低于门限，排队等待）。
+- [x] 真实 GPU micro dry-run 闭环：两任务收敛、proof PASS、主机非正式导入、重复提交 exit 75。
+- [ ] S0 120 格 RNA-Sc LR 校准（已启动，首格准入）。
 - [ ] 新实验训练、独立 proof、机制诊断与外部验证。

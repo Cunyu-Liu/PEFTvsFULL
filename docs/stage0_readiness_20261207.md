@@ -2,7 +2,7 @@
 
 ## 结论
 
-D0 代码与目录已部署到辅机；静态、合成和远程只读自检通过。D0 micro dry-run 已真实启动：modification 在 RTX 5090 上收敛（2 epochs，peak 651.5 MB，RC=0），result/ledger/job/log/split evidence 齐全，best validation AUC=0.675893；SSP micro dry-run 正在运行。micro 档只作工程验证，正式 S0 门限不变；阶段 0 仍需 proof 与主机同步闭环。
+D0 代码与目录已部署到辅机；静态、合成和远程只读自检通过。D0 已完成：modification 与 SSP micro dry-run 均在 RTX 5090 上真实收敛，独立 proof 均 PASS，主机已导入 2 包并标记 `proof_status=accepted`、`canonical_accepted=false`（非正式 stage）；重复提交返回 exit 75。S0 120 格 LR 校准已启动，首个 RNA-Sc-100M crispr/family Full 任务已准入。
 
 ## 已核实事实
 
@@ -29,6 +29,6 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 
 ## 下一步
 
-1. 生成 1–2 个 `dryrun` smoke job，启动受限 scheduler，等待显存门控。
-2. dry-run 验收：CUDA、独立 ledger、result/job/log 五件套、重复提交 exit 75、sync 到主机、独立 proof PASS。
-3. 通过后才启动 S0 120 格；S0 闭合后生成 LR 表并定稿 348 个 pending job。
+1. S0 120 格运行中；监控 30M/100M 的 8GB 门限与 300M 的 20GB 门限。
+2. S0 闭合后运行 validation-only LR 选择器，生成 40 key 的 LR 表。
+3. 用 LR 表定稿 348 个 pending job，再启动 S1/S2。
