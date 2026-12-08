@@ -2,7 +2,7 @@
 
 ## 结论
 
-D0 代码与目录已部署到辅机；静态、合成和远程只读自检通过。D0 已完成：modification 与 SSP micro dry-run 均在 RTX 5090 上真实收敛，独立 proof 均 PASS，主机已导入 2 包并标记 `proof_status=accepted`、`canonical_accepted=false`（非正式 stage）；重复提交返回 exit 75。S0 120 格 LR 校准运行中，已完成 12 格、0 失败；crispr 已完成格的 `best_val_metric` 均为有限 PRAUC，Full/LoRA 峰值显存分别约 1766.5/729.9 MB。低 LR 格按 bestval 协议训练至 20 epochs，未用固定步数截断。modification 首格已在 epoch 6 触发 bestval 早停（7 epochs），正在最终 test 评估。真实 crispr 结果的部分 LR 选择闭环已通过：4 个完整 key 均按 `best_val_metric` 最大化选出唯一 LR，36 个未完成 key 保持未选。proof 在后续训练期间按互斥规则推迟。
+D0 代码与目录已部署到辅机；静态、合成和远程只读自检通过。D0 已完成：modification 与 SSP micro dry-run 均在 RTX 5090 上真实收敛，独立 proof 均 PASS，主机已导入 2 包并标记 `proof_status=accepted`、`canonical_accepted=false`（非正式 stage）；重复提交返回 exit 75。S0 120 格 LR 校准运行中，已完成 13 格、0 失败；crispr 已完成格的 `best_val_metric` 均为有限 PRAUC，Full/LoRA 峰值显存分别约 1766.5/729.9 MB。低 LR 格按 bestval 协议训练至 20 epochs，未用固定步数截断。modification 首格 7 epochs 收敛，best validation AUC=0.591681，test AUC=0.592780，peak 1942.5 MB，wall 2085.1 s。真实 crispr 结果的部分 LR 选择闭环已通过：4 个完整 key 均按 `best_val_metric` 最大化选出唯一 LR，36 个未完成 key 保持未选。proof 在后续训练期间按互斥规则推迟。
 
 ## 已核实事实
 
