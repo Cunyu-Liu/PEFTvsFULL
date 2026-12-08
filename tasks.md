@@ -48,7 +48,8 @@
 
 ## T5. 执行与交付
 
-- [ ] T5.0 D0 独立队列部署与 GPU dry-run；代码已部署，dry-run 等待显存门控。证据：`docs/stage0_readiness_20261207.md`、`docs/deployment_20261207.md`。
+- [x] T5.0 D0 独立队列部署与 GPU dry-run；两个 micro dry-run 收敛、proof PASS、主机非正式导入、重复提交 exit 75。证据：`docs/stage0_readiness_20261207.md`、`docs/deployment_20261207.md`。
+- [ ] T5.0.1 S0 120 格 RNA-Sc LR 校准；队列已启动，首格已准入。
 - [ ] T5.1 新实验训练与独立 proof。
 - [ ] T5.2 替代前沿、任务条件化替代图、机制诊断与决策规则。
 - [ ] T5.3 leave-one-task/family-out 与外部验证。
