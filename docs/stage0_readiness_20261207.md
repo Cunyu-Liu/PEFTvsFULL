@@ -21,7 +21,7 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 
 ## 风险与阻塞
 
-1. **GPU 门控**：正式 S0 最低门限 8 GB；D0 使用另行修订的 micro 档（gate 1800 MB + margin 512 MB）验证工程链路。不得抢占 RARESeq/EFG/RNA-Sc。
+1. **GPU 门控**：正式小模型门限已按实测校准为 4 GB（margin 2 GB），中/大模型保持 12/20 GB；D0 micro 档为 gate 1800 MB + margin 512 MB。不得抢占 RARESeq/EFG/RNA-Sc。
 2. **公开 release 许可证**：bpRNA、Optimus/GEO、MultiRM、DeepCRISPR 上游条款未清障；此外 multimolecule 端口（含 RiNALMo/RNA-FM/SpliceBERT/ERNIE-RNA）为 AGPL-3.0，公开微调权重可能触发对应源码与训练数据义务。内部训练可用，公开 release 仍阻塞。
 3. **S0 validation 信号已补齐**：四个 runner 已在 best-validation checkpoint 上记录 `best_val_metric` 及任务指标名/epoch/source；LR 选择器优先最大化该验证任务指标，validation loss 仅作收敛与后备信号。modification micro dry-run 已确认 `best_val_metric`、epoch、source 与 CUDA runtime 字段真实落盘。
 4. **共享盘**：`/teams` 余约 139 GB，禁止新 bulk checkpoint；只允许小文件 bridge。存储审计确认辅机项目 48 KB、共享桥仅报告文件、主机 canonical 3.9 MB，均无 checkpoint/NPZ 残留。
@@ -29,6 +29,6 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 
 ## 下一步
 
-1. S0 120 格运行中；监控 30M/100M 的 8GB 门限与 300M 的 20GB 门限。
+1. S0 120 格运行中；监控 30M/100M 的 4GB 门限与 300M 的 20GB 门限。
 2. S0 闭合后运行 validation-only LR 选择器，生成 40 key 的 LR 表。
 3. 用 LR 表定稿 348 个 pending job，再启动 S1/S2。

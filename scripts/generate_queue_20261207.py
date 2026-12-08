@@ -68,6 +68,11 @@ GATE_GROUPS = {
     "medium_mega_RNA-FM_ERNIE": ["RiNALMo-mega", "RNA-FM", "ERNIE-RNA"],
     "large_300M_650M": ["RNA-Sc-300M", "RiNALMo-650M"],
 }
+CALIBRATED_GATES_MB = {
+    "small_30M_100M_micro": 4000,
+    "medium_mega_RNA-FM_ERNIE": 12000,
+    "large_300M_650M": 20000,
+}
 PROTOCOL_ARGS = ["--converge", "--convergence-mode", "bestval",
                  "--patience", "3", "--min-delta", "0.02", "--device", "0"]
 BATCH_SIZE = 8
@@ -182,10 +187,9 @@ def load_tuned_lrs(path: Path, prereg: dict) -> dict:
 
 
 def gate_for(model: str, prereg: dict) -> int:
-    gates = prereg["execution"]["memory_gates_mb"]
     for group, members in GATE_GROUPS.items():
         if model in members:
-            return int(gates[group])
+            return int(CALIBRATED_GATES_MB[group])
     raise ValueError("no memory gate group for model %r" % model)
 
 
@@ -548,6 +552,12 @@ def build_summary(jobs, counts, overlaps, pending, prereg, prereg_path,
         "preregistration_status": prereg["status"],
         "preregistration_sha256": sha256_file(prereg_path),
         "tuned_lr_table_sha256": sha256_file(tuned_path),
+        "gate_calibration": {
+            "date": "2026-12-08",
+            "gates_mb": CALIBRATED_GATES_MB,
+            "margin_mb": 2048,
+            "evidence": "RNA-Sc-100M Full modification peak 1942.5MB; Full crispr 1766.5MB; LoRA 729.9MB. Small-model gate calibrated from 8000 to 4000MB; medium/large unchanged.",
+        },
         "jobs_file": jobs_path.name,
         "jobs_file_sha256": jobs_sha,
         "total_jobs": len(jobs),
