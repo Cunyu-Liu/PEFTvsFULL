@@ -43,3 +43,13 @@
 
 - 主机 3 worker 并发，GPU used 由约 6 GB 升至约 17.6 GB（2 格并发 + 外部），随细胞完成继续填充。
 - 辅机 proof_drain 期间短暂让位 proof（GPU 预测亦用 GPU），drain 完成后自动恢复训练。
+
+## 补充（2026-12-09T20:40Z）：Full SSP 300M heavy 饥饿修复
+
+- 现象：S0 卡在 110/120，4 个未完成 key 全为 300M Full SSP。原 Full SSP gate=20000 ≥ HEAVY_GATE_MB → heavy 独占，
+  而 LoRA SSP（gate 2600 small）持续并发占满 → heavy_slot_busy → Full SSP 永远无法准入（工作保守调度下的 heavy 饥饿）。
+- 实测依据：300M LoRA SSP 峰值 2542.8 MiB（3 格一致）；300M Full crispr 5783、100M Full SSP 2358（SSP≈1.33×crispr）
+  → 300M Full SSP 估计峰值 ≈ 5783×1.33 ≈ 7.7 GB。
+- 修复：Full SSP 300M gate 20000→**11000**（<12000 → small 可共享，>估计峰值 7.7 GB + 2048 margin），
+  主机 6 格、辅机 13 格。按 (priority,gate,run_id) 排序 LoRA(2600) 先于 Full(11000)，LoRA 排空后 Full SSP 即并发准入，
+  不再饥饿。首格跑完实测峰值若 >11000 则暂停重评（三振隔离保留）。

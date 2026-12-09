@@ -531,7 +531,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 11000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -574,7 +574,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 11000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -617,7 +617,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 11000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -660,7 +660,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 11000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -703,7 +703,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 11000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -746,7 +746,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 11000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
