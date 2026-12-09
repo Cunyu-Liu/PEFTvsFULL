@@ -36,6 +36,11 @@
   300M Full/LoRA 可分别设 gate（queue generator 的 CALIBRATED_GATES_MB 按 model+strategy 细化）。
 - 修订 `scripts/generate_queue_20261207.py` 与受影响队列格 gate，重生成 S0/S1/S2 的 300M 格，
   记录修订前后 SHA；不改变模型/任务/split/seed/LR/估计目标/成功标准。
+- **实现要点（已研读代码）**：现行 `gate_for(model, prereg)` 仅按 model 分组，
+  `large_300M_650M` 组同时含 RNA-Sc-300M 与 RiNALMo-650M。校准时**必须只降 RNA-Sc-300M，
+  不得连带降低 RiNALMo-650M**（650M 参数约 2× 于 300M，峰值更高，保留 20000）。
+  做法：新增 `GATE_OVERRIDES_MB[(model, strategy)]` 覆盖表，`gate_for` 增加 strategy 参数优先查覆盖表，
+  调用处（约 line 265）与自测（约 line 458）同步传 strategy；Full/LoRA 可分别设 gate。
 - 若 probe 峰值 unexpectedly 高（>10 GB），保留 20000 gate 并改为等待自然窗口，不强行降 gate。
 
 ## 边界
