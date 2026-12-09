@@ -3,13 +3,15 @@
 
 Project: RNA-LM resource-aware adaptation / model substitution (20261207).
 Reads queue/jobs_20261207.json (common job schema), polls every 300 s, admits
-one heavy job at a time behind a fail-closed nvidia-smi free-memory gate
+one heavy job (gate_mb >= HEAVY_GATE_MB) at a time behind a fail-closed
+nvidia-smi free-memory gate
 (free >= gate_mb + margin, default 2048 MiB), with a 5 s double recheck
 under a global admission flock before every launch. The optional per-job
 gate_margin_mb field may lower the margin only for dryrun/smoke jobs;
-formal S0-S6 stages always keep at least 2048 MiB. Small jobs may share
-the GPU only when free memory covers the sum of active gates plus the
-candidate gate plus the margin. Never signals other projects' processes. A fresh proof_active.json
+formal S0-S6 stages always keep at least 2048 MiB. Small jobs (any
+strategy whose gate is below HEAVY_GATE_MB) may share the GPU only when
+free memory covers the sum of active gates plus the candidate gate plus
+the margin. Never signals other projects' processes. A fresh proof_active.json
 claim in the shared scheduler_state directory (heartbeat_utc within a 180 s
 TTL) fail-closes every admission of this project, rechecked under the
 admission lock during the 5 s double recheck; an expired claim is ignored,
@@ -210,7 +212,9 @@ def is_formal(job):
 
 
 def is_heavy(job):
-    return job.get('strategy') != 'lora' or int(job.get('gate_mb', 0)) >= HEAVY_GATE_MB
+    """Heavy = large reservation (gate_mb >= HEAVY_GATE_MB), any strategy.
+    Small-gate full cells share the GPU under the sum-of-gates rule."""
+    return int(job.get('gate_mb', 0)) >= HEAVY_GATE_MB
 
 
 def job_margin_mb(job):
@@ -1139,8 +1143,9 @@ def selftest():
     assert validate_job(full) == []
     assert validate_job(mk(rank=None))
     assert '--rank' not in command_for(full)
-    assert is_heavy(full) and is_heavy(mk()) and not is_heavy(mk(gate_mb=8000))
-    checks.append('full_and_large_lora_are_heavy')
+    assert not is_heavy(full) and is_heavy(mk()) and not is_heavy(mk(gate_mb=8000))
+    assert is_heavy(mk(strategy='full', gate_mb=20000, rank=None, alpha=None))
+    checks.append('gate_based_heavy_classification')
     dry = mk(stage='dryrun', out_suffix='_dryrun_v1',
              args=['--out-suffix', '_dryrun_v1', '--smoke'], batch_size=4)
     assert validate_job(dry) == []
@@ -1180,6 +1185,15 @@ def selftest():
     checks += ['memory_gate_plus_2048', 'single_heavy_job', 'external_blocks_heavy_only',
                'small_sum_of_gates', 'root_disk_100gb_guard', 'depends_on_gate',
                'active_process_recheck']
+    small_full = mk(strategy='full', gate_mb=4000, rank=None, alpha=None,
+                    run_id='rra_small_full', job_id='rra_small_full')
+    assert validate_job(small_full) == [] and not is_heavy(small_full)
+    assert admission_reason(small_full, {}, 4000 + 4000 + MARGIN_MB - 1,
+                            {'rra_other': [{'pid': 5, 'gate_mb': 4000}]}, {}, 200) == 'insufficient_free_memory'
+    assert admission_reason(small_full, {}, 4000 + 4000 + MARGIN_MB,
+                            {'rra_other': [{'pid': 5, 'gate_mb': 4000}]}, {}, 200) == 'admit'
+    assert admission_reason(small_full, {}, 40000, {}, {99: {'argv': []}}, 200) == 'admit'
+    checks.append('small_gate_full_shares_sum_of_gates')
     assert job_margin_mb(mk()) == MARGIN_MB
     assert job_margin_mb(heavy) == MARGIN_MB and job_margin_mb(small) == MARGIN_MB
     formal_low = mk(gate_margin_mb=512)
@@ -1219,10 +1233,18 @@ def selftest():
     assert admission_reason(smoke_micro, {}, 1500 + 128, {}, {}, 200) == 'admit'
     dry_heavy = mkdry(rid='rra_dry_heavy', strategy='full', rank=None, alpha=None,
                       gate_mb=2500, gate_margin_mb=256)
-    assert validate_job(dry_heavy) == [] and is_heavy(dry_heavy)
+    assert validate_job(dry_heavy) == [] and not is_heavy(dry_heavy)
     assert admission_reason(dry_heavy, {}, 2500 + 256 - 1, {}, {}, 200) == 'insufficient_free_memory'
     assert admission_reason(dry_heavy, {}, 2500 + 256, {}, {}, 200) == 'admit'
-    assert admission_reason(dry_heavy, {}, 40000, {}, {99: {'argv': []}}, 200) == 'heavy_slot_busy'
+    assert admission_reason(dry_heavy, {}, 40000, {}, {99: {'argv': []}}, 200) == 'admit'
+    dry_big = mkdry(rid='rra_dry_big', strategy='full', rank=None, alpha=None,
+                    gate_mb=13000, gate_margin_mb=256)
+    assert validate_job(dry_big) == [] and is_heavy(dry_big)
+    assert admission_reason(dry_big, {}, 13000 + 256 - 1, {}, {}, 200) == 'insufficient_free_memory'
+    assert admission_reason(dry_big, {}, 13000 + 256, {}, {}, 200) == 'admit'
+    assert admission_reason(dry_big, {}, 40000, {}, {99: {'argv': []}}, 200) == 'heavy_slot_busy'
+    assert admission_reason(dry_big, {}, 40000, {'rra_small': [{'pid': 1, 'gate_mb': 4000}]},
+                            {}, 200) == 'heavy_slot_busy'
     for bad_margin in (0, -256, True, '256', None, 1.5):
         assert job_margin_mb(mkdry(gate_margin_mb=bad_margin)) == MARGIN_MB
         assert any('gate_margin_mb' in p for p in validate_job(mkdry(gate_margin_mb=bad_margin)))
