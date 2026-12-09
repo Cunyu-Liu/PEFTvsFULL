@@ -69,9 +69,23 @@ GATE_GROUPS = {
     "large_300M_650M": ["RNA-Sc-300M", "RiNALMo-650M"],
 }
 CALIBRATED_GATES_MB = {
-    "small_30M_100M_micro": 4000,
+    "small_30M_100M_micro": 3000,
     "medium_mega_RNA-FM_ERNIE": 12000,
     "large_300M_650M": 20000,
+}
+# Per-(model, strategy, task) overrides from measured peaks (amendment
+# 2026-12-10 GPU-fill concurrency). RNA-Sc-300M Full non-SSP peak ~5783 MiB,
+# LoRA ~2543 MiB, Full SSP estimated ~7.7 GB; gates stay above peak and the
+# 2048 MiB admission margin guarantees headroom. RiNALMo-650M keeps 20000.
+GATE_OVERRIDES_MB = {
+    ("RNA-Sc-300M", "full", "secondary-structure"): 11000,
+    ("RNA-Sc-300M", "full", "modification"): 6400,
+    ("RNA-Sc-300M", "full", "mrl"): 6400,
+    ("RNA-Sc-300M", "full", "crispr-off-target"): 6400,
+    ("RNA-Sc-300M", "lora", "secondary-structure"): 2600,
+    ("RNA-Sc-300M", "lora", "modification"): 2600,
+    ("RNA-Sc-300M", "lora", "mrl"): 2600,
+    ("RNA-Sc-300M", "lora", "crispr-off-target"): 2600,
 }
 PROTOCOL_ARGS = ["--converge", "--convergence-mode", "bestval",
                  "--patience", "3", "--min-delta", "0.02", "--device", "0"]
@@ -186,7 +200,10 @@ def load_tuned_lrs(path: Path, prereg: dict) -> dict:
     return table
 
 
-def gate_for(model: str, prereg: dict) -> int:
+def gate_for(model: str, prereg: dict, strategy: str = None, task: str = None) -> int:
+    override = GATE_OVERRIDES_MB.get((model, strategy, task))
+    if override is not None:
+        return int(override)
     for group, members in GATE_GROUPS.items():
         if model in members:
             return int(CALIBRATED_GATES_MB[group])
@@ -262,7 +279,7 @@ class QueueBuilder:
             "alpha": LORA_ALPHA if strategy == "lora" else None,
             "batch_size": BATCH_SIZE,
             "epochs": EPOCHS,
-            "gate_mb": gate_for(model, self.prereg),
+            "gate_mb": gate_for(model, self.prereg, strategy, task),
             "module": module,
             "args": args,
             "out_root": cfg["out_root"],
@@ -455,7 +472,7 @@ def validate(jobs, prereg, s0_lrs):
         assert j["out_suffix"] == "_ra_%s" % j["stage"].lower()
         assert j["out_suffix"] in j["run_id"]
         assert j["batch_size"] == BATCH_SIZE and j["epochs"] == EPOCHS
-        assert j["gate_mb"] == gate_for(j["model"], prereg)
+        assert j["gate_mb"] == gate_for(j["model"], prereg, j["strategy"], j["task"])
         assert j["depends_on"] == {
             "S0": [], "S1": ["S0"], "S2": ["S0"], "S3": ["S1", "S2"],
             "S4": ["S0"], "S5": ["S1"], "S6": ["S1"]}[j["stage"]]

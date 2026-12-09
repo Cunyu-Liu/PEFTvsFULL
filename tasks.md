@@ -49,7 +49,8 @@
 ## T5. 执行与交付
 
 - [x] T5.0 D0 独立队列部署与 GPU dry-run；两个 micro dry-run 收敛、proof PASS、主机非正式导入、重复提交 exit 75。证据：`docs/stage0_readiness_20261207.md`、`docs/deployment_20261207.md`。
-- [ ] T5.0.1 S0 120 格 RNA-Sc LR 校准；队列运行中，小模型门限已按实测校准为 4GB。2026-12-09：SSP 全格 timeout 校准为 86400s（实测 100M Full 约 1300–1400s/epoch，低 LR 格 17 epochs 超 21600s 护栏），证据见 `docs/amendment_20261209_ssp_timeout.md`。
+- [x] T5.0.1 S0 120 格 RNA-Sc LR 校准闭合：120/120 CONVERGED、0 发散、40/40 key 选定（validation-only，无 test 泄漏）。双机分区（辅机 72 小模型 + 主机 48 个 300M），canonical 聚合选表 `queue/rnasc_lr_selection_20261207.json`。SSP 超时 86400s 校准、Full SSP 300M heavy 饥饿修复（gate 11000）、显存占满并发校准见 docs/amendment_20261209_*.md / amendment_20261210_gpu_fill_concurrency.md。
+- [x] T5.0.2 808 格定稿（pending_lr_jobs=0，discover n_jobs=808/n_invalid=0，SHA 8a3c076b）；S1/S2 已在双机启动（阶段依赖 S0 闭合满足，120 S0 result 回灌双机 training artifacts）。
 - [ ] T5.1 新实验训练与独立 proof。
 - [ ] T5.2 替代前沿、任务条件化替代图、机制诊断与决策规则。
 - [ ] T5.3 leave-one-task/family-out 与外部验证。
