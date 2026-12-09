@@ -15,18 +15,19 @@
 ## 校准（执行参数，不改科学协议）
 
 - 主机 `queue/s0_300m_primary_jobs_20261209.json`：
-  Full crispr/modification/mrl gate 20000→**8700**（≈1.5× 实测 5.8 GB，<12000 → small 可共享）；
-  LoRA 全任务 gate→**3500**（≈1.5× 2.3 GB）；Full SSP 暂留 20000。
+  Full crispr/modification/mrl gate 20000→**6400**（≈1.1× 实测 5783 MiB，<12000 → small 可共享）；
+  LoRA 全任务 gate→**2600**（≈1.1× 2348 MiB）；Full SSP 暂留 20000。
 - 主机增派 worker-id 1、2（共 3 worker，poll 300，max-cells 48），共享 admission/RID flock；
   单 worker 串行改为多 worker 并发，sum-of-gates + 2048 MiB margin 防 OOM。
-- 辅机 `queue/jobs_20261207.json`：小模型（30M/100M/micro）gate 4000→**3500**（296 格）；
-  RNA-Sc-300M 同主机口径（Full 非 SSP 8700、LoRA 3500、Full SSP 20000，176 格）。
+- 辅机 `queue/jobs_20261207.json`：小模型（30M/100M/micro）gate 4000→**3000**（296 格，≈1.27× SSP 2358）；
+  RNA-Sc-300M 同主机口径（Full 非 SSP 6400、LoRA 2600、Full SSP 20000，169 格）。
   备份 `*.bak_pre_concurrency*`。RiNALMo-650M / mega / RNA-FM / ERNIE gate 不变。
 
 ## 安全边界
 
-- gate 仍 ≥ 实测峰值（Full 8700 > 5783，LoRA 3500 > 2347，小模型 3500 > 2358），加 2048 MiB formal margin；
-  sum-of-gates 准入 + admission flock 5s 复检 + RID flock 不变；不抢占其他项目。
+- **gate ≥ 实测峰值即可安全**：sum-of-gates 准入要求 free ≥ Σgate + 2048 MiB margin，
+  而 Σgate ≥ Σpeak，故实际峰值之和 ≤ free − 2048，恒留 2048 MiB 余量，无需 2× 冗余。
+  Full 6400 > 5783、LoRA 2600 > 2348、小模型 3000 > 2358，均高于实测峰值。
 - Full SSP 300M 未实测前保持 heavy 独占，杜绝 pairalign 峰值不确定导致 OOM。
 - 若任一格实测峰值超过其 gate，立即暂停该格并重新评估（三振隔离保留）。
 
