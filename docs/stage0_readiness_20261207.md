@@ -39,3 +39,20 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 - 修复：`cell_timeout_seconds` 对所有 SSP 格一律 86400s（原仅 n_train>=8000）；自测 74 项 PASS（新增 n_train=1000 断言）。属基础设施护栏校准，不改预注册科学协议；见 `docs/amendment_20261209_ssp_timeout.md`。
 - 处置：SIGTERM 旧 worker 与注定超时的第二次尝试（仅本项目进程），ledger 该 RID 重置 pending 并注明原因，09:15Z 以相同队列/参数重启 worker，新尝试 `timeout_seconds=86400` 已确认。
 - 截至 09:15Z：S0 38/120 done 全部 CONVERGED，0 失败，无隔离。
+
+## 2026-12-09 并行操作者 A1 变更共存审计
+
+- 约 09:46–09:54Z 另一操作会话在辅机应用 amendment A1（`scheduler/patch_a1_is_heavy.py`）：
+  `is_heavy` 由"非 LoRA 即重型"改为按门限（gate_mb>=12000）判定，小门限 Full 格纳入
+  sum-of-gates 共享；并部署 `rra_supervisor_wc.sh`（3 worker、poll 30s、完整 808 队列）。
+- 本会话审计结论：与预注册兼容，予以保留，不回滚。
+  - 本会话的 SSP 86400s timeout 修复在 A1 版本中完整保留；辅机/本地 selftest 均 75 项 PASS。
+  - 阶段依赖 fail-closed 不变：S1/S2/S4 依赖 S0 全闭合，S3 依赖 S1+S2，S5/S6 依赖 S1；
+    348 个 PENDING_S0 格仍 invalid（discover n_jobs=460, n_invalid=348）。
+  - S6 受控计时格全部 gate=20000 → heavy → 仅在无本项目/外部训练活动时独占 admission，
+    低争用条件由构造保证。
+  - 显存安全不变：fail-closed nvidia-smi + 2048MiB margin + admission flock 5s 复检 + RID flock；
+    实测 3 个 SSP 格并发（各约 3.2GB），第 4 格被 insufficient_free_memory 正确拒绝。
+  - 队列执行顺序为 load_queue 按 (priority, gate_mb, run_id) 排序，30M 格可达、无遗漏。
+- 代码已回同步本地并推送：scheduler SHA-256 `951419c2…`（双机一致）。
+- 注意：辅机现由 `rra_supervisor_wc.sh` 管理 worker；本会话不再单独启动 worker，避免双管理。
