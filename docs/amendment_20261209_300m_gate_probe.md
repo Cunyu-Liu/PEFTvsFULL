@@ -48,3 +48,13 @@
 - 这是执行参数校准，与 2026-12-08 gate 校准同类；不改预注册科学协议。
 - probe 格为 dryrun 阶段，同步到主机时 canonical_accepted=false，不进入正式 S0 计数。
 - 不抢占、不停止 RARESeq/lucaone 等其他项目；probe 仅在 GPU 空闲窗口独占运行。
+
+## 实测进展（持续更新）
+
+- 2026-12-09T14:52Z：并行操作者已跑一个 300M **LoRA** SSP smoke probe
+  （`ft_rnasc300m_secondarystructure_lora_s17_random_smoke_lr1e-05_pairalign_e3200_bestval_v1_ra_probe300`，
+  n_train=24、2 epochs、150.5s、CONVERGED），**peak_mem_mb=2348.1**。
+  SSP 是显存最重任务（pairalign 候选对），该值可作 300M LoRA 峰值的保守上界 → LoRA formal gate 约 6000 MiB 足够。
+- 本会话 probe 队列（modification Full+LoRA，n1000）完好未被覆盖；**300M Full 峰值仍待实测**
+  （probe worker-id 3 等 GPU 窗口）。Full 峰值确认前不降 Full gate。
+- 当前 GPU 被 lucaone 进程独占约 30.6 GB（空闲约 1.4 GB），本项目训练与 probe 均门控等待，不抢占。
