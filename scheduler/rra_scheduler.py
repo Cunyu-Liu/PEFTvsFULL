@@ -758,7 +758,10 @@ def classify_outcome(rc, log_text, ledger_done, result_ok):
 
 
 def cell_timeout_seconds(job):
-    if job['module'] == 'rnafteval.finetune_ssp' and int(job['n_train']) >= 8000:
+    # SSP pairalign cost is dominated by the fixed val/test candidate-pair
+    # universe, not n_train: measured RNA-Sc-100M full ~1300-1400 s/epoch at
+    # n_train=1000, and low-LR cells converge at 17+ epochs (>21600 s).
+    if job['module'] == 'rnafteval.finetune_ssp':
         return SLOW_SSP_TIMEOUT_SECONDS
     return CELL_TIMEOUT_SECONDS
 
@@ -1450,6 +1453,8 @@ def selftest():
     checks += ['outcome_classification', 'oom_is_resource_not_scientific', 'cuda_abort_evidence_stop']
     assert cell_timeout_seconds(mk(task='secondary-structure', module='rnafteval.finetune_ssp',
                                    n_train=20000)) == SLOW_SSP_TIMEOUT_SECONDS
+    assert cell_timeout_seconds(mk(task='secondary-structure', module='rnafteval.finetune_ssp',
+                                   n_train=1000)) == SLOW_SSP_TIMEOUT_SECONDS
     assert cell_timeout_seconds(mk()) == CELL_TIMEOUT_SECONDS
     checks.append('slow_ssp_timeout_extension')
     src_defaults = Path(__file__).read_text()

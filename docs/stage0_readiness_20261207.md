@@ -32,3 +32,10 @@ D0 代码与目录已部署到辅机；静态、合成和远程只读自检通�
 1. S0 120 格运行中；监控 30M/100M 的 4GB 门限与 300M 的 20GB 门限。
 2. S0 闭合后运行 validation-only LR 选择器，生成 40 key 的 LR 表。
 3. 用 LR 表定稿 348 个 pending job，再启动 S1/S2。
+
+## 2026-12-09 运维干预记录
+
+- 发现 SSP 格 `...secondarystructure_full_s17_family_lr1e-05...` 第一次尝试在 21600s 护栏处被 RC=124 杀死（已 STOP 但未写 result）；实测 100M Full SSP 约 1300–1400s/epoch，17 epochs 必然超 6h。
+- 修复：`cell_timeout_seconds` 对所有 SSP 格一律 86400s（原仅 n_train>=8000）；自测 74 项 PASS（新增 n_train=1000 断言）。属基础设施护栏校准，不改预注册科学协议；见 `docs/amendment_20261209_ssp_timeout.md`。
+- 处置：SIGTERM 旧 worker 与注定超时的第二次尝试（仅本项目进程），ledger 该 RID 重置 pending 并注明原因，09:15Z 以相同队列/参数重启 worker，新尝试 `timeout_seconds=86400` 已确认。
+- 截至 09:15Z：S0 38/120 done 全部 CONVERGED，0 失败，无隔离。
