@@ -33,6 +33,7 @@
 - 辅机队列仍含 300M 格；**待主机 300M 格完成后，将其 result+ledger 回灌辅机 S0 artifact root/ledger，
   使辅机 cell_done 跳过，避免辅机 GPU 释放后重复训练**。该回灌为后续步骤。
 - canonical watcher 按 RID 去重，bridge 按 RID 分包，双机 sync 写不相交 RID 包，sync_report 仅观测计数。
+- **S0 闭合选 LR 用 canonical 聚合**：已验证 `select_rnasc_lr_20261207.py --s0-root /home/cunyuliu/rna-resource-adaptation/results --ledger /home/cunyuliu/rna-resource-adaptation/ledger.jsonl --allow-partial` 正确读取双机汇入 canonical 的结果（当前 41 converged、13/40 key selected）。主机 300M 格 sync 入 canonical 后自动被选表器纳入，无需手动合并双机 artifacts。S0 闭合后正式选表即用此 canonical 路径。
 
 ## 300M gate 校准证据
 
