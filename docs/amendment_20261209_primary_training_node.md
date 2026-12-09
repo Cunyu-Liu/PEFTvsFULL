@@ -30,8 +30,8 @@
 ## 分区与防重复
 
 - 主机专跑 S0 的 48 个 300M 格；辅机继续 30M/100M 小模型格（其 GPU 释放后）。按模型尺度分区，当前不重叠。
-- 辅机队列仍含 300M 格；**待主机 300M 格完成后，将其 result+ledger 回灌辅机 S0 artifact root/ledger，
-  使辅机 cell_done 跳过，避免辅机 GPU 释放后重复训练**。该回灌为后续步骤。
+- **分区已强制执行（2026-12-09T16:16Z）**：辅机 GPU 释放（lucaone 退出，空闲 26.8GB）后，为防止辅机重跑主机负责的 300M 格，已从辅机 `queue/jobs_20261207.json` 移除 48 个 S0 RNA-Sc-300M 格（备份 `jobs_20261207.json.bak_pre300mpartition_20261209`）。辅机 S0 现为 72 小模型格；discover n_jobs=414、n_invalid=348（PENDING_S0 不变）。wc worker 每轮重载队列即生效。
+- **S0 闭合定稿时**：generate_queue 会重生成含 S0 300M 的队列；届时将主机 48 个 300M done 格的 result+ledger 回灌辅机 S0 artifact root/ledger，使辅机 cell_done 跳过，避免重复训练。
 - canonical watcher 按 RID 去重，bridge 按 RID 分包，双机 sync 写不相交 RID 包，sync_report 仅观测计数。
 - **S0 闭合选 LR 用 canonical 聚合**：已验证 `select_rnasc_lr_20261207.py --s0-root /home/cunyuliu/rna-resource-adaptation/results --ledger /home/cunyuliu/rna-resource-adaptation/ledger.jsonl --allow-partial` 正确读取双机汇入 canonical 的结果（当前 41 converged、13/40 key selected）。主机 300M 格 sync 入 canonical 后自动被选表器纳入，无需手动合并双机 artifacts。S0 闭合后正式选表即用此 canonical 路径。
 
