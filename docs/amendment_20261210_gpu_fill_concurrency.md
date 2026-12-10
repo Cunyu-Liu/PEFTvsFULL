@@ -70,3 +70,8 @@
 - 修复：按 run_id SHA256 奇偶分区 S1–S6（S0 已闭合保留全量）。主机 parity 0、辅机 parity 1，两机队列不相交。脚本 `scripts/partition_s1_parity_20261210.py`（备份 `*.bak_pre_parity_partition`）。
 - 辅机已应用（parity 1，保留 458/808：S1 142/S2 41/S3 58/S4 34/S5 52/S6 11）。主机 parity 0 已应用（2026-12-10T12:54Z，保留 470/808：S1 146/S2 39/S3 70/S4 38/S5 44/S6 13）。两机 S1 146+142=288、S2 39+41=80、S3 128、S4 72、S5 96、S6 24 完整不相交，重复训练消除。
 - 阶段依赖说明：分区后各节点 stage dep 按本节点队列判定；下游 S3/S5/S6 格为独立细胞，canonical 仍按 RID 去重保全量正确性。
+
+## 补充（2026-12-11）：S1 优先级提升消除 S2 优先级反转
+
+- 现象：S1 canonical 唯一进度停滞 198/288 约 3h。诊断：S1 与 S2 同 priority=2，按 (priority,gate,run_id) 排序时 S1 高 gate 格（650M LoRA 5600）排在 S2 小 gate 全量参考格之后，被 S2（80 格慢速全量）持续占满 GPU 而饿死。
+- 修复：S1 priority 2→1（先于 S2），双机队列各 146/142 格更新。S1 核心结果先闭合，S2 参考随后。worker 每轮重载队列即生效。
