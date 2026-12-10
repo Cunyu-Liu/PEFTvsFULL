@@ -15,7 +15,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -58,7 +58,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -101,7 +101,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -144,7 +144,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -187,7 +187,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -230,7 +230,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -273,7 +273,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -316,7 +316,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -359,7 +359,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -402,7 +402,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -445,7 +445,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -488,7 +488,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -531,7 +531,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -574,7 +574,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -617,7 +617,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -660,7 +660,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -703,7 +703,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -746,7 +746,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -789,7 +789,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -832,7 +832,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -875,7 +875,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -918,7 +918,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -961,7 +961,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -1004,7 +1004,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -1047,7 +1047,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -1090,7 +1090,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -1133,7 +1133,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -1176,7 +1176,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -1219,7 +1219,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -1262,7 +1262,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -1305,7 +1305,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -1348,7 +1348,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -1391,7 +1391,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -1434,7 +1434,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -1477,7 +1477,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -1520,7 +1520,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -1563,7 +1563,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -1606,7 +1606,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -1649,7 +1649,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -1692,7 +1692,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -1735,7 +1735,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -1778,7 +1778,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -1821,7 +1821,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -1864,7 +1864,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -1907,7 +1907,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -1950,7 +1950,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -1993,7 +1993,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -2036,7 +2036,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -2595,7 +2595,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -2638,7 +2638,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -2681,7 +2681,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -2724,7 +2724,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -2767,7 +2767,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -2810,7 +2810,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -3111,7 +3111,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -3156,7 +3156,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -3201,7 +3201,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -3246,7 +3246,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -3291,7 +3291,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -3336,7 +3336,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -3381,7 +3381,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -3426,7 +3426,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -3471,7 +3471,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -3516,7 +3516,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -3561,7 +3561,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -3606,7 +3606,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -3651,7 +3651,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -3696,7 +3696,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -3741,7 +3741,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -3786,7 +3786,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -3831,7 +3831,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -3876,7 +3876,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -3921,7 +3921,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -3966,7 +3966,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -4011,7 +4011,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -4056,7 +4056,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -4101,7 +4101,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -4146,7 +4146,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -4191,7 +4191,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -4236,7 +4236,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -4281,7 +4281,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -4326,7 +4326,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -4371,7 +4371,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -4416,7 +4416,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -4461,7 +4461,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -4506,7 +4506,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -4551,7 +4551,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -4596,7 +4596,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -4641,7 +4641,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -4686,7 +4686,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -4731,7 +4731,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -4776,7 +4776,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -4821,7 +4821,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -4866,7 +4866,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -4911,7 +4911,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -4956,7 +4956,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -5001,7 +5001,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -5046,7 +5046,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -5091,7 +5091,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -5136,7 +5136,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -5181,7 +5181,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -5226,7 +5226,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -5271,7 +5271,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5318,7 +5318,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5365,7 +5365,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5412,7 +5412,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5459,7 +5459,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5506,7 +5506,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5553,7 +5553,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5600,7 +5600,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5647,7 +5647,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5694,7 +5694,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5741,7 +5741,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5788,7 +5788,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5835,7 +5835,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5882,7 +5882,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5929,7 +5929,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -5976,7 +5976,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -6023,7 +6023,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -6070,7 +6070,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -6117,7 +6117,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6164,7 +6164,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6211,7 +6211,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6258,7 +6258,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6305,7 +6305,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6352,7 +6352,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6399,7 +6399,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6446,7 +6446,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6493,7 +6493,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6540,7 +6540,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6587,7 +6587,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6634,7 +6634,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6681,7 +6681,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6728,7 +6728,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6775,7 +6775,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6822,7 +6822,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6869,7 +6869,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6916,7 +6916,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -6963,7 +6963,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7010,7 +7010,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7057,7 +7057,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7104,7 +7104,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7151,7 +7151,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7198,7 +7198,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7245,7 +7245,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7292,7 +7292,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7339,7 +7339,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7386,7 +7386,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7433,7 +7433,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7480,7 +7480,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7527,7 +7527,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7574,7 +7574,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7621,7 +7621,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7668,7 +7668,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7715,7 +7715,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7762,7 +7762,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -7809,7 +7809,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -7856,7 +7856,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -7903,7 +7903,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -7950,7 +7950,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -7997,7 +7997,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8044,7 +8044,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8091,7 +8091,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8138,7 +8138,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8185,7 +8185,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8232,7 +8232,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8279,7 +8279,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8326,7 +8326,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8373,7 +8373,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8420,7 +8420,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8467,7 +8467,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8514,7 +8514,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8561,7 +8561,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8608,7 +8608,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -8655,7 +8655,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -8702,7 +8702,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -8749,7 +8749,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -8796,7 +8796,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -8843,7 +8843,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -8890,7 +8890,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -8937,7 +8937,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -8984,7 +8984,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9031,7 +9031,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9078,7 +9078,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9125,7 +9125,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9172,7 +9172,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9219,7 +9219,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9266,7 +9266,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9313,7 +9313,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9360,7 +9360,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9407,7 +9407,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9454,7 +9454,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -9501,7 +9501,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9548,7 +9548,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9595,7 +9595,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9642,7 +9642,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9689,7 +9689,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9736,7 +9736,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9783,7 +9783,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9830,7 +9830,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9877,7 +9877,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9924,7 +9924,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -9971,7 +9971,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10018,7 +10018,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10065,7 +10065,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10112,7 +10112,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10159,7 +10159,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10206,7 +10206,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10253,7 +10253,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10300,7 +10300,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -10347,7 +10347,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10394,7 +10394,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10441,7 +10441,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10488,7 +10488,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10535,7 +10535,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10582,7 +10582,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10629,7 +10629,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10676,7 +10676,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10723,7 +10723,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10770,7 +10770,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10817,7 +10817,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10864,7 +10864,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10911,7 +10911,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -10958,7 +10958,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -11005,7 +11005,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -11052,7 +11052,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -11099,7 +11099,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -11146,7 +11146,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -11193,7 +11193,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11240,7 +11240,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11287,7 +11287,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11334,7 +11334,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11381,7 +11381,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11428,7 +11428,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11475,7 +11475,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11522,7 +11522,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11569,7 +11569,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11616,7 +11616,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11663,7 +11663,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11710,7 +11710,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11757,7 +11757,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11804,7 +11804,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11851,7 +11851,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11898,7 +11898,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11945,7 +11945,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -11992,7 +11992,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -12039,7 +12039,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12086,7 +12086,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12133,7 +12133,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12180,7 +12180,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12227,7 +12227,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12274,7 +12274,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12321,7 +12321,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12368,7 +12368,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12415,7 +12415,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12462,7 +12462,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12509,7 +12509,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12556,7 +12556,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12603,7 +12603,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12650,7 +12650,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12697,7 +12697,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12744,7 +12744,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12791,7 +12791,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12838,7 +12838,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -12885,7 +12885,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -12932,7 +12932,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -12979,7 +12979,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13026,7 +13026,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13073,7 +13073,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13120,7 +13120,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13167,7 +13167,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13214,7 +13214,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13261,7 +13261,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13308,7 +13308,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13355,7 +13355,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13402,7 +13402,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13449,7 +13449,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13496,7 +13496,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13543,7 +13543,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13590,7 +13590,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13637,7 +13637,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13684,7 +13684,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -13731,7 +13731,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -13778,7 +13778,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -13825,7 +13825,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -13872,7 +13872,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -13919,7 +13919,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -13966,7 +13966,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14013,7 +14013,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14060,7 +14060,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14107,7 +14107,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14154,7 +14154,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14201,7 +14201,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14248,7 +14248,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14295,7 +14295,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14342,7 +14342,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14389,7 +14389,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14436,7 +14436,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14483,7 +14483,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14530,7 +14530,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -14577,7 +14577,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14624,7 +14624,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14671,7 +14671,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14718,7 +14718,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14765,7 +14765,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14812,7 +14812,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14859,7 +14859,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14906,7 +14906,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -14953,7 +14953,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15000,7 +15000,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15047,7 +15047,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15094,7 +15094,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15141,7 +15141,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15188,7 +15188,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15235,7 +15235,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15282,7 +15282,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15329,7 +15329,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15376,7 +15376,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -15423,7 +15423,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15470,7 +15470,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15517,7 +15517,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15564,7 +15564,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15611,7 +15611,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15658,7 +15658,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15705,7 +15705,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15752,7 +15752,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15799,7 +15799,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15846,7 +15846,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15893,7 +15893,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15940,7 +15940,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -15987,7 +15987,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -16034,7 +16034,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -16081,7 +16081,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -16128,7 +16128,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -16175,7 +16175,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -16222,7 +16222,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -16269,7 +16269,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16316,7 +16316,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16363,7 +16363,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16410,7 +16410,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16457,7 +16457,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16504,7 +16504,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16551,7 +16551,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16598,7 +16598,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16645,7 +16645,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16692,7 +16692,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16739,7 +16739,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16786,7 +16786,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16833,7 +16833,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16880,7 +16880,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16927,7 +16927,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -16974,7 +16974,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -17021,7 +17021,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -17068,7 +17068,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -17115,7 +17115,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17162,7 +17162,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17209,7 +17209,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17256,7 +17256,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17303,7 +17303,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17350,7 +17350,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17397,7 +17397,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17444,7 +17444,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17491,7 +17491,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17538,7 +17538,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17585,7 +17585,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17632,7 +17632,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17679,7 +17679,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17726,7 +17726,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17773,7 +17773,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17820,7 +17820,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17867,7 +17867,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17914,7 +17914,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -17961,7 +17961,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18008,7 +18008,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18055,7 +18055,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18102,7 +18102,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18149,7 +18149,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18196,7 +18196,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18243,7 +18243,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18290,7 +18290,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18337,7 +18337,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18384,7 +18384,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18431,7 +18431,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18478,7 +18478,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18525,7 +18525,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18572,7 +18572,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18619,7 +18619,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18666,7 +18666,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18713,7 +18713,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18760,7 +18760,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -18807,7 +18807,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -18852,7 +18852,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -18897,7 +18897,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -18942,7 +18942,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -18987,7 +18987,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -19032,7 +19032,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -19077,7 +19077,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -19122,7 +19122,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -19167,7 +19167,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -19212,7 +19212,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -19257,7 +19257,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19302,7 +19302,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19347,7 +19347,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19392,7 +19392,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19437,7 +19437,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19482,7 +19482,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19527,7 +19527,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19572,7 +19572,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19617,7 +19617,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19662,7 +19662,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -19707,7 +19707,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -19752,7 +19752,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -19797,7 +19797,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -19842,7 +19842,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -19887,7 +19887,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -19932,7 +19932,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -19977,7 +19977,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -20022,7 +20022,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -20067,7 +20067,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -20112,7 +20112,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -20157,7 +20157,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20202,7 +20202,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20247,7 +20247,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20292,7 +20292,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20337,7 +20337,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20382,7 +20382,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20427,7 +20427,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20472,7 +20472,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20517,7 +20517,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20562,7 +20562,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -20607,7 +20607,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20652,7 +20652,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20697,7 +20697,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20742,7 +20742,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20787,7 +20787,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20832,7 +20832,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20877,7 +20877,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20922,7 +20922,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -20967,7 +20967,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -21012,7 +21012,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -21057,7 +21057,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21102,7 +21102,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21147,7 +21147,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21192,7 +21192,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21237,7 +21237,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21282,7 +21282,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21327,7 +21327,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21372,7 +21372,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21417,7 +21417,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21462,7 +21462,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_mrl",
   "args": [
    "--converge",
@@ -21507,7 +21507,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21552,7 +21552,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21597,7 +21597,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21642,7 +21642,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21687,7 +21687,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21732,7 +21732,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21777,7 +21777,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21822,7 +21822,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21867,7 +21867,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21912,7 +21912,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -21957,7 +21957,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22002,7 +22002,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22047,7 +22047,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22092,7 +22092,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22137,7 +22137,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22182,7 +22182,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22227,7 +22227,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22272,7 +22272,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22317,7 +22317,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22362,7 +22362,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_clf",
   "args": [
    "--converge",
@@ -22407,7 +22407,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22455,7 +22455,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22503,7 +22503,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22551,7 +22551,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22599,7 +22599,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22647,7 +22647,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22695,7 +22695,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22743,7 +22743,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22791,7 +22791,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22839,7 +22839,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22887,7 +22887,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22935,7 +22935,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -22983,7 +22983,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23031,7 +23031,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23079,7 +23079,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23127,7 +23127,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23175,7 +23175,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23223,7 +23223,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23271,7 +23271,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23319,7 +23319,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23367,7 +23367,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23415,7 +23415,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23463,7 +23463,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23511,7 +23511,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -23559,7 +23559,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23607,7 +23607,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23655,7 +23655,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23703,7 +23703,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23751,7 +23751,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23799,7 +23799,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23847,7 +23847,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23895,7 +23895,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23943,7 +23943,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -23991,7 +23991,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24039,7 +24039,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24087,7 +24087,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24135,7 +24135,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24183,7 +24183,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24231,7 +24231,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24279,7 +24279,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24327,7 +24327,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24375,7 +24375,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24423,7 +24423,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24471,7 +24471,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24519,7 +24519,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24567,7 +24567,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24615,7 +24615,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24663,7 +24663,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -24711,7 +24711,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24759,7 +24759,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24807,7 +24807,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24855,7 +24855,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24903,7 +24903,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24951,7 +24951,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -24999,7 +24999,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25047,7 +25047,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25095,7 +25095,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25143,7 +25143,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25191,7 +25191,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25239,7 +25239,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25287,7 +25287,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25335,7 +25335,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25383,7 +25383,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25431,7 +25431,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25479,7 +25479,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25527,7 +25527,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25575,7 +25575,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25623,7 +25623,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25671,7 +25671,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25719,7 +25719,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25767,7 +25767,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25815,7 +25815,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -25863,7 +25863,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25911,7 +25911,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -25959,7 +25959,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26007,7 +26007,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26055,7 +26055,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26103,7 +26103,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26151,7 +26151,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26199,7 +26199,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26247,7 +26247,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26295,7 +26295,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26343,7 +26343,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26391,7 +26391,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -26439,7 +26439,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26487,7 +26487,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26535,7 +26535,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26583,7 +26583,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26631,7 +26631,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26679,7 +26679,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26727,7 +26727,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26775,7 +26775,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26823,7 +26823,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26871,7 +26871,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26919,7 +26919,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -26967,7 +26967,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27015,7 +27015,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27061,7 +27061,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27107,7 +27107,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27153,7 +27153,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27199,7 +27199,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27245,7 +27245,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27291,7 +27291,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27337,7 +27337,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27383,7 +27383,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27429,7 +27429,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27475,7 +27475,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27521,7 +27521,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27567,7 +27567,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27613,7 +27613,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27659,7 +27659,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27705,7 +27705,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27751,7 +27751,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27797,7 +27797,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27843,7 +27843,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27889,7 +27889,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -27935,7 +27935,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -27981,7 +27981,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -28027,7 +28027,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -28073,7 +28073,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -28119,7 +28119,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28165,7 +28165,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28211,7 +28211,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28257,7 +28257,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28303,7 +28303,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -28349,7 +28349,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -28395,7 +28395,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -28441,7 +28441,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1700,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -28487,7 +28487,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28534,7 +28534,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28581,7 +28581,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28628,7 +28628,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28675,7 +28675,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28722,7 +28722,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28769,7 +28769,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28816,7 +28816,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28863,7 +28863,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28910,7 +28910,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -28957,7 +28957,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29004,7 +29004,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29051,7 +29051,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29098,7 +29098,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29145,7 +29145,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29192,7 +29192,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29239,7 +29239,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29286,7 +29286,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -29333,7 +29333,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29380,7 +29380,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29427,7 +29427,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29474,7 +29474,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29521,7 +29521,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29568,7 +29568,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29615,7 +29615,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29662,7 +29662,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29709,7 +29709,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29756,7 +29756,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29803,7 +29803,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29850,7 +29850,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29897,7 +29897,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29944,7 +29944,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -29991,7 +29991,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -30038,7 +30038,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -30085,7 +30085,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -30132,7 +30132,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 1200,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -30179,7 +30179,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30226,7 +30226,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30273,7 +30273,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30320,7 +30320,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30367,7 +30367,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30414,7 +30414,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30461,7 +30461,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30508,7 +30508,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30555,7 +30555,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30602,7 +30602,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30649,7 +30649,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30696,7 +30696,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30743,7 +30743,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30790,7 +30790,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30837,7 +30837,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30884,7 +30884,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30931,7 +30931,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -30978,7 +30978,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -31025,7 +31025,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31072,7 +31072,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31119,7 +31119,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31166,7 +31166,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31213,7 +31213,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31260,7 +31260,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31307,7 +31307,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31354,7 +31354,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31401,7 +31401,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31448,7 +31448,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31495,7 +31495,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31542,7 +31542,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31589,7 +31589,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31636,7 +31636,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31683,7 +31683,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31730,7 +31730,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31777,7 +31777,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31824,7 +31824,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 12000,
+  "gate_mb": 6000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -31871,7 +31871,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -31916,7 +31916,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -31961,7 +31961,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32006,7 +32006,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32051,7 +32051,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32096,7 +32096,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32141,7 +32141,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32186,7 +32186,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32231,7 +32231,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32276,7 +32276,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32321,7 +32321,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32366,7 +32366,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 3800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32411,7 +32411,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32458,7 +32458,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32505,7 +32505,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32552,7 +32552,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32599,7 +32599,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32646,7 +32646,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -32693,7 +32693,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32740,7 +32740,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32787,7 +32787,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32834,7 +32834,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32881,7 +32881,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32928,7 +32928,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2000,
+  "gate_mb": 2100,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -32975,7 +32975,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33020,7 +33020,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33065,7 +33065,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33110,7 +33110,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33155,7 +33155,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33200,7 +33200,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33245,7 +33245,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33290,7 +33290,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33335,7 +33335,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33380,7 +33380,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33425,7 +33425,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33470,7 +33470,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 20000,
+  "gate_mb": 15000,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33515,7 +33515,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33562,7 +33562,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33609,7 +33609,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33656,7 +33656,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33703,7 +33703,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33750,7 +33750,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -33797,7 +33797,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33844,7 +33844,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33891,7 +33891,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33938,7 +33938,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -33985,7 +33985,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34032,7 +34032,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34079,7 +34079,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34124,7 +34124,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34169,7 +34169,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34214,7 +34214,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34259,7 +34259,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34304,7 +34304,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34349,7 +34349,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34394,7 +34394,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34439,7 +34439,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34484,7 +34484,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34529,7 +34529,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34574,7 +34574,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 2600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34619,7 +34619,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34666,7 +34666,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34713,7 +34713,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34760,7 +34760,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34807,7 +34807,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34854,7 +34854,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -34901,7 +34901,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34948,7 +34948,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -34995,7 +34995,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35042,7 +35042,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35089,7 +35089,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35136,7 +35136,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 3000,
+  "gate_mb": 1600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35453,7 +35453,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35498,7 +35498,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35543,7 +35543,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35588,7 +35588,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35633,7 +35633,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35678,7 +35678,7 @@
   "alpha": null,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 11000,
+  "gate_mb": 6400,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -35723,7 +35723,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -35770,7 +35770,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -35817,7 +35817,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -35864,7 +35864,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -35911,7 +35911,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -35958,7 +35958,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36005,7 +36005,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36052,7 +36052,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36099,7 +36099,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36146,7 +36146,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36193,7 +36193,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36240,7 +36240,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36287,7 +36287,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36334,7 +36334,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36381,7 +36381,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36428,7 +36428,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36475,7 +36475,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36522,7 +36522,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36569,7 +36569,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36616,7 +36616,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36663,7 +36663,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36710,7 +36710,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36757,7 +36757,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36804,7 +36804,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 6000,
+  "gate_mb": 5600,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -36851,7 +36851,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36898,7 +36898,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36945,7 +36945,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -36992,7 +36992,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -37039,7 +37039,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -37086,7 +37086,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_base",
   "args": [
    "--converge",
@@ -37133,7 +37133,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -37180,7 +37180,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -37227,7 +37227,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -37274,7 +37274,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -37321,7 +37321,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",
@@ -37368,7 +37368,7 @@
   "alpha": 4,
   "batch_size": 8,
   "epochs": 10,
-  "gate_mb": 2600,
+  "gate_mb": 2800,
   "module": "rnafteval.finetune_ssp",
   "args": [
    "--converge",

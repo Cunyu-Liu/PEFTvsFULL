@@ -73,27 +73,25 @@ CALIBRATED_GATES_MB = {
     "medium_mega_RNA-FM_ERNIE": 12000,
     "large_300M_650M": 20000,
 }
-# Per-(model, strategy, task) overrides from measured peaks (amendment
-# 2026-12-10 GPU-fill concurrency). RNA-Sc-300M Full non-SSP peak ~5783 MiB,
-# LoRA ~2543 MiB, Full SSP estimated ~7.7 GB; gates stay above peak and the
-# 2048 MiB admission margin guarantees headroom. RiNALMo-650M keeps 20000.
-GATE_OVERRIDES_MB = {
-    ("RNA-Sc-300M", "full", "secondary-structure"): 11000,
-    ("RNA-Sc-300M", "full", "modification"): 6400,
-    ("RNA-Sc-300M", "full", "mrl"): 6400,
-    ("RNA-Sc-300M", "full", "crispr-off-target"): 6400,
-    ("RNA-Sc-300M", "lora", "secondary-structure"): 2600,
-    ("RNA-Sc-300M", "lora", "modification"): 2600,
-    ("RNA-Sc-300M", "lora", "mrl"): 2600,
-    ("RNA-Sc-300M", "lora", "crispr-off-target"): 2600,
-}
-# Model+strategy fallback overrides (RiNALMo-mega LoRA measured peak 1218 MiB;
-# mega Full estimated ~3.2 GB from 100M scaling; 650M LoRA estimated ~3-4 GB).
-# RiNALMo-650M Full keeps group gate 20000 (heavy, ~13.8 GB peak, exclusive).
+# Per-(model, strategy, task) overrides (empty: uniform model+strategy gates
+# below cover all tasks; RNA-Sc-300M Full SSP measured peak 5838 MiB, same as
+# non-SSP, so no separate SSP gate needed).
+GATE_OVERRIDES_MB = {}
+# Model+strategy gates ~= measured max peak x 1.1 (amendment 2026-12-10
+# GPU-fill). The 2048 MiB admission margin guarantees headroom because
+# gate >= peak. Measured peaks: 30M Full 1547, 100M Full 2359 / LoRA 1401,
+# 300M Full 5838 / LoRA 2543, mega LoRA 1916, 650M LoRA 5062, RNA-FM LoRA 1044.
+# mega Full / 650M Full / micro / ERNIE estimated from scaling; 650M Full
+# stays heavy (15000 >= HEAVY_GATE_MB, ~13.8 GB peak, exclusive).
 GATE_MODEL_STRATEGY_MB = {
-    ("RiNALMo-mega", "full"): 6000,
-    ("RiNALMo-mega", "lora"): 2000,
-    ("RiNALMo-650M", "lora"): 6000,
+    ("RNA-Sc-30M", "full"): 1700, ("RNA-Sc-30M", "lora"): 1200,
+    ("RNA-Sc-100M", "full"): 2600, ("RNA-Sc-100M", "lora"): 1600,
+    ("RNA-Sc-300M", "full"): 6400, ("RNA-Sc-300M", "lora"): 2800,
+    ("RiNALMo-micro", "full"): 2000, ("RiNALMo-micro", "lora"): 1200,
+    ("RiNALMo-mega", "full"): 3800, ("RiNALMo-mega", "lora"): 2100,
+    ("RiNALMo-650M", "full"): 15000, ("RiNALMo-650M", "lora"): 5600,
+    ("RNA-FM", "full"): 12000, ("RNA-FM", "lora"): 1200,
+    ("ERNIE-RNA", "full"): 12000, ("ERNIE-RNA", "lora"): 6000,
 }
 PROTOCOL_ARGS = ["--converge", "--convergence-mode", "bestval",
                  "--patience", "3", "--min-delta", "0.02", "--device", "0"]
