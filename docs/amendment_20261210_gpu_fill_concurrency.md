@@ -56,4 +56,11 @@
   → 300M Full SSP 估计峰值 ≈ 5783×1.33 ≈ 7.7 GB。
 - 修复：Full SSP 300M gate 20000→**11000**（<12000 → small 可共享，>估计峰值 7.7 GB + 2048 margin），
   主机 6 格、辅机 13 格。按 (priority,gate,run_id) 排序 LoRA(2600) 先于 Full(11000)，LoRA 排空后 Full SSP 即并发准入，
-  不再饥饿。首格跑完实测峰值若 >11000 则暂停重评（三振隔离保留）。
+  不再饥饿。首格跑完实测峰值若 >11000 则暂停重评（三振隔离保留）。## 补充（2026-12-10T06:00Z）：canonical 同步管线修复
+
+- 现象：canonical 卡在 192（S1 已 200+ done），主机 canonical watcher 崩溃于 `FileNotFoundError`
+  （bridge 包 manifest 引用的 result.json/plateau.json 缺失，sha256_file 未容错→整个 watcher 崩溃），主机 sync 亦停。
+- 修复：部署本地稳健版 `sync/rra_sync.py` + `sync/rra_primary_watch.py`（selftest 含 incomplete_package_ignored /
+  corrupt_package_rejected_canonical_intact / missing_required_file_skipped 全 PASS）到双机；verify_package 对缺失文件
+  记 errors 拒绝该包并继续，import_package 包 try/except，单坏包不再崩溃整个 watcher。重启双机 sync + 主机 watcher。
+- 效果：watcher 存活，canonical 192→263 持续累积（S0 120 全、S1 131 同步中），坏包由辅机 sync 重推修复。
