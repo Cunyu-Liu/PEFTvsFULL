@@ -128,11 +128,16 @@ def verify_package(bridge, rid, manifest, rid_prefix=base.RID_PREFIX):
         if not path.is_file():
             errors.append(f'missing bridge file: {name}')
             continue
-        if path.stat().st_size != meta.get('bytes'):
-            errors.append(f'size mismatch: {name}')
+        try:
+            if path.stat().st_size != meta.get('bytes'):
+                errors.append(f'size mismatch: {name}')
+                continue
+            if base.sha256_file(path) != meta.get('sha256'):
+                errors.append(f'sha256 mismatch: {name}')
+        except OSError:
+            # /teams fuse lag: file vanished between is_file and stat/read (TOCTOU)
+            errors.append(f'file unreadable/vanished: {name}')
             continue
-        if base.sha256_file(path) != meta.get('sha256'):
-            errors.append(f'sha256 mismatch: {name}')
     slice_meta = manifest.get('ledger_slice') or {}
     if slice_meta.get('present'):
         slice_path = bridge / 'ledger' / f'{rid}.jsonl'
@@ -366,7 +371,11 @@ def watch_pass(bridge=base.DEFAULT_BRIDGE, canonical=DEFAULT_CANONICAL,
         except (OSError, ValueError):
             report['rejected'].append({'rid': rid, 'reason': 'unreadable manifest'})
             continue
-        errors, job, _result = verify_package(bridge, rid, manifest, rid_prefix)
+        try:
+            errors, job, _result = verify_package(bridge, rid, manifest, rid_prefix)
+        except OSError as exc:
+            report['rejected'].append({'rid': rid, 'reason': f'verify OSError (fuse lag): {exc}'})
+            continue
         if errors:
             report['rejected'].append({'rid': rid, 'reason': '; '.join(errors)})
             continue
