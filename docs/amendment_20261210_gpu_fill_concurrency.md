@@ -75,3 +75,9 @@
 
 - 现象：S1 canonical 唯一进度停滞 198/288 约 3h。诊断：S1 与 S2 同 priority=2，按 (priority,gate,run_id) 排序时 S1 高 gate 格（650M LoRA 5600）排在 S2 小 gate 全量参考格之后，被 S2（80 格慢速全量）持续占满 GPU 而饿死。
 - 修复：S1 priority 2→1（先于 S2），双机队列各 146/142 格更新。S1 核心结果先闭合，S2 参考随后。worker 每轮重载队列即生效。
+
+## 补充（2026-12-11）：S2 改为依赖 S1，解除 S1 显存 reservation 饿死
+
+- 现象：S1 canonical 停滞 198/288 约 5.5h，18 worker + priority 1 仍 0 S1 运行。诊断：worker waiting=insufficient_free_memory——12+ 个 S2 全量格（n=20000）的 gate reservation 之和（~31GB）超过空闲，sum-of-gates 准入把 S1 挡死（实际 GPU 仅用 18GB，reservation 过保守）。priority 排序无法抢占已运行 S2 的 reservation。
+- 修复：S2 depends_on 由 ["S0"] 改为 ["S1"]（双机 39/41 格），停止新 S2 准入直到 S1 闭合；在跑 S2 格自然结束后 reservation 释放，S1（priority 1）即准入。S1 核心前沿先闭合，S2 参考随后。这是调度顺序调整，不改科学协议/估计目标（S2 参考仍同口径）。
+- 辅机 wc worker 扩至 18（GPU 有余量），S1 与收尾 S2 并行。
