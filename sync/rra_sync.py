@@ -111,7 +111,7 @@ def sha256_bytes(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def atomic_write_bytes(path, data, verify=True, retries=6):
+def atomic_write_bytes(path, data, verify=True, retries=12):
     """tmp + os.replace, then readback SHA verify with retries: the fuse /teams
     mount can lag read-after-write, so a lagging readback is retried, not fatal.
     Used for every bridge payload file so the manifest is never published ahead
@@ -130,7 +130,7 @@ def atomic_write_bytes(path, data, verify=True, retries=6):
                 return
         except OSError:
             pass
-        time.sleep(0.1 * (attempt + 1))
+        time.sleep(0.3 * (attempt + 1))
     raise RuntimeError(f'atomic_write_bytes readback mismatch after retries: {path}')
 
 
