@@ -44,7 +44,11 @@
 - 主机 3 worker 并发，GPU used 由约 6 GB 升至约 17.6 GB（2 格并发 + 外部），随细胞完成继续填充。
 - 辅机 proof_drain 期间短暂让位 proof（GPU 预测亦用 GPU），drain 完成后自动恢复训练。
 
-## 补充（2026-12-09T20:40Z）：Full SSP 300M heavy 饥饿修复
+## 补充（2026-12-10T04:00Z）：综合峰值 gate 映射 + proof_drain 放宽（用户「显存占满」）
+
+- 全模型实测峰值（max）：30M Full 1547、100M Full 2359/LoRA 1401、300M Full 5838（**SSP 亦 5838，与非 SSP 同**）/LoRA 2543、mega LoRA 1916、650M LoRA 5062、RNA-FM LoRA 1044。
+- gate 统一设为 ≈峰值×1.1（margin 2048 保证余量）：30M 1700/1200、100M 2600/1600、300M 6400/2800、micro 2000/1200、mega 3800/2100、650M Full 15000(heavy)/LoRA 5600、RNA-FM 12000/1200、ERNIE 12000/6000。300M Full SSP 不再单独 heavy（6400 small），彻底消除 Full SSP 饥饿。双机队列各 784 格更新，生成器同步部署双机保持持久。主机增派 worker 7-9（共 9）。
+- **proof_drain 放宽（辅机 A2 常量校准）**：原 PROOF_DRAIN_ENTER=8/EXIT=2 导致 S1 细胞快速完成→backlog≥8 频繁触发 drain→训练整体暂停→GPU 空闲（实测跌到 5.5GB）。改为 ENTER=40/EXIT=8：训练持续填充显存，proof 经 admission 的 proof_gate 与小模型训练共享显存逐步补证（proof 单格约 1-2min，远快于训练单格 10-60min，backlog 不会失控）。selftest 77 PASS，备份 `rra_scheduler.py.bak_pre_drainfill_20261210`，wc supervisor 重启加载新常量（训练细胞独立会话存活）。
 
 - 现象：S0 卡在 110/120，4 个未完成 key 全为 300M Full SSP。原 Full SSP gate=20000 ≥ HEAVY_GATE_MB → heavy 独占，
   而 LoRA SSP（gate 2600 small）持续并发占满 → heavy_slot_busy → Full SSP 永远无法准入（工作保守调度下的 heavy 饥饿）。
