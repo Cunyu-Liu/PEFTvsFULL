@@ -87,6 +87,14 @@ GATE_OVERRIDES_MB = {
     ("RNA-Sc-300M", "lora", "mrl"): 2600,
     ("RNA-Sc-300M", "lora", "crispr-off-target"): 2600,
 }
+# Model+strategy fallback overrides (RiNALMo-mega LoRA measured peak 1218 MiB;
+# mega Full estimated ~3.2 GB from 100M scaling; 650M LoRA estimated ~3-4 GB).
+# RiNALMo-650M Full keeps group gate 20000 (heavy, ~13.8 GB peak, exclusive).
+GATE_MODEL_STRATEGY_MB = {
+    ("RiNALMo-mega", "full"): 6000,
+    ("RiNALMo-mega", "lora"): 2000,
+    ("RiNALMo-650M", "lora"): 6000,
+}
 PROTOCOL_ARGS = ["--converge", "--convergence-mode", "bestval",
                  "--patience", "3", "--min-delta", "0.02", "--device", "0"]
 BATCH_SIZE = 8
@@ -204,6 +212,9 @@ def gate_for(model: str, prereg: dict, strategy: str = None, task: str = None) -
     override = GATE_OVERRIDES_MB.get((model, strategy, task))
     if override is not None:
         return int(override)
+    ms = GATE_MODEL_STRATEGY_MB.get((model, strategy))
+    if ms is not None:
+        return int(ms)
     for group, members in GATE_GROUPS.items():
         if model in members:
             return int(CALIBRATED_GATES_MB[group])
