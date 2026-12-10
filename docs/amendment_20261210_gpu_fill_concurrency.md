@@ -64,3 +64,9 @@
   corrupt_package_rejected_canonical_intact / missing_required_file_skipped 全 PASS）到双机；verify_package 对缺失文件
   记 errors 拒绝该包并继续，import_package 包 try/except，单坏包不再崩溃整个 watcher。重启双机 sync + 主机 watcher。
 - 效果：watcher 存活，canonical 192→263 持续累积（S0 120 全、S1 131 同步中），坏包由辅机 sync 重推修复。
+## 补充（2026-12-10T12:20Z）：S1–S6 奇偶分区消除双机重复训练
+
+- 问题：双机均跑全 808 队列，S1 产生大量重复格（ledger 主 127+辅 190=317，canonical 唯一仅 189，约 40% 算力浪费），唯一进度被拖慢（~8/h）。
+- 修复：按 run_id SHA256 奇偶分区 S1–S6（S0 已闭合保留全量）。主机 parity 0、辅机 parity 1，两机队列不相交。脚本 `scripts/partition_s1_parity_20261210.py`（备份 `*.bak_pre_parity_partition`）。
+- 辅机已应用（parity 1，保留 458/808：S1 142/S2 41/S3 58/S4 34/S5 52/S6 11）。主机 parity 0 因 SSH 限流暂未应用（下次监控限流恢复后执行）；当前 parity 0 格仅主机跑（辅机已跳过），parity 1 仍双机重叠，分区完成后彻底不相交。
+- 阶段依赖说明：分区后各节点 stage dep 按本节点队列判定；下游 S3/S5/S6 格为独立细胞，canonical 仍按 RID 去重保全量正确性。
