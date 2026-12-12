@@ -87,3 +87,9 @@
 - S6 受控计时格（650M/300M，heavy exclusive）长期 0 闭合：诊断发现 12-11 一格 S6 因 GPU 被 S2/外部占满（free 8MiB）CUDA OOM（RC=1，资源冷却非科学失败）；且 S6 原 priority=5 最低，heavy 独占需 active==0，被持续运行的 S2 小格挡死（heavy 饥饿）。
 - 修复：S6 priority 5→1（双机 13/11 格），GPU 空闲窗口时 S6 优先准入。S6 受控计时按预注册必须低争用独占，与「显存占满」在非 S6 阶段适用、S6 窗口有意低争用不冲突。
 - S6 需待 S2 排空/外部安静获得独占窗口；priority 1 确保窗口出现时 S6 先跑。
+
+## 补充（2026-12-13）：S2 全量参考格超时修复
+
+- 现象：S2 长期停滞 40/80，诊断发现 S2 全量格（n=20000、30 epochs、约 10h）用默认 21600s（6h）超时，epoch 6 即 RC=124 被杀、反复重试（timeout_resource_cooldown 多次）。与早前 SSP S0 超时同类。
+- 修复：cell_timeout_seconds 增 `n_train>=8000 → 86400`（全量参考格，不限 SSP）。主机 selftest 76 PASS、辅机 77 PASS，双机部署+重启 worker（主机 8、辅机 18）。备份 rra_scheduler.py.bak_pre_s2timeout_20261213。
+- 在跑 S2 格（旧 21600 wrapper）超时后由新 worker 以 86400 重新认领；新认领直接 86400。

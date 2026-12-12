@@ -765,7 +765,9 @@ def cell_timeout_seconds(job):
     # SSP pairalign cost is dominated by the fixed val/test candidate-pair
     # universe, not n_train: measured RNA-Sc-100M full ~1300-1400 s/epoch at
     # n_train=1000, and low-LR cells converge at 17+ epochs (>21600 s).
-    if job['module'] == 'rnafteval.finetune_ssp':
+    # Full-data reference cells (S2, n_train>=8000, ~30 epochs) also exceed
+    # 21600 s (~10 h): grant them the same 86400 s guard (amendment 2026-12-13).
+    if job['module'] == 'rnafteval.finetune_ssp' or int(job.get('n_train', 0)) >= 8000:
         return SLOW_SSP_TIMEOUT_SECONDS
     return CELL_TIMEOUT_SECONDS
 
@@ -1477,8 +1479,11 @@ def selftest():
                                    n_train=20000)) == SLOW_SSP_TIMEOUT_SECONDS
     assert cell_timeout_seconds(mk(task='secondary-structure', module='rnafteval.finetune_ssp',
                                    n_train=1000)) == SLOW_SSP_TIMEOUT_SECONDS
+    assert cell_timeout_seconds(mk(task='modification', module='rnafteval.finetune_base',
+                                   n_train=20000)) == SLOW_SSP_TIMEOUT_SECONDS
     assert cell_timeout_seconds(mk()) == CELL_TIMEOUT_SECONDS
     checks.append('slow_ssp_timeout_extension')
+    checks.append('full_data_reference_timeout_extension')
     src_defaults = Path(__file__).read_text()
     expected_env = {
         'PYTHONPATH': '/home/cunyuliu/rna-resource-adaptation/code:/root/rnaft/pypath:/home/cunyuliu/rna-sc',
