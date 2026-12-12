@@ -81,3 +81,9 @@
 - 现象：S1 canonical 停滞 198/288 约 5.5h，18 worker + priority 1 仍 0 S1 运行。诊断：worker waiting=insufficient_free_memory——12+ 个 S2 全量格（n=20000）的 gate reservation 之和（~31GB）超过空闲，sum-of-gates 准入把 S1 挡死（实际 GPU 仅用 18GB，reservation 过保守）。priority 排序无法抢占已运行 S2 的 reservation。
 - 修复：S2 depends_on 由 ["S0"] 改为 ["S1"]（双机 39/41 格），停止新 S2 准入直到 S1 闭合；在跑 S2 格自然结束后 reservation 释放，S1（priority 1）即准入。S1 核心前沿先闭合，S2 参考随后。这是调度顺序调整，不改科学协议/估计目标（S2 参考仍同口径）。
 - 辅机 wc worker 扩至 18（GPU 有余量），S1 与收尾 S2 并行。
+
+## 补充（2026-12-12）：S6 受控计时优先级提升 + OOM 记录
+
+- S6 受控计时格（650M/300M，heavy exclusive）长期 0 闭合：诊断发现 12-11 一格 S6 因 GPU 被 S2/外部占满（free 8MiB）CUDA OOM（RC=1，资源冷却非科学失败）；且 S6 原 priority=5 最低，heavy 独占需 active==0，被持续运行的 S2 小格挡死（heavy 饥饿）。
+- 修复：S6 priority 5→1（双机 13/11 格），GPU 空闲窗口时 S6 优先准入。S6 受控计时按预注册必须低争用独占，与「显存占满」在非 S6 阶段适用、S6 窗口有意低争用不冲突。
+- S6 需待 S2 排空/外部安静获得独占窗口；priority 1 确保窗口出现时 S6 先跑。
