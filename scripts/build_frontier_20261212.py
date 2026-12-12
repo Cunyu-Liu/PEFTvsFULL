@@ -93,6 +93,18 @@ def crossing_n(curve, target):
     return None
 
 
+def crossing_n_envelope(curve, target):
+    """Sensitivity: monotone cumulative-max envelope (handles non-monotonic
+    label curves from early-stop/seed variance), then first-reach interp."""
+    ns = sorted(curve)
+    env = {}
+    run = -1e9
+    for n in ns:
+        run = max(run, curve[n])
+        env[n] = run
+    return crossing_n(env, target)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows, idx = load_curves()
@@ -115,26 +127,28 @@ def main():
                     if target is None:
                         events.append(dict(comparison=cid, task=task, split=split, seed=seed,
                                            candidate=cand, reference=refm, status="PENDING_REFERENCE",
-                                           crossing_n="", actual_n_ratio="", reached="", low_signal=""))
+                                           crossing_n="", actual_n_ratio="", envelope_ratio="", reached="", low_signal=""))
                         continue
                     if not curve:
                         events.append(dict(comparison=cid, task=task, split=split, seed=seed,
                                            candidate=cand, reference=refm, status="PENDING_CANDIDATE",
-                                           crossing_n="", actual_n_ratio="", reached="", low_signal=""))
+                                           crossing_n="", actual_n_ratio="", envelope_ratio="", reached="", low_signal=""))
                         continue
                     cn = crossing_n(curve, target)
                     low_sig = "1" if target <= TASK_FLOORS.get(task, 0.0) else "0"
                     if cn is None:
                         events.append(dict(comparison=cid, task=task, split=split, seed=seed,
                                            candidate=cand, reference=refm, status="RIGHT_CENSORED",
-                                           crossing_n="", actual_n_ratio="", reached="0", low_signal=low_sig))
+                                           crossing_n="", actual_n_ratio="", envelope_ratio="", reached="0", low_signal=low_sig))
                     else:
+                        cn_env = crossing_n_envelope(curve, target)
                         events.append(dict(comparison=cid, task=task, split=split, seed=seed,
                                            candidate=cand, reference=refm, status="REACHED",
                                            crossing_n=round(cn, 1), actual_n_ratio=round(cn / FULL_N, 4),
+                                           envelope_ratio=round(cn_env / FULL_N, 4) if cn_env else "",
                                            reached="1", low_signal=low_sig))
     ev_fields = ["comparison", "task", "split", "seed", "candidate", "reference",
-                 "status", "crossing_n", "actual_n_ratio", "reached", "low_signal"]
+                 "status", "crossing_n", "actual_n_ratio", "envelope_ratio", "reached", "low_signal"]
     with open(OUT / "substitution_events.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=ev_fields); w.writeheader(); w.writerows(events)
 
