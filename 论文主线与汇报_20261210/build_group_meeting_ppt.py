@@ -325,18 +325,33 @@ bullets(s, Inches(6.7), Inches(1.7), Inches(6.1), Inches(4.3), [
 ], size=16)
 conclusion_strip(s, "固定配方高估 LoRA 标签节省约 23 个百分点（已核实 F 资产，source SHA e13aaeb4）。")
 
-# ---------------------------------------------------------------- 12 核心结果③ S1 进行中
-s = newslide("核心结果 ③（进行中，未闭合）", "S1 核心标签曲线：替代前沿正在生成")
-rect(s, Inches(0.7), Inches(1.7), Inches(11.9), Inches(3.4), LIGHT)
-textbox(s, Inches(1.0), Inches(2.0), Inches(11.3), Inches(2.9),
-        [("⏳ 进行中 —— 不作为已得结论", {"bold":True,"size":22,"color":RED}),
-         ("S1（C1–C4，288 格）约 70% 完成；S2 全量参考少量完成。", {"size":18}),
-         ("替代前沿图（label-to-target / compute-to-target）需 S1/S2 闭合 + canonical 分析后生成。", {"size":18}),
-         ("此处不预画未完成结果；坐标轴与脚本骨架已就绪（见主图设计规格 Fig.2）。", {"size":16,"color":GREY})], spacing=1.5)
-bullets(s, Inches(0.7), Inches(5.3), Inches(11.9), Inches(1.0), [
-    ("当前可说的：S0 协议基础已立；F preliminary 显示对称调参收缩表观优势；S1 正在检验跨家族替代是否成立。", {"bold":True,"size":16}),
-], size=16)
-conclusion_strip(s, "S1 未闭合 → 替代存在性/边界尚待验证；绝不把进行中实验画成已得结果。", color=RED)
+# ---------------------------------------------------------------- 12 核心结果③ 替代前沿（部分已核实）
+s = newslide("核心结果 ③（S1 闭合 · 前沿部分已核实）", "替代前沿：替代是任务条件化的，非普遍")
+fr = [
+    ("C1", "650M LoRA vs mega Full", "modification · random", "0.103", "3/3 达标", GREEN),
+    ("C1", "650M LoRA vs mega Full", "modification · family", "0.05*", "3/3（1 低信号）", GREY),
+    ("C1", "650M LoRA vs mega Full", "mrl · random/family", "—", "右删失 0/3", RED),
+    ("C2", "mega LoRA vs micro Full", "modification · random/family", "—", "右删失 0/3", RED),
+    ("C2", "mega LoRA vs micro Full", "mrl · random/family", "—", "右删失 0/3", RED),
+    ("C3/C4", "RNA-Sc 300M/100M LoRA", "全任务", "PENDING", "待 S2 参考", GREY),
+]
+y = Inches(1.55)
+rect(s, Inches(0.5), y, Inches(12.35), Inches(0.5), BLUE)
+for x,w,t in [(0.55,0.9,"对比"),(1.5,3.6,"候选 vs 参考"),(5.2,3.0,"任务 · split"),(8.3,1.6,"中位 ratio"),(10.0,2.8,"达标情况")]:
+    textbox(s, Inches(x), y+Emu(20000), Inches(w), Inches(0.45), [(t,{"color":WHITE,"bold":True,"size":14})], spacing=1.0)
+y = Inches(2.05)
+for i,(cid,cmp,ts,ratio,reach,col) in enumerate(fr):
+    if i%2==0: rect(s, Inches(0.5), y, Inches(12.35), Inches(0.62), LIGHT)
+    textbox(s, Inches(0.55), y+Emu(18000), Inches(0.9), Inches(0.55), [(cid,{"bold":True,"size":14})], spacing=1.0)
+    textbox(s, Inches(1.5), y+Emu(18000), Inches(3.6), Inches(0.55), [(cmp,{"size":13})], spacing=1.0)
+    textbox(s, Inches(5.2), y+Emu(18000), Inches(3.0), Inches(0.55), [(ts,{"size":13})], spacing=1.0)
+    textbox(s, Inches(8.3), y+Emu(18000), Inches(1.6), Inches(0.55), [(ratio,{"size":14,"bold":True,"color":col})], spacing=1.0)
+    textbox(s, Inches(10.0), y+Emu(18000), Inches(2.8), Inches(0.55), [(reach,{"size":13,"color":col})], spacing=1.0)
+    y += Inches(0.62)
+textbox(s, Inches(0.55), Inches(5.95), Inches(12.3), Inches(0.6),
+        [("ratio = 候选达标 actual_n / 参考全量 actual_n；<1 = 标签节省。near-match 0.02，右删失不填补。",{"size":13,"color":GREY}),
+         ("* family 一种子参考低于 floor 0.55 → 低信号描述性。crispr/SSP 参考低于 floor → 低信号。完整图见 figures/fig2_frontier。",{"size":12,"color":GREY})], spacing=1.3)
+conclusion_strip(s, "替代任务条件化：C1 modification 成立（ratio 0.10）、mrl/C2 不成立——与预注册假设一致（确证性，排除低信号）。")
 
 # ---------------------------------------------------------------- 13 机制与 OOD
 s = newslide("机制与 OOD 证据", "竞争性机制签名 + 外部泛化（部分 preliminary）")
@@ -357,14 +372,15 @@ textbox(s, Inches(7.25), Inches(1.85), Inches(5.3), Inches(3.9),
 conclusion_strip(s, "机制须产生竞争性预测；OOD/外部验证限定推荐边界，不把描述性交互写成因果。")
 
 # ---------------------------------------------------------------- 14 进度
-s = newslide("目前做到什么程度", "进度看板（2026-12-10）")
+s = newslide("目前做到什么程度", "进度看板（2026-12-12）")
 rows = [
     ("S0 LR 校准", "120/120 CONVERGED，40/40 key", "✅ 闭合", GREEN),
     ("808 格定稿", "pending_lr=0，双机 808/0 invalid", "✅ 完成", GREEN),
-    ("S1 核心曲线", "288 格 ~70%", "🔄 进行中", BLUE),
-    ("S2 全量参考", "80 格 少量", "🔄 进行中", BLUE),
-    ("S3–S6", "确认/外部/机制/计时", "⏳ 依赖门控", GREY),
-    ("canonical 分析", "frontier / decision_rule", "⏳ 待 S1/S2", GREY),
+    ("S1 核心曲线", "288/288 CONVERGED", "✅ 闭合", GREEN),
+    ("S2 全量参考", "37/80（30 epochs 慢格）", "🔄 进行中", BLUE),
+    ("S4 外部 / S5 机制", "S4 47 · S5 17", "🔄 进行中", BLUE),
+    ("S6 受控计时", "独占低争用窗口运行", "🔄 进行中", BLUE),
+    ("canonical 分析", "label_curves + frontier（C1/C2 已得）", "🔄 部分", BLUE),
     ("E1/F/G", "原课题闭合资产", "✅ preliminary", GREEN),
 ]
 y = Inches(1.55)
@@ -376,8 +392,8 @@ for i,(a,b,c,col) in enumerate(rows):
     textbox(s, Inches(10.0), y+Emu(20000), Inches(2.8), Inches(0.6), [(c,{"size":15,"color":col,"bold":True})], spacing=1.0)
     y += Inches(0.66)
 textbox(s, Inches(0.55), Inches(6.35), Inches(12.3), Inches(0.5),
-        [("双机训练：主机 9 worker + 辅机 10 worker，显存填充校准，结果自动 sync→主机 canonical（已修复同步管线）。",{"size":14,"color":GREY})], spacing=1.2)
-conclusion_strip(s, "协议与基础设施就绪、S0 闭合；核心替代结论待 S1/S2 闭合与 canonical 分析。")
+        [("双机训练：主机 11 worker + 辅机 18 worker，显存填充校准（S6 窗口除外），结果自动 sync→主机 canonical。",{"size":14,"color":GREY})], spacing=1.2)
+conclusion_strip(s, "S0/S1 闭合，阶段 6 前沿分析已得 C1/C2 结果；S2/S6 收尾中，C3/C4 与决策规则待补全。")
 
 # ---------------------------------------------------------------- 15 结论
 s = newslide("结论（仅已验证）", "我们现在能确定地说什么")
@@ -385,7 +401,7 @@ bullets(s, Inches(0.55), Inches(1.6), Inches(12.3), Inches(4.4), [
     ("① 固定配方比较系统性高估 LoRA 标签节省（76.09%→53.19%，已核实 F）。", {"bold":True,"color":BLUE,"size":20}),
     ("② 孤立学习率会改变 Full/LoRA 判断（排序稳定率 18.31%，04 资产）。", {"bold":True,"size":20}),
     ("③ 对称 validation-only LR 校准已闭合（S0 120/120，40 key），替代比较协议基础确立。", {"bold":True,"size":20}),
-    ("④ 替代是任务条件化的（G 交互，preliminary）；跨家族一般结论尚未建立。", {"bold":True,"size":20}),
+    ("④ 替代任务条件化（已核实前沿）：C1 modification random ratio 0.103 成立；C1 mrl、C2 右删失不成立。跨家族一般结论待 S2/S3。", {"bold":True,"size":19}),
     ("不能说的：LoRA 普遍替代 Full、统计等价、单一因果机制、通用 scale law。", {"color":RED,"bold":True,"size":18}),
 ], size=20, spacing=1.5)
 conclusion_strip(s, "结论严格限定在已 canonical/proof 的证据内；竞争性解释与转向条件保留。")
