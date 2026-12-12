@@ -1,37 +1,71 @@
-"""Fig.2 — substitution frontier (HEADLINE). PENDING verified data.
+"""Fig.2 — substitution frontier (label-to-target). Partial: C1/C2 verified, C3/C4 pending S2.
 
 Claim: under symmetric tuned LR, larger-LoRA-for-smaller-Full substitution is
-       task-conditioned and budget-dependent; label and compute frontiers differ.
-Data : canonical analysis (stage 6) outputs label_curves.csv / substitution_events.csv
-       / frontier.csv from S1 (C1-C4) + S6 compute-to-target + right-censored table.
-Type : two-panel (A label-to-target ratio forest/dumbbell with paired-seed bootstrap
-       CI + right-censor arrows + near-match band; B compute-to-target same schema).
-Relation: follows Fig.1 event definition; headline; Fig.3 LR dependence, Fig.5 rule.
-
-GUARD: refuses to plot until S1/S2 closed and stage-6 canonical CSVs exist with
-       proof-accepted cells. Never renders unfinished experiments as results.
-Run: python fig2_frontier.py   (exits PENDING until data ready)
+       task-conditioned and budget-dependent (not universal).
+Data : analysis_canonical/frontier.csv + substitution_events.csv (stage 6).
+       C1/C2 (RiNALMo) computed from S1 closed + tuned references; C3/C4 (RNA-Sc)
+       PENDING until S2 reference closes — shown greyed, NOT drawn as results.
+Type : forest of median actual_n_ratio per comparison x task x split (log x),
+       right-censored units marked, low-signal units greyed (descriptive only).
+Relation: headline; follows Fig.1 event definition; Fig.3 LR dependence.
+Reproducible: python fig2_frontier.py
 """
 from __future__ import annotations
-import sys
+import csv
 from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+from rra_style import PALETTE, SEMANTIC, apply_style, finalize
 
-CANON = Path("/home/cunyuliu/rna-resource-adaptation")  # on primary; adapt if local
-REQUIRED = ["label_curves.csv", "substitution_events.csv", "frontier.csv"]
+HERE = Path(__file__).resolve().parent
+FRONTIER = HERE / "frontier.csv"
+OUT = HERE / "fig2_frontier"
+TASK_ORDER = ["modification", "mrl", "secondary-structure", "crispr-off-target"]
+FLOORS = {"modification": 0.55, "mrl": 0.1, "secondary-structure": 0.2, "crispr-off-target": 0.2}
 
 
 def main():
-    analysis = CANON / "analysis_canonical"
-    missing = [f for f in REQUIRED if not (analysis / f).exists()]
-    if missing:
-        sys.exit(f"PENDING: stage-6 canonical outputs missing {missing}; "
-                 f"S1/S2 must close and analysis run before Fig.2 is drawn. "
-                 f"No figure produced (refuse to plot unfinished experiments).")
-    # When data ready: load CSVs, build paired-seed bootstrap CI, right-censor arrows,
-    # near-match descriptive band; panel A label-to-target, panel B compute-to-target.
-    # from rra_style import apply_style, finalize, SEMANTIC
-    # ... (implementation filled once canonical CSVs land)
-    raise NotImplementedError("Fig.2 plot implementation to be completed on verified data.")
+    rows = list(csv.DictReader(open(FRONTIER)))
+    # order rows: comparison C1..C4, task order, split random/family
+    rows.sort(key=lambda r: (r["comparison"], TASK_ORDER.index(r["task"]), r["split"]))
+    apply_style(font_size=12, axes_linewidth=1.5)
+    fig, ax = plt.subplots(figsize=(10, 0.42 * len(rows) + 2))
+    y = np.arange(len(rows))
+    labels = []
+    for i, r in enumerate(rows):
+        cid, task, split = r["comparison"], r["task"], r["split"]
+        labels.append(f"{cid} · {task} · {split}")
+        pending = int(r["n_pending"]) == int(r["n_seeds"])
+        low = int(r["n_low_signal"]) > 0 and int(r["n_reached"]) == int(r["n_low_signal"])
+        med = r["confirmatory_median_ratio"] or r["median_actual_n_ratio"]
+        if pending:
+            ax.text(0.02, y[i], "PENDING (S2 reference)", va="center", fontsize=9, color=PALETTE["neutral"])
+            ax.plot([0.01, 0.015], [y[i], y[i]], color=PALETTE["neutral"], lw=6, alpha=0.5)
+            continue
+        if med:
+            v = float(med)
+            color = PALETTE["neutral"] if low else SEMANTIC["lora"]
+            ax.scatter([v], [y[i]], s=70, color=color, zorder=3,
+                       marker="o" if split == "random" else "s")
+            ax.text(v * 1.15, y[i], f"{v:.3f}", va="center", fontsize=9, color=color)
+        n_cens = int(r["n_right_censored"])
+        if n_cens:
+            ax.text(0.02, y[i], f"→ censored {n_cens}/{r['n_seeds']}", va="center",
+                    fontsize=8, color=SEMANTIC["full"])
+    ax.axvline(1.0, color="#555555", ls="--", lw=1)
+    ax.text(1.0, len(rows) - 0.2, " ratio=1", fontsize=9, color="#555555", va="bottom")
+    ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=9)
+    ax.set_xscale("log")
+    ax.set_xlim(0.01, 2.0)
+    ax.set_xlabel("median actual_n ratio (candidate / reference full-data);  <1 = label saving")
+    ax.invert_yaxis()
+    ax.set_title("Substitution frontier (C1/C2 verified; C3/C4 pending S2)\n"
+                 "blue=LoRA candidate, square=family split, grey=low-signal/descriptive",
+                 fontsize=12, pad=10)
+    fig.tight_layout()
+    saved = finalize(fig, OUT, formats=("png", "pdf"))
+    print("saved:", [str(p) for p in saved])
+    print("NOTE: C3/C4 shown PENDING (not drawn as results); low-signal greyed descriptive.")
 
 
 if __name__ == "__main__":
