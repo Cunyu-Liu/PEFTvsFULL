@@ -1,0 +1,27 @@
+{
+  "verified_utc": "2026-12-12T12:15:51.275446+00:00",
+  "n_events": 96,
+  "n_frontier": 32,
+  "n_label_curves": 322,
+  "n_reached": 26,
+  "n_right_censored": 22,
+  "n_pending": 48,
+  "n_low_signal": 18,
+  "checks": {
+    "events_96": true,
+    "frontier_32": true,
+    "no_imputed_censored_pending": true,
+    "reached_have_ratio": true,
+    "label_curves_converged": true,
+    "label_curves_sha_bound": true,
+    "low_signal_flagged": true,
+    "envelope_sensitivity_present": true
+  },
+  "all_pass": true,
+  "source_sha256": {
+    "substitution_events.csv": "e1f3b868fff456dcc9cec17f321159143158b83ca2e4088ef452b1d674c51995",
+    "frontier.csv": "2a889222baf3990be5ac0ccf4ee165736ecfb5124683fab6659c86853e64400c",
+    "label_curves_snapshot.csv": "6ab5e621b110314d5747fc5cfa3125b7b0f93d20307760bef6b280db8fccb81d"
+  },
+  "note": "C1/C2 (RiNALMo) computed; C3/C4 (RNA-Sc) PENDING_REFERENCE until S2 closes."
+}
