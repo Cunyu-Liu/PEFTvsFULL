@@ -46,7 +46,7 @@ def main():
             "frontier.csv": sha(FIG / "frontier.csv"),
             "label_curves_snapshot.csv": sha(FIG / "label_curves_snapshot_20261212.csv"),
         },
-        "note": "C1/C2 (RiNALMo) computed; C3/C4 (RNA-Sc) PENDING_REFERENCE until S2 closes.",
+        "note": "S2 closed 80/80 (2026-12-15); C1-C4 all computed. Denominator corrected to actual reference full-data N per (task,split) per preregistration estimand (amendment_20261215); 40 REACHED / 56 RIGHT_CENSORED / 0 PENDING; 6 Holm-significant units incl. C3 modification random (cross-family replication). 3 main seeds preliminary; S3 adds 2.",
     }
     OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print("all_pass:", report["all_pass"], "checks:", checks)

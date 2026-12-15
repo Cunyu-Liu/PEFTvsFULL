@@ -96,7 +96,7 @@ def title_bar(slide, kicker, title, accent=BLUE):
 
 def footer(slide, idx):
     textbox(slide, Inches(0.45), Inches(7.05), Inches(9), Inches(0.35),
-            ["RNA-LM 资源感知适配与模型替代前沿 · 组会汇报 · 2026-12-10"],
+            ["RNA-LM 资源感知适配与模型替代前沿 · 组会汇报 · 2026-12-15"],
             size=10, color=GREY, spacing=1.0)
     textbox(slide, Inches(12.3), Inches(7.05), Inches(0.7), Inches(0.35),
             [str(idx)], size=11, color=GREY, align=PP_ALIGN.RIGHT, spacing=1.0)
@@ -288,10 +288,10 @@ rect(s, Inches(7.1), Inches(1.6), Inches(5.7), Inches(4.3), LIGHT)
 textbox(s, Inches(7.35), Inches(1.8), Inches(5.2), Inches(4.0),
         [("七阶段（依赖门控）", {"bold":True,"size":18,"color":BLUE}),
          ("S0 LR 校准（120）✅ 闭合", {"size":15,"color":GREEN}),
-         ("S1 核心标签曲线（288）🔄 进行中", {"size":15}),
-         ("S2 全量参考（80）🔄", {"size":15}),
-         ("S3 确认（128）/ S4 外部（72）⏳", {"size":15}),
-         ("S5 机制（96）/ S6 受控计时（24）⏳", {"size":15})], spacing=1.5)
+         ("S1 核心标签曲线（288）✅ 闭合", {"size":15,"color":GREEN}),
+         ("S2 全量参考（80）✅ 闭合", {"size":15,"color":GREEN}),
+         ("S3 确认（128）🔄 65 / S4 外部（72）🔄 60", {"size":15}),
+         ("S5 机制（96）🔄 62 / S6 受控计时（24）✅ 闭合", {"size":15})], spacing=1.5)
 conclusion_strip(s, "阶段合同：S0 闭合后才定稿 808 格并启动 S1/S2；下游依赖门控，不提前宣称。")
 
 # ---------------------------------------------------------------- 10 核心结果① S0
@@ -325,15 +325,15 @@ bullets(s, Inches(6.7), Inches(1.7), Inches(6.1), Inches(4.3), [
 ], size=16)
 conclusion_strip(s, "固定配方高估 LoRA 标签节省约 23 个百分点（已核实 F 资产，source SHA e13aaeb4）。")
 
-# ---------------------------------------------------------------- 12 核心结果③ 替代前沿（部分已核实）
-s = newslide("核心结果 ③（S1 闭合 · 前沿部分已核实）", "替代前沿：替代是任务条件化的，非普遍")
+# ---------------------------------------------------------------- 12 核心结果③ 替代前沿（C1–C4 已核实）
+s = newslide("核心结果 ③（S2 闭合 · 前沿 C1–C4 已核实）", "替代前沿：替代是任务条件化的，非普遍")
 fr = [
-    ("C1", "650M LoRA vs mega Full", "modification · random", "0.103", "3/3 达标", GREEN),
-    ("C1", "650M LoRA vs mega Full", "modification · family", "0.05*", "3/3（1 低信号）", GREY),
-    ("C1", "650M LoRA vs mega Full", "mrl · random/family", "—", "右删失 0/3", RED),
-    ("C2", "mega LoRA vs micro Full", "modification · random/family", "—", "右删失 0/3", RED),
-    ("C2", "mega LoRA vs micro Full", "mrl · random/family", "—", "右删失 0/3", RED),
-    ("C3/C4", "RNA-Sc 300M/100M LoRA", "全任务", "PENDING", "待 S2 参考", GREY),
+    ("C1", "650M LoRA vs mega Full", "modification · random", "0.0068", "3/3 达标 ✓", GREEN),
+    ("C1", "650M LoRA vs mega Full", "modification · family", "0.0040*", "3/3（1 低信号）✓", GREEN),
+    ("C1", "650M LoRA vs mega Full", "SSP · random/family", "0.093", "3/3 达标 ✓", GREEN),
+    ("C2", "mega LoRA vs micro Full", "SSP · family", "0.093", "3/3（2 低信号）✓", GREEN),
+    ("C3", "300M LoRA vs 100M Full", "modification · random", "0.0033", "1/3（2 右删失）✓", TEAL),
+    ("C1/C2", "mrl · C2 modification", "—", "—", "右删失 0/3", RED),
 ]
 y = Inches(1.55)
 rect(s, Inches(0.5), y, Inches(12.35), Inches(0.5), BLUE)
@@ -348,10 +348,10 @@ for i,(cid,cmp,ts,ratio,reach,col) in enumerate(fr):
     textbox(s, Inches(8.3), y+Emu(18000), Inches(1.6), Inches(0.55), [(ratio,{"size":14,"bold":True,"color":col})], spacing=1.0)
     textbox(s, Inches(10.0), y+Emu(18000), Inches(2.8), Inches(0.55), [(reach,{"size":13,"color":col})], spacing=1.0)
     y += Inches(0.62)
-textbox(s, Inches(0.55), Inches(5.95), Inches(12.3), Inches(0.6),
-        [("ratio = 候选达标 actual_n / 参考全量 actual_n；<1 = 标签节省。near-match 0.02，右删失不填补。",{"size":13,"color":GREY}),
-         ("* family 一种子参考低于 floor 0.55 → 低信号描述性。crispr/SSP 参考低于 floor → 低信号。完整图见 figures/fig2_frontier。",{"size":12,"color":GREY})], spacing=1.3)
-conclusion_strip(s, "替代任务条件化：C1 modification 成立（ratio 0.10）、mrl/C2 不成立——与预注册假设一致（确证性，排除低信号）。")
+textbox(s, Inches(0.55), Inches(5.95), Inches(12.3), Inches(0.75),
+        [("ratio = 候选达标 actual_n / 参考真实全量 actual_n（按任务，amendment_20261215 修正旧 20000）；<1 = 节省。near-match 0.02，右删失不填补。",{"size":12,"color":GREY}),
+         ("6 单元 Holm<0.05 显著（含 C3 跨家族重复 ✓）；* family 一种子参考低于 floor → 低信号。crispr 参考低于 floor → 仅描述；C4 余任务右删失。完整图 fig2_frontier。",{"size":12,"color":GREY})], spacing=1.25)
+conclusion_strip(s, "替代任务条件化：6 单元 Holm 显著（C1 modification/SSP、C2 SSP、C3 modification 跨家族）；mrl 右删失、crispr 低信号仅描述——与预注册假设一致。")
 
 # ---------------------------------------------------------------- 13 机制与 OOD
 s = newslide("机制与 OOD 证据", "竞争性机制签名 + 外部泛化（部分 preliminary）")
@@ -359,7 +359,7 @@ bullets(s, Inches(0.55), Inches(1.5), Inches(6.2), Inches(4.6), [
     ("机制（须区分，不写因果）：", {"bold":True,"color":BLUE}),
     "优化可达性（LR/optimizer）vs 表达容量（rank）vs retention vs 知识调用 vs 任务信号阈值。",
     "G 资产：11 task-splits × 36 cells 任务条件化交互（preliminary）。",
-    "S5 机制探针（update energy / 表示漂移 / retention / 秩谱）⏳ 待启动。",
+    "S5 机制探针（update energy / 表示漂移 / retention / 秩谱）62 格积累中。",
 ], size=17)
 rect(s, Inches(7.0), Inches(1.6), Inches(5.8), Inches(4.3), LIGHT)
 textbox(s, Inches(7.25), Inches(1.85), Inches(5.3), Inches(3.9),
@@ -367,20 +367,20 @@ textbox(s, Inches(7.25), Inches(1.85), Inches(5.3), Inches(3.9),
          ("• family split（更保守）检验泄漏", {"size":16}),
          ("• SpliceBERT 外部 near-match（04 资产）", {"size":16}),
          ("• leave-one-task/family-out 决策规则", {"size":16}),
-         ("• S4 RNA-FM/ERNIE-RNA 外部验证 ⏳", {"size":16}),
+         ("• S4 RNA-FM/ERNIE-RNA 外部验证 60 格积累中", {"size":16}),
          ("random 有效而 family 失效 → 利用泄漏", {"size":14,"color":GREY})], spacing=1.5)
 conclusion_strip(s, "机制须产生竞争性预测；OOD/外部验证限定推荐边界，不把描述性交互写成因果。")
 
 # ---------------------------------------------------------------- 14 进度
-s = newslide("目前做到什么程度", "进度看板（2026-12-12）")
+s = newslide("目前做到什么程度", "进度看板（2026-12-15）")
 rows = [
     ("S0 LR 校准", "120/120 CONVERGED，40/40 key", "✅ 闭合", GREEN),
-    ("808 格定稿", "pending_lr=0，双机 808/0 invalid", "✅ 完成", GREEN),
     ("S1 核心曲线", "288/288 CONVERGED", "✅ 闭合", GREEN),
-    ("S2 全量参考", "37/80（30 epochs 慢格）", "🔄 进行中", BLUE),
-    ("S4 外部 / S5 机制", "S4 47 · S5 17", "🔄 进行中", BLUE),
-    ("S6 受控计时", "独占低争用窗口运行", "🔄 进行中", BLUE),
-    ("canonical 分析", "label_curves + frontier（C1/C2 已得）", "🔄 部分", BLUE),
+    ("S2 全量参考", "80/80 CONVERGED（真实全量 N）", "✅ 闭合", GREEN),
+    ("S6 受控计时", "24/24 CONVERGED", "✅ 闭合", GREEN),
+    ("S3 稳健性", "65（3 主种子 + 确认种子 101/127 积累）", "🔄 进行中", BLUE),
+    ("S4 外部 / S5 机制", "S4 60 · S5 62", "🔄 进行中", BLUE),
+    ("canonical 分析", "label_curves + frontier C1–C4（分母修正）", "✅ 已核实", GREEN),
     ("E1/F/G", "原课题闭合资产", "✅ preliminary", GREEN),
 ]
 y = Inches(1.55)
@@ -392,8 +392,8 @@ for i,(a,b,c,col) in enumerate(rows):
     textbox(s, Inches(10.0), y+Emu(20000), Inches(2.8), Inches(0.6), [(c,{"size":15,"color":col,"bold":True})], spacing=1.0)
     y += Inches(0.66)
 textbox(s, Inches(0.55), Inches(6.35), Inches(12.3), Inches(0.5),
-        [("双机训练：主机 11 worker + 辅机 18 worker，显存填充校准（S6 窗口除外），结果自动 sync→主机 canonical。",{"size":14,"color":GREY})], spacing=1.2)
-conclusion_strip(s, "S0/S1 闭合，阶段 6 前沿分析已得 C1/C2 结果；S2/S6 收尾中，C3/C4 与决策规则待补全。")
+        [("双机训练：主机 9 worker + 辅机 19 worker，待跑格奇偶分流填充显存，结果自动 sync→主机 canonical（总 703）。",{"size":14,"color":GREY})], spacing=1.2)
+conclusion_strip(s, "S0/S1/S2/S6 闭合，前沿 C1–C4 已核实（6 单元 Holm 显著含 C3 跨家族）；S3/S4/S5 收尾，5 种子稳健性与决策规则待补全。")
 
 # ---------------------------------------------------------------- 15 结论
 s = newslide("结论（仅已验证）", "我们现在能确定地说什么")
@@ -401,7 +401,7 @@ bullets(s, Inches(0.55), Inches(1.6), Inches(12.3), Inches(4.4), [
     ("① 固定配方比较系统性高估 LoRA 标签节省（76.09%→53.19%，已核实 F）。", {"bold":True,"color":BLUE,"size":20}),
     ("② 孤立学习率会改变 Full/LoRA 判断（排序稳定率 18.31%，04 资产）。", {"bold":True,"size":20}),
     ("③ 对称 validation-only LR 校准已闭合（S0 120/120，40 key），替代比较协议基础确立。", {"bold":True,"size":20}),
-    ("④ 替代任务条件化（已核实前沿）：C1 modification random ratio 0.103 成立；C1 mrl、C2 右删失不成立。跨家族一般结论待 S2/S3。", {"bold":True,"size":19}),
+    ("④ 替代任务条件化（前沿 C1–C4 已核实）：6 单元 Holm 显著——C1 modification（ratio 0.004–0.007）、C1/C2 SSP（~0.093）、C3 modification random（0.003，跨家族重复）；mrl 右删失、crispr 低信号仅描述。", {"bold":True,"size":19}),
     ("不能说的：LoRA 普遍替代 Full、统计等价、单一因果机制、通用 scale law。", {"color":RED,"bold":True,"size":18}),
 ], size=20, spacing=1.5)
 conclusion_strip(s, "结论严格限定在已 canonical/proof 的证据内；竞争性解释与转向条件保留。")
@@ -431,8 +431,8 @@ chain = [
     ("问题", "大模型 LoRA 何时替代小模型 Full-FT？", BLUE),
     ("失效", "固定配方高估节省 76.09%→53.19%；LR 混淆（18.31%）", RED),
     ("方法", "协议对称 + 联合约束 + right-censoring 替代前沿", TEAL),
-    ("证据", "S0 闭合（120/120）+ F preliminary + S1 进行中", GREEN),
-    ("边界", "任务条件化；跨家族/算力/规则泛化待验证", VIOLET),
+    ("证据", "S0/S1/S2/S6 闭合 + 前沿 C1–C4（6 单元 Holm 显著含 C3 跨家族）", GREEN),
+    ("边界", "任务条件化；算力替代/决策规则泛化待验证（5 种子稳健性收尾）", VIOLET),
 ]
 y = Inches(1.7)
 for i,(k,v,col) in enumerate(chain):

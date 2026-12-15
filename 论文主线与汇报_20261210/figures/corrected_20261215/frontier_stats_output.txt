@@ -1,0 +1,14 @@
+confirmatory Holm-tested units: 6
+C1 modification       family med=0.00405 CI[0.00405,0.00405] holm=0.0000 SIG
+C1 modification       random med=0.00678 CI[0.00329,0.00707] holm=0.0000 SIG
+C1 secondary-structure family med=0.09329 CI[0.09329,0.16041] holm=0.0000 SIG
+C1 secondary-structure random med=0.09264 CI[0.09264,0.09264] holm=0.0000 SIG
+C2 secondary-structure family med=0.09329 CI[0.09329,0.09329] holm=0.0000 SIG
+C3 modification       random med=0.00329 CI[0.00329,0.00329] holm=0.0000 SIG
+=== SIGNIFICANT saving (Holm<0.05): 6 ===
+   C1 modification family median 0.00405
+   C1 modification random median 0.00678
+   C1 secondary-structure family median 0.09329
+   C1 secondary-structure random median 0.09264
+   C2 secondary-structure family median 0.09329
+   C3 modification random median 0.00329

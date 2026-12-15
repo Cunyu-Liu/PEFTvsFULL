@@ -1,10 +1,11 @@
-"""Fig.2 — substitution frontier (label-to-target). Partial: C1/C2 verified, C3/C4 pending S2.
+"""Fig.2 — substitution frontier (label-to-target). S2 closed; C1–C4 computed.
 
 Claim: under symmetric tuned LR, larger-LoRA-for-smaller-Full substitution is
        task-conditioned and budget-dependent (not universal).
 Data : analysis_canonical/frontier.csv + substitution_events.csv (stage 6).
-       C1/C2 (RiNALMo) computed from S1 closed + tuned references; C3/C4 (RNA-Sc)
-       PENDING until S2 reference closes — shown greyed, NOT drawn as results.
+       Denominator = actual reference full-data N per (task,split) per preregistration
+       estimand (amendment_20261215; corrects prior hardcoded 20000). C1/C2 (RiNALMo)
+       from S1 + tuned references; C3/C4 (RNA-Sc) from S2 full-data reference (closed).
 Type : forest of median actual_n_ratio per comparison x task x split (log x),
        right-censored units marked, low-signal units greyed (descriptive only).
 Relation: headline; follows Fig.1 event definition; Fig.3 LR dependence.
@@ -56,16 +57,16 @@ def main():
     ax.text(1.0, len(rows) - 0.2, " ratio=1", fontsize=9, color="#555555", va="bottom")
     ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=9)
     ax.set_xscale("log")
-    ax.set_xlim(0.01, 2.0)
+    ax.set_xlim(0.001, 2.0)
     ax.set_xlabel("median actual_n ratio (candidate / reference full-data);  <1 = label saving")
     ax.invert_yaxis()
-    ax.set_title("Substitution frontier (C1/C2 verified; C3/C4 pending S2)\n"
+    ax.set_title("Substitution frontier (S2 closed; C1–C4 computed, full-data denominator)\n"
                  "blue=LoRA candidate, square=family split, grey=low-signal/descriptive",
                  fontsize=12, pad=10)
     fig.tight_layout()
     saved = finalize(fig, OUT, formats=("png", "pdf"))
     print("saved:", [str(p) for p in saved])
-    print("NOTE: C3/C4 shown PENDING (not drawn as results); low-signal greyed descriptive.")
+    print("NOTE: C1–C4 computed (S2 closed); low-signal greyed descriptive; right-censored marked.")
 
 
 if __name__ == "__main__":
