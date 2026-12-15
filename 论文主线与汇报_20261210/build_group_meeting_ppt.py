@@ -188,7 +188,7 @@ conclusion_strip(s, "规模收益不是脱离协议的参数量定律；策略�
 
 # ---------------------------------------------------------------- 4 现有方法失效
 s = newslide("现有方法哪里失效", "固定配方比较会系统性高估 LoRA")
-pic(s, FIG / "fig3b_fixed_vs_tuned_crossing.png", Inches(0.5), Inches(1.5), h=Inches(4.55))
+pic(s, FIG / "fig3b_nature.png", Inches(0.5), Inches(1.7), w=Inches(6.0))
 bullets(s, Inches(6.7), Inches(1.6), Inches(6.1), Inches(4.5), [
     ("固定配方（E1）：76.09% 交点 ratio<1（表观标签节省）。", {"color":RED,"bold":True}),
     ("对称 tuned（F）：降到 53.19%（47 真交点，中位 0.9107）。", {"color":BLUE,"bold":True}),
@@ -315,7 +315,7 @@ conclusion_strip(s, "S0 闭合（120/120，40 key）为替代前沿提供协议�
 
 # ---------------------------------------------------------------- 11 核心结果② F crossing
 s = newslide("核心结果 ②（已核实 preliminary）", "对称调参收缩表观标签节省")
-pic(s, FIG / "fig3b_fixed_vs_tuned_crossing.png", Inches(0.5), Inches(1.5), h=Inches(4.55))
+pic(s, FIG / "fig3b_nature.png", Inches(0.5), Inches(1.7), w=Inches(6.0))
 bullets(s, Inches(6.7), Inches(1.7), Inches(6.1), Inches(4.3), [
     ("固定配方 76.09% → 对称 tuned 53.19%（ratio<1）。", {"bold":True,"color":BLUE}),
     "F 47 真交点，中位 ratio 0.9107。",
@@ -327,30 +327,18 @@ conclusion_strip(s, "固定配方高估 LoRA 标签节省约 23 个百分点（�
 
 # ---------------------------------------------------------------- 12 核心结果③ 替代前沿（C1–C4 已核实）
 s = newslide("核心结果 ③（S2 闭合 · 前沿 C1–C4 已核实）", "替代前沿：替代是任务条件化的，非普遍")
-fr = [
-    ("C1", "650M LoRA vs mega Full", "modification · random", "0.0068", "3/3 达标 ✓", GREEN),
-    ("C1", "650M LoRA vs mega Full", "modification · family", "0.0040*", "3/3（1 低信号）✓", GREEN),
-    ("C1", "650M LoRA vs mega Full", "SSP · random/family", "0.093", "3/3 达标 ✓", GREEN),
-    ("C2", "mega LoRA vs micro Full", "SSP · family", "0.093", "3/3（2 低信号）✓", GREEN),
-    ("C3", "300M LoRA vs 100M Full", "modification · random", "0.0033", "1/3（2 右删失）✓", TEAL),
-    ("C1/C2", "mrl · C2 modification", "—", "—", "右删失 0/3", RED),
-]
-y = Inches(1.55)
-rect(s, Inches(0.5), y, Inches(12.35), Inches(0.5), BLUE)
-for x,w,t in [(0.55,0.9,"对比"),(1.5,3.6,"候选 vs 参考"),(5.2,3.0,"任务 · split"),(8.3,1.6,"中位 ratio"),(10.0,2.8,"达标情况")]:
-    textbox(s, Inches(x), y+Emu(20000), Inches(w), Inches(0.45), [(t,{"color":WHITE,"bold":True,"size":14})], spacing=1.0)
-y = Inches(2.05)
-for i,(cid,cmp,ts,ratio,reach,col) in enumerate(fr):
-    if i%2==0: rect(s, Inches(0.5), y, Inches(12.35), Inches(0.62), LIGHT)
-    textbox(s, Inches(0.55), y+Emu(18000), Inches(0.9), Inches(0.55), [(cid,{"bold":True,"size":14})], spacing=1.0)
-    textbox(s, Inches(1.5), y+Emu(18000), Inches(3.6), Inches(0.55), [(cmp,{"size":13})], spacing=1.0)
-    textbox(s, Inches(5.2), y+Emu(18000), Inches(3.0), Inches(0.55), [(ts,{"size":13})], spacing=1.0)
-    textbox(s, Inches(8.3), y+Emu(18000), Inches(1.6), Inches(0.55), [(ratio,{"size":14,"bold":True,"color":col})], spacing=1.0)
-    textbox(s, Inches(10.0), y+Emu(18000), Inches(2.8), Inches(0.55), [(reach,{"size":13,"color":col})], spacing=1.0)
-    y += Inches(0.62)
-textbox(s, Inches(0.55), Inches(5.95), Inches(12.3), Inches(0.75),
-        [("ratio = 候选达标 actual_n / 参考真实全量 actual_n（按任务，amendment_20261215 修正旧 20000）；<1 = 节省。near-match 0.02，右删失不填补。",{"size":12,"color":GREY}),
-         ("6 单元 Holm<0.05 显著（含 C3 跨家族重复 ✓）；* family 一种子参考低于 floor → 低信号。crispr 参考低于 floor → 仅描述；C4 余任务右删失。完整图 fig2_frontier。",{"size":12,"color":GREY})], spacing=1.25)
+pic(s, FIG / "fig2_frontier_nature.png", Inches(0.4), Inches(1.4), h=Inches(4.8))
+textbox(s, Inches(6.35), Inches(1.55), Inches(6.55), Inches(4.6), [
+    ("6 单元 Holm<0.05 显著标签节省：", {"bold":True,"color":BLUE,"size":17}),
+    ("• C1 modification random / family（0.0068 / 0.0040）", {"size":15}),
+    ("• C1 SSP random / family（0.0926 / 0.0933）", {"size":15}),
+    ("• C2 SSP family（0.0933）", {"size":15}),
+    ("• C3 modification random（0.0033）— RNA-Sc 跨家族重复 ✓", {"size":15,"color":TEAL,"bold":True}),
+    ("", {"size":8}),
+    ("任务条件化：modification / SSP 替代成立；mrl 右删失、crispr 低信号仅描述。", {"size":15}),
+    ("左图：a–c 标签效率曲线（替代 vs 右删失）；d 前沿热图（C1–C4 × 任务 × split）。", {"size":13,"color":GREY}),
+    ("分母 = 参考真实全量 N（amendment_20261215 修正旧 20000）；near-match 0.02，右删失不填补。", {"size":12,"color":GREY}),
+], spacing=1.4)
 conclusion_strip(s, "替代任务条件化：6 单元 Holm 显著（C1 modification/SSP、C2 SSP、C3 modification 跨家族）；mrl 右删失、crispr 低信号仅描述——与预注册假设一致。")
 
 # ---------------------------------------------------------------- 13 机制与 OOD
