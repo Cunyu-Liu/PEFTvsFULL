@@ -1,0 +1,9 @@
+SIG C1 modification       family med=0.00405 nconf=2 nreach=3 npend=2 holm=0.0000
+SIG C1 modification       random med=0.00678 nconf=3 nreach=3 npend=2 holm=0.0000
+SIG C1 secondary-structure family med=0.09329 nconf=3 nreach=3 npend=2 holm=0.0000
+SIG C1 secondary-structure random med=0.09264 nconf=3 nreach=3 npend=2 holm=0.0000
+SIG C2 secondary-structure family med=0.09329 nconf=1 nreach=3 npend=2 holm=0.0000
+SIG C3 modification       random med=0.00329 nconf=1 nreach=1 npend=0 holm=0.0000
+SIG C3 secondary-structure family med=0.27133 nconf=1 nreach=1 npend=1 holm=0.0000
+=== significant: 7 units (preliminary, S3 partial 110/128) ===
+C1/C2 confirmation PENDING_REFERENCE total: 32
