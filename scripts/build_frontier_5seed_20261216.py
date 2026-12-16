@@ -99,6 +99,11 @@ def main():
             an = int(float(r["actual_n"]))
             s2ref[key] = (float(r["test_value"]), an)
             task_full_n[(r["task"], r["split"])] = an
+    # S3 confirmation references (RiNALMo mega/micro + RNA-Sc; seeds 101/127; mod/SSP)
+    s3ref = {}
+    for r in rows:
+        if r["stage"] == "S3" and r["strategy"] == "full":
+            s3ref[(r["model"], r["task"], r["split"], int(r["seed"]))] = float(r["test_value"])
     events = []
     for cid, cand, cstrat, refm, rstrat in COMPARISONS:
         for task in TASKS:
@@ -112,6 +117,8 @@ def main():
                         ref_n = tv[1] if tv else full_n
                     else:
                         target = tref.get(rkey)
+                        if target is None:
+                            target = s3ref.get(rkey)
                         ref_n = full_n
                     ckey = (cand, cstrat, task, split, seed)
                     curve = idx.get(ckey, {})
